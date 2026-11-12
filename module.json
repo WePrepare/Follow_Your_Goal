@@ -1,0 +1,107 @@
+{
+  "module": "M22",
+  "name": "Follow Your Goal",
+  "spec": "README.md",
+  "repo": "https://github.com/MNEMOS-PREP/Follow_Your_Goal",
+  "owner": "E3",
+  "phase": "4",
+  "ports": {
+    "backend": 8122,
+    "frontend": 5222
+  },
+  "core": {
+    "repo": "https://github.com/MNEMOS-PREP/Platform_Core",
+    "version": "v0.43.1"
+  },
+
+  "_comment_depends_on": [
+    "M22 turns a career goal into a competency graph, a roadmap and interviews,",
+    "from evidence other modules own. Only M04's graph is needed to plan at all,",
+    "and a snapshot stands in for it. Every call forwards the student's identity.",
+    "Override any base_url without editing this file: M04_BASE_URL=http://..."
+  ],
+  "depends_on": [
+    {
+      "module": "M04",
+      "name": "Skill Graph & MNEMOS Memory",
+      "repo": "https://github.com/MNEMOS-PREP/Memory",
+      "reason": "the concept graph every goal is built from, and the student's demonstrated mastery",
+      "on_missing": "Goals are planned on the graph snapshot, and nothing counts as demonstrated until the skill graph is back.",
+      "base_url": "http://127.0.0.1:8104",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M01",
+      "name": "Resume Ingestion",
+      "repo": "https://github.com/MNEMOS-PREP/resume-ingestion",
+      "reason": "skills the resume claims, to verify rather than re-learn",
+      "on_missing": "Resume claims aren't shown on the roadmap.",
+      "base_url": "http://127.0.0.1:8101",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M03",
+      "name": "GitHub Analyzer",
+      "repo": "https://github.com/MNEMOS-PREP/GitHub_Analyzer",
+      "reason": "problems solved per topic on linked coding profiles",
+      "on_missing": "Coding-profile practice isn't shown as evidence.",
+      "base_url": "http://127.0.0.1:8103",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M06",
+      "name": "Mock Interview Engine",
+      "repo": "https://github.com/MNEMOS-PREP/Mock_Interview_Engine",
+      "reason": "goal interviews: it plans from M22's blueprint, and its reports feed the roadmap",
+      "on_missing": "Goal interviews can't be started or scored until the interview engine is back.",
+      "base_url": "http://127.0.0.1:8106",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M05",
+      "name": "Question Intelligence",
+      "repo": "https://github.com/MNEMOS-PREP/Question_Intelligence",
+      "reason": "which question tracks hold which competencies, and question coverage per competency",
+      "on_missing": "Question counts aren't shown, and blueprints use each area's own track.",
+      "base_url": "http://127.0.0.1:8105",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M02",
+      "name": "JD Parser & Coverage Planner",
+      "repo": "https://github.com/MNEMOS-PREP/jd-parser-coverage",
+      "reason": "a job description's requirements, to check it against the goals",
+      "on_missing": "Job descriptions can't be checked against your goals.",
+      "base_url": "http://127.0.0.1:8102",
+      "health_path": "/health",
+      "required": false
+    },
+    {
+      "module": "M21",
+      "name": "Rovix",
+      "repo": "https://github.com/MNEMOS-PREP/Rovix",
+      "reason": "telling the student when the plan changes or a gap opens or closes",
+      "on_missing": "Plan changes are shown on the goal page only.",
+      "base_url": "http://127.0.0.1:8121",
+      "health_path": "/health",
+      "required": false
+    }
+  ],
+
+  "_comment_feeds": [
+    "Any module reads GET /v1/goals/context/{candidate} with the student's identity.",
+    "M06 plans a goal interview from GET /v1/goals/configs/{config}/blueprint.",
+    "M05's jobs/fill_gaps.py drafts questions from GET /v1/goals/question-gaps."
+  ],
+  "feeds": [
+    { "module": "SHELL", "what": "the Follow Your Goal pages and the Today card (@ai/m22)" },
+    { "module": "M06", "what": "goal-interview blueprints" },
+    { "module": "M05", "what": "question coverage gaps to fill" },
+    { "module": "ANY", "what": "the Goal Context: active goals, focus competencies, gaps, mixes" }
+  ]
+}

@@ -1,0 +1,257 @@
+# =============================================================================
+#  STACK SLOTS — the technology choices a goal can make
+#
+#  A slot is one choice ("Backend stack"); an option is one answer to it
+#  ("Python + FastAPI"). An option adds its `concepts` to the area that names
+#  the slot, and nothing else. Language-independent ideas (API design,
+#  authentication, state management) live in the AREA, so swapping Spring
+#  Boot for FastAPI keeps every one of them — only the framework-specific
+#  concepts are traded, which is what makes a stack change cheap and honest.
+#
+#  An option lists its DISTINGUISHING technology last (Spring Boot after
+#  Java): that is what the posting count looks for.
+#
+#  `why` and `watch` are what the comparison screen shows: what an option is
+#  good for, and what to expect. How often each one is asked for in the
+#  placement cell's postings is NOT written here — `jobs/sync_haveloc.py`
+#  counts it from the postings themselves.
+# =============================================================================
+
+slots:
+  language:
+    name: Main programming language
+    choose: one
+    options:
+      python:
+        name: Python
+        concepts: [concept:python_language]
+        why: "Readable, fast to write, and the language of data and ML work."
+        watch: "Interviewers probe mutability, generators and the GIL."
+      java:
+        name: Java
+        concepts: [concept:java_language]
+        why: "The most common language in service-company and bank drives."
+        watch: "Expect collections, equals/hashCode, JVM memory and threads."
+      cpp:
+        name: C++
+        concepts: [concept:c_language, concept:cpp_language]
+        why: "The default for competitive programming and systems roles."
+        watch: "Memory ownership, the STL and undefined behaviour come up."
+      javascript:
+        name: JavaScript / TypeScript
+        concepts: [concept:typescript, concept:javascript]
+        why: "One language from the browser to the server."
+        watch: "Closures, this, the event loop and async are the usual traps."
+      go:
+        name: Go
+        concepts: [concept:go_language]
+        why: "Small, fast services with simple concurrency."
+        watch: "Goroutines, channels and error handling are what is asked."
+      csharp:
+        name: C# / .NET
+        concepts: [concept:csharp_dotnet]
+        why: "Enterprise and Microsoft-stack teams."
+        watch: "The CLR, LINQ and async tasks."
+      c:
+        name: C
+        concepts: [concept:c_language]
+        why: "Embedded, firmware and systems work."
+        watch: "Pointers, memory and undefined behaviour, in depth."
+
+  frontend_framework:
+    name: Frontend framework
+    choose: one
+    options:
+      react:
+        name: React
+        concepts: [concept:react]
+        why: "The most asked-for frontend library; a large ecosystem."
+        watch: "Hooks, re-renders and state placement are the core of the interview."
+      angular:
+        name: Angular
+        concepts: [concept:typescript, concept:angular]
+        why: "A full framework, common in enterprise and banking teams."
+        watch: "Dependency injection, RxJS and change detection are asked."
+      vue:
+        name: Vue
+        concepts: [concept:vue]
+        why: "Gentle to learn, with a clear reactivity model."
+        watch: "Fewer campus postings name it than React or Angular."
+      nextjs:
+        name: React with Next.js
+        concepts: [concept:react, concept:nextjs]
+        why: "React plus server rendering and routing, for product teams."
+        watch: "You are expected to know React itself first."
+
+  backend_stack:
+    name: Backend stack
+    choose: one
+    options:
+      java_spring:
+        name: Java + Spring Boot
+        concepts: [concept:java_language, concept:spring_boot]
+        why: "The enterprise default; heavily asked in campus drives."
+        watch: "Beans, JPA, transactions and Spring Security are probed."
+      python_django:
+        name: Python + Django
+        concepts: [concept:python_language, concept:django]
+        why: "Batteries included: ORM, admin and auth out of the box."
+        watch: "The ORM's queries (N+1) and the request cycle are asked."
+      python_fastapi:
+        name: Python + FastAPI
+        concepts: [concept:python_language, concept:fastapi]
+        why: "Modern, typed, async APIs; common in AI product teams."
+        watch: "Async, dependency injection and Pydantic validation."
+      node_express:
+        name: Node.js + Express
+        concepts: [concept:javascript, concept:nodejs_express]
+        why: "One language across the stack (MERN); quick to build with."
+        watch: "The event loop, middleware and async error handling."
+      node_nestjs:
+        name: Node.js + NestJS
+        concepts: [concept:typescript, concept:nodejs_express, concept:nestjs]
+        why: "Structured, typed Node services in an Angular-like style."
+        watch: "Needs Node and TypeScript first."
+      go:
+        name: Go
+        concepts: [concept:go_language]
+        why: "Fast, simple services; used by infrastructure-heavy teams."
+        watch: "Fewer frameworks: you build more yourself."
+      dotnet:
+        name: C# + ASP.NET Core
+        concepts: [concept:csharp_dotnet]
+        why: "Microsoft-stack enterprises and consultancies."
+        watch: "Fewer campus postings than Java."
+
+  database:
+    name: Databases
+    choose: many
+    max: 3
+    options:
+      postgresql:
+        name: PostgreSQL
+        concepts: [concept:postgresql]
+        why: "The relational database most product teams reach for."
+        watch: "MVCC, index types and reading EXPLAIN."
+      mysql:
+        name: MySQL
+        concepts: [concept:mysql]
+        why: "Widely deployed relational database."
+        watch: "InnoDB, clustered indexes and replication."
+      mongodb:
+        name: MongoDB
+        concepts: [concept:mongodb]
+        why: "Document store; the M in MERN."
+        watch: "Modelling by access pattern, not by entity."
+      redis:
+        name: Redis
+        concepts: [concept:redis]
+        why: "Caching, rate limits, sessions and queues."
+        watch: "Expiry, eviction and what happens on restart."
+      oracle:
+        name: Oracle / PL-SQL
+        concepts: [concept:oracle_plsql]
+        why: "Banks and enterprise IT."
+        watch: "Stored procedures, cursors and triggers."
+      cassandra:
+        name: Cassandra / DynamoDB
+        concepts: [concept:cassandra]
+        why: "Write-heavy data at very large scale."
+        watch: "Model by query; joins do not exist."
+
+  cloud:
+    name: Cloud platform
+    choose: one
+    options:
+      aws:
+        name: AWS
+        concepts: [concept:aws]
+        why: "The most asked-for cloud in postings."
+        watch: "IAM and VPC networking trip people up."
+      azure:
+        name: Azure
+        concepts: [concept:azure]
+        why: "Enterprises on the Microsoft stack."
+        watch: "Identity (Entra ID) and resource groups."
+      gcp:
+        name: Google Cloud
+        concepts: [concept:gcp]
+        why: "Data and ML-heavy teams (BigQuery, Vertex AI)."
+        watch: "Projects and IAM work differently from AWS."
+
+  mobile_platform:
+    name: Mobile platform
+    choose: one
+    options:
+      android:
+        name: Android (Kotlin)
+        concepts: [concept:kotlin_android]
+        why: "The larger share of phones in India."
+        watch: "Lifecycle, background work and Compose."
+      ios:
+        name: iOS (Swift)
+        concepts: [concept:swift_ios]
+        why: "Product companies with premium users."
+        watch: "Needs a Mac to build; ARC and optionals are asked."
+      cross_platform:
+        name: Flutter / React Native
+        concepts: [concept:react_native_and_flutter]
+        why: "One codebase for both platforms."
+        watch: "Native modules and performance on low-end phones."
+
+  ml_framework:
+    name: Deep learning framework
+    choose: one
+    options:
+      pytorch:
+        name: PyTorch
+        concepts: [concept:pytorch]
+        why: "The default in research and most new production work."
+        watch: "Autograd and writing your own training loop."
+      tensorflow:
+        name: TensorFlow / Keras
+        concepts: [concept:tensorflow]
+        why: "Keras makes models quick; TF Lite for mobile and edge."
+        watch: "Graph versus eager mode, and tf.data pipelines."
+
+  data_processing:
+    name: Data processing tools
+    choose: many
+    max: 3
+    options:
+      spark:
+        name: Apache Spark
+        concepts: [concept:apache_spark]
+        why: "Large-scale batch processing; the most asked data tool."
+        watch: "Partitions, shuffles and skew."
+      airflow:
+        name: Airflow
+        concepts: [concept:airflow]
+        why: "Scheduling and orchestrating pipelines."
+        watch: "Idempotent tasks and backfills."
+      kafka:
+        name: Kafka
+        concepts: [concept:kafka]
+        why: "Streaming and event pipelines."
+        watch: "Partitions, consumer groups and delivery guarantees."
+
+  bi_tool:
+    name: Analysis tools
+    choose: many
+    max: 2
+    options:
+      power_bi_tableau:
+        name: Power BI / Tableau
+        concepts: [concept:bi_dashboards]
+        why: "Dashboards most analyst roles are hired to build."
+        watch: "Data models and DAX, not only charts."
+      excel:
+        name: Excel
+        concepts: [concept:excel_analytics]
+        why: "Still the first analysis tool in most teams."
+        watch: "Lookups, pivots and building a model others can read."
+      sap:
+        name: SAP HANA / BW
+        concepts: [concept:bi_dashboards, concept:sap_platform]
+        why: "Enterprise reporting on SAP data."
+        watch: "Asked by the companies that run SAP."

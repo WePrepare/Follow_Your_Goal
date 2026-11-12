@@ -1,0 +1,629 @@
+# =============================================================================
+#  THE ROLE CATALOGUE — what a student can set as a goal
+#
+#  The source of truth is the placement cell's Haveloc postings (the DATA
+#  repo: 80 postings for the 2027 batch). Every role here exists because a
+#  posting named it, or because M02's archetype library (which campus drives
+#  were already mapped to) holds it. `haveloc` lists the phrases a posting's
+#  role line or title must contain for that posting to count as this role;
+#  `jobs/sync_haveloc.py` reads the postings, matches them, and writes
+#  `haveloc_index.json` with each role's ACTUAL names as the portal printed
+#  them, the companies, and how often each skill was asked for. Nothing in
+#  this file claims a posting count: that is measured, not written.
+#
+#  A role is a mix of competency AREAS (areas.yaml). The weights are the
+#  default interview mix and the default importance of each area for
+#  readiness; a student can change the interview mix per goal.
+#
+#  `m02` links a role to M02's archetype, so a job description M02 parsed and
+#  a goal speak the same role vocabulary.
+# =============================================================================
+
+version: "2026.11.12"
+
+categories:
+  - {id: software_engineering, name: Software engineering}
+  - {id: frontend, name: Frontend development}
+  - {id: backend, name: Backend development}
+  - {id: full_stack, name: Full stack development}
+  - {id: mobile, name: Mobile development}
+  - {id: ai_ml, name: AI and ML engineering}
+  - {id: data_science, name: Data science}
+  - {id: data_engineering, name: Data engineering}
+  - {id: data_analytics, name: Data analytics and BI}
+  - {id: cloud_devops, name: Cloud, DevOps and SRE}
+  - {id: cybersecurity, name: Cybersecurity}
+  - {id: database, name: Database engineering}
+  - {id: systems, name: Systems, embedded and hardware}
+  - {id: qa, name: QA and test automation}
+  - {id: product, name: Product and project management}
+  - {id: business, name: Business, consulting and sales}
+  - {id: support, name: Support and operations}
+  - {id: other, name: Other roles in the postings}
+
+roles:
+  # ── Software engineering ──────────────────────────────────────────────────
+  software_engineer:
+    name: Software Engineer (SDE)
+    category: software_engineering
+    summary: The campus SDE interview — problem solving, CS fundamentals and one language in depth.
+    haveloc: [software engineer, software developer, sde, software engineering intern, trainee software engineer, associate engineer, software development]
+    m02: sde_1
+    areas: {dsa: 0.35, oop: 0.12, operating_systems: 0.1, databases: 0.1, networking: 0.08, language: 0.1, engineering_practice: 0.05, behavioural: 0.1}
+    stack: {language: java, database: [mysql]}
+
+  java_developer:
+    name: Java Developer
+    category: software_engineering
+    summary: Core Java in depth, then Spring Boot services and the SQL behind them.
+    haveloc: [only java, java developer, core java]
+    m02: backend_engineer
+    areas: {language: 0.2, oop: 0.15, dsa: 0.2, backend: 0.15, databases: 0.12, engineering_practice: 0.08, behavioural: 0.1}
+    stack: {language: java, backend_stack: java_spring, database: [mysql]}
+
+  python_developer:
+    name: Python Developer
+    category: software_engineering
+    summary: Python in depth, writing services and scripts, and the data structures under them.
+    haveloc: [python developer]
+    m02: backend_engineer
+    areas: {language: 0.22, dsa: 0.2, backend: 0.15, databases: 0.12, oop: 0.08, engineering_practice: 0.08, testing: 0.05, behavioural: 0.1}
+    stack: {language: python, backend_stack: python_fastapi, database: [postgresql]}
+
+  application_engineer:
+    name: Application Engineer
+    category: software_engineering
+    summary: Build and maintain business applications, keep them running, and fix what breaks.
+    haveloc: [application engineer, application development]
+    m02: sde_1
+    areas: {dsa: 0.2, databases: 0.15, backend: 0.12, oop: 0.1, support: 0.12, engineering_practice: 0.08, language: 0.08, behavioural: 0.15}
+    stack: {language: java, backend_stack: java_spring, database: [oracle]}
+
+  member_technical_staff:
+    name: Member of Technical Staff (Systems)
+    category: software_engineering
+    summary: Storage and systems software — C/C++, operating systems, concurrency and networks.
+    haveloc: [member technical staff, mts intern, mts]
+    m02: sde_1
+    areas: {dsa: 0.25, operating_systems: 0.18, systems_programming: 0.17, networking: 0.12, language: 0.1, engineering_practice: 0.08, behavioural: 0.1}
+    stack: {language: cpp}
+
+  specialist_programmer:
+    name: Specialist Programmer
+    category: software_engineering
+    summary: The high-bar coding track — advanced algorithms under time pressure, explained clearly.
+    haveloc: [specialist programmer]
+    m02: sde_1
+    areas: {dsa: 0.35, competitive_programming: 0.25, oop: 0.1, databases: 0.08, operating_systems: 0.07, language: 0.05, behavioural: 0.1}
+    stack: {language: cpp}
+
+  digital_specialist_engineer:
+    name: Digital Specialist Engineer
+    category: software_engineering
+    summary: Coding plus a modern stack — fundamentals, one framework, and the cloud it runs on.
+    haveloc: [digital specialist engineer, digital specialist]
+    m02: sde_1
+    areas: {dsa: 0.25, oop: 0.1, databases: 0.1, backend: 0.12, devops: 0.08, operating_systems: 0.07, aptitude: 0.08, behavioural: 0.2}
+    stack: {language: java, backend_stack: java_spring, database: [mysql], cloud: aws}
+
+  programmer_analyst:
+    name: Programmer Analyst
+    category: software_engineering
+    summary: Write, debug and support business software; SQL and problem solving carry the interview.
+    haveloc: [programmer analyst, programmer/analyst]
+    m02: consultant
+    areas: {dsa: 0.22, databases: 0.18, oop: 0.12, language: 0.1, support: 0.1, aptitude: 0.1, behavioural: 0.18}
+    stack: {language: java, database: [oracle]}
+
+  platform_engineer:
+    name: Platform Engineer
+    category: software_engineering
+    summary: Build the internal platform other engineers ship on — services, tooling and reliability.
+    haveloc: [platform engineer]
+    m02: devops_engineer
+    areas: {dsa: 0.2, backend: 0.15, devops: 0.15, system_design: 0.15, platform_operations: 0.1, language: 0.1, behavioural: 0.15}
+    stack: {language: go, backend_stack: go, cloud: aws}
+
+  ai_assisted_software_engineer:
+    name: AI-Enabled Software Engineer
+    category: software_engineering
+    summary: Ship full-stack software with LLM features — RAG, prompts and agents — and the code around them.
+    haveloc: [ace frontier engineer, ai enabled development, ai enabled software engineering, frontier engineer]
+    m02: fullstack_engineer
+    areas: {generative_ai: 0.25, backend: 0.15, frontend: 0.1, dsa: 0.15, databases: 0.08, engineering_practice: 0.07, devops: 0.05, behavioural: 0.15}
+    stack: {language: python, backend_stack: python_fastapi, frontend_framework: react, database: [postgresql]}
+
+  # ── Frontend ──────────────────────────────────────────────────────────────
+  frontend_engineer:
+    name: Frontend Engineer
+    category: frontend
+    summary: The browser in depth — JavaScript, a framework, performance and accessibility.
+    haveloc: [frontend developer, front-end engineer, front end engineer, frontend engineer, frontend development, front end development, ui developer]
+    m02: frontend_engineer
+    areas: {frontend: 0.45, dsa: 0.15, networking: 0.08, testing: 0.07, engineering_practice: 0.07, system_design: 0.06, behavioural: 0.12}
+    stack: {frontend_framework: react}
+
+  web_developer:
+    name: Web Developer
+    category: frontend
+    summary: Build complete websites — HTML, CSS, JavaScript, a framework and a simple backend.
+    haveloc: [web developer, web development, web applications]
+    m02: frontend_engineer
+    areas: {frontend: 0.4, backend: 0.12, databases: 0.1, dsa: 0.13, networking: 0.08, engineering_practice: 0.05, behavioural: 0.12}
+    stack: {frontend_framework: react, backend_stack: node_express, database: [mongodb]}
+
+  ui_ux_designer:
+    name: UI/UX Designer
+    category: frontend
+    summary: Research users, design flows and interfaces, and hand designs to engineers.
+    haveloc: [ui/ux, ux designer, ui ux, product designer, ui/ux design]
+    m02: ui_ux_designer
+    areas: {ux_design: 0.45, product: 0.15, frontend: 0.12, writing: 0.08, behavioural: 0.2}
+    stack: {frontend_framework: react}
+
+  # ── Backend ───────────────────────────────────────────────────────────────
+  backend_engineer:
+    name: Backend Developer
+    category: backend
+    summary: APIs, data and the services behind them — designed to stay up under load.
+    haveloc: [backend developer, backend development, back end developer, backend engineer]
+    m02: backend_engineer
+    areas: {backend: 0.3, databases: 0.15, dsa: 0.15, system_design: 0.12, devops: 0.06, operating_systems: 0.05, networking: 0.05, behavioural: 0.12}
+    stack: {backend_stack: java_spring, database: [postgresql, redis], cloud: aws}
+
+  # ── Full stack ────────────────────────────────────────────────────────────
+  full_stack_developer:
+    name: Full Stack Developer
+    category: full_stack
+    summary: Frontend to database to deployment — and how the parts fit at scale.
+    haveloc: [full stack, fullstack, full-stack]
+    m02: fullstack_engineer
+    areas: {frontend: 0.2, backend: 0.25, databases: 0.15, system_design: 0.15, dsa: 0.1, devops: 0.05, behavioural: 0.1}
+    stack: {frontend_framework: react, backend_stack: node_express, database: [postgresql, redis], cloud: aws}
+
+  mern_stack_developer:
+    name: MERN Stack Developer
+    category: full_stack
+    summary: MongoDB, Express, React and Node — one language end to end.
+    haveloc: [mern, mern stack]
+    m02: fullstack_engineer
+    areas: {frontend: 0.25, backend: 0.25, databases: 0.12, dsa: 0.12, system_design: 0.08, devops: 0.06, behavioural: 0.12}
+    stack: {frontend_framework: react, backend_stack: node_express, database: [mongodb], cloud: aws}
+
+  # ── Mobile ────────────────────────────────────────────────────────────────
+  mobile_app_developer:
+    name: Mobile App Developer
+    category: mobile
+    summary: Build apps people keep — lifecycle, offline, performance and the APIs behind them.
+    haveloc: [mobile app development, mobile app design, mobile developer, app developer, flutter]
+    m02: mobile_engineer
+    areas: {mobile: 0.4, dsa: 0.15, backend: 0.1, oop: 0.1, engineering_practice: 0.08, behavioural: 0.17}
+    stack: {mobile_platform: cross_platform}
+
+  android_developer:
+    name: Android Developer
+    category: mobile
+    summary: Kotlin, the Android lifecycle, Compose and apps that survive a bad network.
+    haveloc: [android developer, android]
+    m02: mobile_engineer
+    areas: {mobile: 0.4, dsa: 0.15, oop: 0.12, language: 0.08, engineering_practice: 0.08, behavioural: 0.17}
+    stack: {mobile_platform: android, language: java}
+
+  ios_developer:
+    name: iOS Developer
+    category: mobile
+    summary: Swift, SwiftUI and UIKit, memory and the iOS app lifecycle.
+    haveloc: [ios developer, ios]
+    m02: mobile_engineer
+    areas: {mobile: 0.45, dsa: 0.15, oop: 0.12, engineering_practice: 0.1, behavioural: 0.18}
+    stack: {mobile_platform: ios}
+
+  # ── AI and ML ─────────────────────────────────────────────────────────────
+  ml_engineer:
+    name: Machine Learning Engineer
+    category: ai_ml
+    summary: Train, evaluate and ship models — the ML fundamentals and the engineering around them.
+    haveloc: [machine learning engineer, ml engineer, aiml, ai/ml engineer, ai ml]
+    m02: ml_engineer
+    areas: {ml: 0.25, deep_learning: 0.2, mlops: 0.12, dsa: 0.13, language: 0.08, analytics: 0.05, behavioural: 0.12, generative_ai: 0.05}
+    stack: {language: python, ml_framework: pytorch, cloud: aws}
+
+  genai_engineer:
+    name: Generative AI / LLM Engineer
+    category: ai_ml
+    summary: Build with language models — RAG, prompting, agents, evaluation and fine-tuning.
+    haveloc: [ai intern, generative ai, ai application development, llm, ai/ml engineer intern, agentic ai]
+    m02: ml_engineer
+    areas: {generative_ai: 0.35, deep_learning: 0.12, nlp: 0.1, backend: 0.1, ml: 0.08, dsa: 0.1, behavioural: 0.15}
+    stack: {language: python, backend_stack: python_fastapi, ml_framework: pytorch, cloud: azure}
+
+  computer_vision_engineer:
+    name: Computer Vision Engineer
+    category: ai_ml
+    summary: Detection, segmentation and image processing — and getting models fast on real devices.
+    haveloc: [computer vision, cvml, image processing, cv ml]
+    m02: ml_engineer
+    areas: {computer_vision: 0.3, deep_learning: 0.25, ml: 0.12, dsa: 0.1, language: 0.08, behavioural: 0.15}
+    stack: {language: python, ml_framework: pytorch}
+
+  nlp_engineer:
+    name: NLP Engineer
+    category: ai_ml
+    summary: Text pipelines, embeddings, transformers and language models in production.
+    haveloc: [nlp engineer, natural language processing, speech processing]
+    m02: ml_engineer
+    areas: {nlp: 0.3, deep_learning: 0.2, generative_ai: 0.15, ml: 0.1, dsa: 0.1, behavioural: 0.15}
+    stack: {language: python, ml_framework: pytorch}
+
+  mlops_engineer:
+    name: MLOps Engineer
+    category: ai_ml
+    summary: Pipelines, registries, serving and monitoring — the path from notebook to production.
+    haveloc: [mlops, model deployment, ml platform]
+    m02: ml_engineer
+    areas: {mlops: 0.3, devops: 0.2, ml: 0.15, platform_operations: 0.1, dsa: 0.1, behavioural: 0.15}
+    stack: {language: python, cloud: aws, ml_framework: pytorch}
+
+  edge_ai_engineer:
+    name: Edge AI Engineer
+    category: ai_ml
+    summary: Make models run on small devices — quantisation, ONNX/TensorRT and embedded Linux.
+    haveloc: [edge deployment, edge ai, jetson]
+    m02: ml_engineer
+    areas: {computer_vision: 0.2, mlops: 0.2, deep_learning: 0.15, embedded: 0.15, systems_programming: 0.1, behavioural: 0.2}
+    stack: {language: cpp, ml_framework: pytorch}
+
+  ai_research_engineer:
+    name: AI Research Engineer
+    category: ai_ml
+    summary: Read papers, run careful experiments, and reproduce results others can trust.
+    haveloc: [research intern, research engineer, research associate]
+    m02: research_intern
+    areas: {deep_learning: 0.25, ml: 0.25, reinforcement_learning: 0.1, analytics: 0.1, dsa: 0.1, language: 0.05, behavioural: 0.15}
+    stack: {language: python, ml_framework: pytorch}
+
+  ai_analyst:
+    name: AI Analyst
+    category: ai_ml
+    summary: Turn data and models into business answers — analytics, ML and GenAI workflows.
+    haveloc: [ai - analyst, ai analyst]
+    m02: data_scientist
+    areas: {ml: 0.2, generative_ai: 0.15, analytics: 0.2, data_engineering: 0.1, consulting: 0.1, behavioural: 0.15, aptitude: 0.1}
+    stack: {language: python, bi_tool: [power_bi_tableau], data_processing: [spark]}
+
+  # ── Data science ──────────────────────────────────────────────────────────
+  data_scientist:
+    name: Data Scientist
+    category: data_science
+    summary: Statistics, modelling and experiments that change a decision.
+    haveloc: [data scientist, data science intern, data science inten, ds interns, data science]
+    m02: data_scientist
+    areas: {ml: 0.28, analytics: 0.22, deep_learning: 0.1, applied_ml: 0.1, dsa: 0.08, behavioural: 0.12, consulting: 0.1}
+    stack: {language: python, ml_framework: pytorch, bi_tool: [power_bi_tableau]}
+
+  decision_scientist:
+    name: Decision Scientist
+    category: data_science
+    summary: Business problems solved with data — cases, statistics, SQL and clear storytelling.
+    haveloc: [decision scientist, decision sciences]
+    m02: data_scientist
+    areas: {analytics: 0.3, consulting: 0.2, ml: 0.15, aptitude: 0.15, behavioural: 0.2}
+    stack: {language: python, bi_tool: [excel, power_bi_tableau]}
+
+  # ── Data engineering ──────────────────────────────────────────────────────
+  data_engineer:
+    name: Data Engineer
+    category: data_engineering
+    summary: Pipelines and warehouses that deliver correct data on time, at scale.
+    haveloc: [data engineer, de intern, data engineering, associate data engineer]
+    m02: data_engineer
+    areas: {data_engineering: 0.3, databases: 0.18, dsa: 0.12, analytics: 0.08, devops: 0.08, language: 0.08, behavioural: 0.16}
+    stack: {language: python, data_processing: [spark, airflow], database: [postgresql], cloud: aws}
+
+  big_data_engineer:
+    name: Big Data Engineer
+    category: data_engineering
+    summary: Distributed processing at scale — Spark, streaming, partitions and the cost of a shuffle.
+    haveloc: [big data, big data engineer, hadoop]
+    m02: data_engineer
+    areas: {data_engineering: 0.35, system_design: 0.12, databases: 0.13, dsa: 0.1, devops: 0.1, language: 0.05, behavioural: 0.15}
+    stack: {language: python, data_processing: [spark, kafka], database: [cassandra], cloud: gcp}
+
+  # ── Data analytics ────────────────────────────────────────────────────────
+  data_analyst:
+    name: Data Analyst
+    category: data_analytics
+    summary: SQL, spreadsheets, dashboards and statistics — and saying what the numbers mean.
+    haveloc: [data analyst, data analysis, analytics]
+    m02: data_analyst
+    areas: {analytics: 0.4, databases: 0.15, consulting: 0.1, aptitude: 0.15, behavioural: 0.2}
+    stack: {bi_tool: [excel, power_bi_tableau], language: python}
+
+  business_intelligence_engineer:
+    name: Business Intelligence Engineer
+    category: data_analytics
+    summary: Model data for reporting and build the dashboards a business runs on.
+    haveloc: [business intel, business intelligence, bi engineer]
+    m02: data_analyst
+    areas: {analytics: 0.3, data_engineering: 0.2, databases: 0.2, consulting: 0.1, behavioural: 0.2}
+    stack: {bi_tool: [power_bi_tableau], database: [postgresql], language: python}
+
+  sap_bi_developer:
+    name: BI Developer (SAP HANA)
+    category: data_analytics
+    summary: Reporting on SAP — HANA models, warehousing, SQL and dashboards.
+    haveloc: [bi-hana, sap bi, hana developer]
+    m02: data_analyst
+    areas: {analytics: 0.25, data_engineering: 0.25, databases: 0.2, business_analysis: 0.1, behavioural: 0.2}
+    stack: {bi_tool: [sap], database: [oracle]}
+
+  # ── Cloud, DevOps and SRE ─────────────────────────────────────────────────
+  cloud_engineer:
+    name: Cloud Engineer
+    category: cloud_devops
+    summary: Build and run infrastructure on a public cloud — networks, identity, compute and cost.
+    haveloc: [cloud engineer, cloud computing, cloud services, cloud native]
+    m02: cloud_engineer
+    areas: {devops: 0.35, platform_operations: 0.15, networking: 0.15, security: 0.1, operating_systems: 0.08, behavioural: 0.17}
+    stack: {cloud: aws, language: python}
+
+  devops_engineer:
+    name: DevOps Engineer
+    category: cloud_devops
+    summary: Pipelines, containers and infrastructure as code — shipping safely, many times a day.
+    haveloc: [devops, devops engineer, ci/cd]
+    m02: devops_engineer
+    areas: {devops: 0.35, platform_operations: 0.2, operating_systems: 0.1, networking: 0.08, dsa: 0.07, behavioural: 0.2}
+    stack: {cloud: aws, language: python}
+
+  site_reliability_engineer:
+    name: Site Reliability Engineer
+    category: cloud_devops
+    summary: Keep systems up — SLOs, observability, incidents and reliable design.
+    haveloc: [site reliability, sre]
+    m02: devops_engineer
+    areas: {platform_operations: 0.3, system_design: 0.15, devops: 0.15, operating_systems: 0.1, networking: 0.1, dsa: 0.05, behavioural: 0.15}
+    stack: {cloud: gcp, language: go}
+
+  # ── Cybersecurity ─────────────────────────────────────────────────────────
+  security_analyst:
+    name: Security Analyst (SOC)
+    category: cybersecurity
+    summary: Detect, investigate and respond — logs, networks and a calm incident process.
+    haveloc: [security analyst, soc analyst, cyber defense, cyber defence]
+    m02: security_analyst
+    areas: {security_operations: 0.3, security: 0.25, networking: 0.15, operating_systems: 0.1, behavioural: 0.2}
+    stack: {language: python}
+
+  cybersecurity_engineer:
+    name: Cybersecurity Engineer
+    category: cybersecurity
+    summary: Secure products and identity — threat modelling, secure development and cloud security.
+    haveloc: [cybersecurity engineering, cybersecurity, cyber security, product security, identity]
+    m02: security_analyst
+    areas: {security: 0.35, security_operations: 0.2, networking: 0.1, backend: 0.08, generative_ai: 0.05, devops: 0.05, behavioural: 0.17}
+    stack: {language: python, cloud: azure}
+
+  offensive_security_engineer:
+    name: Offensive Security Engineer
+    category: cybersecurity
+    summary: Find what breaks first — web and network exploitation, CTF thinking and clear reports.
+    haveloc: [offensive security, penetration tester, pentester, bug bounty, ctfs]
+    m02: security_analyst
+    areas: {offensive_security: 0.35, security: 0.2, networking: 0.1, operating_systems: 0.1, systems_programming: 0.08, behavioural: 0.17}
+    stack: {language: c}
+
+  application_security_engineer:
+    name: Application Security Engineer
+    category: cybersecurity
+    summary: Secure code and APIs — the OWASP Top 10, reviews and security in the pipeline.
+    haveloc: [application security, secure software development, secure coding]
+    m02: security_analyst
+    areas: {security: 0.35, backend: 0.15, offensive_security: 0.1, engineering_practice: 0.1, devops: 0.1, behavioural: 0.2}
+    stack: {language: python, backend_stack: python_django}
+
+  # ── Database engineering ──────────────────────────────────────────────────
+  database_administrator:
+    name: Database Administrator
+    category: database
+    summary: Keep databases fast, safe and recoverable — indexes, replication, backups and tuning.
+    haveloc: [database administrator, dba, rdbms]
+    m02: dba
+    areas: {databases: 0.4, system_design: 0.12, operating_systems: 0.1, support: 0.1, security: 0.08, behavioural: 0.2}
+    stack: {database: [postgresql, oracle]}
+
+  database_developer:
+    name: Database Developer (SQL / PL-SQL)
+    category: database
+    summary: Write the SQL, procedures and models applications depend on.
+    haveloc: [pl/sql, plsql, sql developer, database developer, teradata]
+    m02: dba
+    areas: {databases: 0.45, analytics: 0.1, dsa: 0.1, data_engineering: 0.1, aptitude: 0.05, behavioural: 0.2}
+    stack: {database: [oracle, postgresql]}
+
+  # ── Systems, embedded and hardware ────────────────────────────────────────
+  embedded_software_engineer:
+    name: Embedded Software Engineer
+    category: systems
+    summary: Firmware in C on microcontrollers — interrupts, RTOS and the protocols between chips.
+    haveloc: [embedded engineer, embedded software, embedded systems, embedded, firmware, iot]
+    m02: embedded_engineer
+    areas: {embedded: 0.4, operating_systems: 0.12, dsa: 0.12, systems_programming: 0.1, hardware: 0.08, behavioural: 0.18}
+    stack: {language: c}
+
+  fpga_engineer:
+    name: FPGA / VLSI Engineer
+    category: systems
+    summary: Digital design in an HDL — synthesis, timing and verification.
+    haveloc: [fpga, vlsi, hardware intern, hardware engineer]
+    m02: embedded_engineer
+    areas: {hardware: 0.45, embedded: 0.2, systems_programming: 0.1, behavioural: 0.25}
+    stack: {language: c}
+
+  dsp_engineer:
+    name: DSP Engineer
+    category: systems
+    summary: Signals, filters and transforms — implemented efficiently.
+    haveloc: [dsp intern, signal processing, dsp]
+    m02: embedded_engineer
+    areas: {hardware: 0.35, embedded: 0.2, ml: 0.1, systems_programming: 0.1, behavioural: 0.25}
+    stack: {language: c}
+
+  robotics_engineer:
+    name: Robotics Engineer
+    category: systems
+    summary: Kinematics, control and perception — making a robot move where it should.
+    haveloc: [robotics intern, robotics systems, robotics, autonomous drones]
+    m02: embedded_engineer
+    areas: {robotics: 0.35, computer_vision: 0.15, embedded: 0.15, dsa: 0.1, language: 0.05, behavioural: 0.2}
+    stack: {language: cpp, ml_framework: pytorch}
+
+  systems_software_engineer:
+    name: Systems Software Engineer
+    category: systems
+    summary: Fast, correct low-level code — C++, memory, caches and the processor underneath.
+    haveloc: [research engineer/ software engineer, processor architecture, systems engineer, c/c++ programming]
+    m02: embedded_engineer
+    areas: {systems_programming: 0.3, operating_systems: 0.2, dsa: 0.2, language: 0.1, behavioural: 0.2}
+    stack: {language: cpp}
+
+  network_engineer:
+    name: Network Engineer
+    category: systems
+    summary: Routing, switching and network troubleshooting — and the security around them.
+    haveloc: [network engineer, network, networking]
+    m02: network_engineer
+    areas: {network_engineering: 0.4, networking: 0.2, security: 0.1, operating_systems: 0.08, behavioural: 0.22}
+    stack: {language: python}
+
+  # ── QA ────────────────────────────────────────────────────────────────────
+  qa_engineer:
+    name: Quality Assurance Engineer
+    category: qa
+    summary: Find the bugs before users do — test design, automation and clear bug reports.
+    haveloc: [quality assurance, qa, test intern, testing, quality assurance eng]
+    m02: qa_engineer
+    areas: {testing: 0.4, dsa: 0.12, databases: 0.1, engineering_practice: 0.1, networking: 0.06, behavioural: 0.22}
+    stack: {language: python}
+
+  sdet:
+    name: SDET / Test Automation Engineer
+    category: qa
+    summary: Engineer the test suite — frameworks, API and UI automation, and tests in CI.
+    haveloc: [sdet, test automation, automation engineer, test automation framework]
+    m02: qa_engineer
+    areas: {testing: 0.35, dsa: 0.15, language: 0.12, devops: 0.1, oop: 0.08, behavioural: 0.2}
+    stack: {language: java}
+
+  # ── Product and project ───────────────────────────────────────────────────
+  associate_product_manager:
+    name: Associate Product Manager
+    category: product
+    summary: Decide what to build and why — product sense, metrics, prioritisation and users.
+    haveloc: [product manager, associate product, apm]
+    m02: product_manager
+    areas: {product: 0.4, consulting: 0.15, analytics: 0.1, ux_design: 0.08, aptitude: 0.07, behavioural: 0.2}
+    stack: {bi_tool: [excel]}
+
+  product_analyst:
+    name: Product Analyst
+    category: product
+    summary: Measure the product — funnels, experiments and the story the data tells.
+    haveloc: [product analyst]
+    m02: product_manager
+    areas: {analytics: 0.35, product: 0.25, consulting: 0.1, databases: 0.1, behavioural: 0.2}
+    stack: {bi_tool: [power_bi_tableau, excel]}
+
+  project_coordinator:
+    name: Project Coordinator
+    category: product
+    summary: Keep a project on track — plans, risks, stakeholders and honest status.
+    haveloc: [project management, project coordinator, project manager]
+    m02: business_analyst
+    areas: {business_analysis: 0.35, product: 0.1, aptitude: 0.15, writing: 0.1, behavioural: 0.3}
+    stack: {bi_tool: [excel]}
+
+  # ── Business, consulting and sales ────────────────────────────────────────
+  business_analyst:
+    name: Business Analyst
+    category: business
+    summary: Turn a business need into requirements engineers can build — and check it got built.
+    haveloc: [business analyst, functional consultant, process analyst]
+    m02: business_analyst
+    areas: {business_analysis: 0.35, analytics: 0.15, databases: 0.1, consulting: 0.1, aptitude: 0.1, behavioural: 0.2}
+    stack: {bi_tool: [excel, power_bi_tableau]}
+
+  technology_consultant:
+    name: Technology Consultant / Analyst
+    category: business
+    summary: Solve client problems with technology — cases, communication and broad technical grounding.
+    haveloc: [technology analyst, consulting, consultant, analyst]
+    m02: consultant
+    areas: {consulting: 0.3, aptitude: 0.15, databases: 0.1, generative_ai: 0.05, business_analysis: 0.1, behavioural: 0.3}
+    stack: {bi_tool: [excel]}
+
+  presales_solutions_engineer:
+    name: Application Specialist / Pre-sales
+    category: business
+    summary: Show what a product does for a customer — demos, objections and technical answers.
+    haveloc: [application specialist, pre sales, presales, solutions engineer]
+    m02: sales_bd
+    areas: {sales: 0.35, product: 0.15, support: 0.1, writing: 0.1, behavioural: 0.3}
+    stack: {bi_tool: [excel]}
+
+  sales_business_development:
+    name: Sales / Business Development
+    category: business
+    summary: Find customers, understand their need, and close — with numbers to back you.
+    haveloc: [sales, business development, sales representative]
+    m02: sales_bd
+    areas: {sales: 0.4, consulting: 0.1, aptitude: 0.15, behavioural: 0.35}
+    stack: {bi_tool: [excel]}
+
+  hr_talent_acquisition:
+    name: HR / Talent Acquisition
+    category: business
+    summary: Find, assess and look after people — interviewing, judgement and communication.
+    haveloc: [human resources, talent acquisition, recruiter, hr executive, csr facilitator]
+    m02: hr_recruiter
+    areas: {behavioural: 0.45, writing: 0.15, business_analysis: 0.1, sales: 0.1, aptitude: 0.2}
+    stack: {bi_tool: [excel]}
+
+  # ── Support and operations ────────────────────────────────────────────────
+  support_engineer:
+    name: Support Engineer
+    category: support
+    summary: Diagnose and fix production issues, and keep the customer informed while you do.
+    haveloc: [support engineer, customer support, technical support, application support, production support]
+    m02: support_engineer
+    areas: {support: 0.35, operating_systems: 0.1, networking: 0.12, databases: 0.13, behavioural: 0.3}
+    stack: {language: python}
+
+  # ── Other roles the postings name ─────────────────────────────────────────
+  content_copywriter:
+    name: Junior Copywriter
+    category: other
+    summary: Write for a brand — campaigns, social, SEO and email — on deadline.
+    haveloc: [copywriter, copy intern, content writing]
+    m02: null
+    areas: {writing: 0.5, product: 0.1, behavioural: 0.4}
+    stack: {}
+
+  mechanical_design_engineer:
+    name: Mechanical / Product Design Engineer
+    category: other
+    summary: Mechanical design roles in the postings. Their core topics are not in the question bank yet; aptitude, reasoning and behavioural rounds are.
+    haveloc: [mechanical engineer, mechanical engineering, product design]
+    m02: null
+    outside_scope: The core mechanical topics (design, CAD, FEA, materials) are not in the platform's concept graph yet, so this goal prepares the aptitude, reasoning and HR rounds only.
+    areas: {aptitude: 0.4, consulting: 0.1, behavioural: 0.5}
+    stack: {}
+
+  graduate_engineer_trainee:
+    name: Graduate Engineer Trainee
+    category: other
+    summary: General trainee and apprentice programmes — aptitude, fundamentals and a good HR round.
+    haveloc: [graduate intern, apprentice, trainee, summer internship, engineering roles, it roles, hackathon]
+    m02: consultant
+    areas: {aptitude: 0.2, dsa: 0.2, oop: 0.1, databases: 0.1, operating_systems: 0.05, networking: 0.05, behavioural: 0.3}
+    stack: {language: java}

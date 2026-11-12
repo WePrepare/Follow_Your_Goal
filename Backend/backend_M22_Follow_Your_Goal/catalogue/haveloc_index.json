@@ -1,0 +1,2744 @@
+{
+ "synced_at": "2026-11-12T16:58:50+00:00",
+ "source": "DATA",
+ "postings": 80,
+ "catalogue_version": "2026.11.12",
+ "roles": {
+  "software_engineer": {
+   "count": 18,
+   "companies": [
+    "SLB",
+    "HyperVerge",
+    "Constelli Signals Private Limited",
+    "IBM",
+    "Caterpillar",
+    "NCompass",
+    "Honeywell",
+    "CynLr",
+    "Viasat",
+    "Recruit CRM",
+    "ISSQUARED",
+    "FOODHUB",
+    "SIGMOID",
+    "FLAM",
+    "Cisco",
+    "AutoRABIT",
+    "FedEx",
+    "Rocket India (Mr. Cooper Group)"
+   ],
+   "names": [
+    "SLB - Full Stack Software Engineer | BTech 2027 POB",
+    "Software Development Engineer (SDE) Intern and Data Engineer (DE) Intern",
+    "DSP Intern | CS Test Intern | Software Engineering Intern",
+    "Software Developer",
+    "Software Engineer | Associate Engineer",
+    "Software Engineering Intern",
+    "Software Engineer Intern",
+    "Trainee Software Engineer",
+    "Software Engineer",
+    "DE Intern + SDE Trainee",
+    "SDE Internship",
+    "Software Engineer – Trainee"
+   ],
+   "postings": [
+    {
+     "file": "07 SLB _ SLB - Full Stack Software Engineer _ BTech 2027 POB.txt",
+     "company": "SLB",
+     "title": "SLB - Full Stack Software Engineer | BTech 2027 POB",
+     "role": "",
+     "ctc_lpa": 19.74,
+     "via": "title"
+    },
+    {
+     "file": "09 HyperVerge _ HyperVerge _ Opportunity for B.Tech 2027POB.txt",
+     "company": "HyperVerge",
+     "title": "HyperVerge : Opportunity for B.Tech 2027POB",
+     "role": "Software Development Engineer (SDE) Intern and Data Engineer (DE) Intern",
+     "ctc_lpa": 16.0,
+     "via": "role"
+    },
+    {
+     "file": "12 Constelli Signals Private Limited _ Constelli Signals Private Limited _ B. Tech 2027POB __.txt",
+     "company": "Constelli Signals Private Limited",
+     "title": "Constelli Signals Private Limited | B. Tech 2027POB ||",
+     "role": "DSP Intern | CS Test Intern | Software Engineering Intern",
+     "ctc_lpa": 8.0,
+     "via": "role"
+    },
+    {
+     "file": "13 IBM _ IBM CIO _ B.Tech_ M.Tech_ MCA and M.Sc __ 2027 POB.txt",
+     "company": "IBM",
+     "title": "IBM CIO : B.Tech, M.Tech, MCA and M.Sc || 2027 POB",
+     "role": "Software Developer",
+     "ctc_lpa": 10.75,
+     "via": "role"
+    },
+    {
+     "file": "20 Caterpillar _ Caterpillar Internship plus Full Time opportunity for BTech_MTech - Software _ Robotics - 2027 batch.txt",
+     "company": "Caterpillar",
+     "title": "Caterpillar Internship plus Full Time opportunity for BTech/MTech - Software & Robotics - 2027 batch",
+     "role": "Software Engineer | Associate Engineer",
+     "ctc_lpa": 17.75,
+     "via": "role"
+    },
+    {
+     "file": "p2-02 NCompass _ NCompass _ B.Tech _ MCA 2027 POB.txt",
+     "company": "NCompass",
+     "title": "NCompass : B.Tech & MCA 2027 POB",
+     "role": "Software Developer",
+     "ctc_lpa": 6.5,
+     "via": "role"
+    },
+    {
+     "file": "p2-03 Honeywell _ Honeywell Technologies _ Software Engineering Intern _ B. Tech CSE _ related branches _ 2027POB __.txt",
+     "company": "Honeywell",
+     "title": "Honeywell Technologies | Software Engineering Intern | B. Tech CSE & related branches | 2027POB ||",
+     "role": "Software Engineering Intern",
+     "ctc_lpa": 10.2,
+     "via": "role"
+    },
+    {
+     "file": "p2-09 CynLr _ Cynlr _ Opportunity for BTech 2027 batch.txt",
+     "company": "CynLr",
+     "title": "Cynlr : Opportunity for BTech 2027 batch",
+     "role": "JD roles - check attachment",
+     "ctc_lpa": 20.0,
+     "via": "skills"
+    },
+    {
+     "file": "p2-12 Viasat _ Viasat _ Opportuntity for B.Tech 2027 POB.txt",
+     "company": "Viasat",
+     "title": "Viasat : Opportuntity for B.Tech 2027 POB",
+     "role": "Software Engineer Intern",
+     "ctc_lpa": 12.6,
+     "via": "role"
+    },
+    {
+     "file": "p2-14 Recruit CRM _ Recruit CRM - Remote Trainee Software Engineer Opportunity - 2027.txt",
+     "company": "Recruit CRM",
+     "title": "Recruit CRM - Remote Trainee Software Engineer Opportunity - 2027",
+     "role": "Trainee Software Engineer",
+     "ctc_lpa": 9.0,
+     "via": "role"
+    },
+    {
+     "file": "p2-19 ISSQUARED _ ISSQUARED__ B.Tech_M.Tech_MCA 2027 POB.txt",
+     "company": "ISSQUARED",
+     "title": "ISSQUARED®: B.Tech/M.Tech/MCA 2027 POB",
+     "role": "Software Engineer",
+     "ctc_lpa": 6.0,
+     "via": "role"
+    },
+    {
+     "file": "p3-02 FOODHUB _ Foodhub for BTech 2027 batch.txt",
+     "company": "FOODHUB",
+     "title": "Foodhub for BTech 2027 batch",
+     "role": "Software Engineer",
+     "ctc_lpa": 14.0,
+     "via": "role"
+    },
+    {
+     "file": "p3-03 SIGMOID _ Sigmoid is hiring B.Tech 2027 pob Role DE Intern _ SDE Trainee.txt",
+     "company": "SIGMOID",
+     "title": "Sigmoid is hiring B.Tech 2027 pob Role DE Intern + SDE Trainee",
+     "role": "DE Intern + SDE Trainee",
+     "ctc_lpa": 8.0,
+     "via": "role"
+    },
+    {
+     "file": "p3-07 FLAM _ FLAM _ B Tech _ M. Tech _CS _ IT_ _ 2027POB __.txt",
+     "company": "FLAM",
+     "title": "FLAM | B Tech & M. Tech (CS / IT) | 2027POB ||",
+     "role": "SDE Internship",
+     "ctc_lpa": 12.0,
+     "via": "role"
+    },
+    {
+     "file": "p3-09 Cisco _ Cisco - Inviting Application for Code with Cisco __ 2027 batch __.txt",
+     "company": "Cisco",
+     "title": "Cisco - Inviting Application for Code with Cisco || 2027 batch ||",
+     "role": "",
+     "ctc_lpa": 28.39,
+     "via": "skills"
+    },
+    {
+     "file": "p3-11 AutoRABIT_ _ Software Engineering Intern only Java.txt",
+     "company": "AutoRABIT",
+     "title": "Software Engineering Intern only Java",
+     "role": "Software Engineering Intern",
+     "ctc_lpa": 0.65,
+     "via": "role"
+    },
+    {
+     "file": "p4-04 FedEx _ FedEx - Internship - BTech 2026 and 2027 batch _3 months_.txt",
+     "company": "FedEx",
+     "title": "FedEx - Internship - BTech 2026 and 2027 batch (3 months)",
+     "role": "",
+     "ctc_lpa": 0.0,
+     "via": "skills"
+    },
+    {
+     "file": "p4-07 Rocket India _Mr. Cooper Group_ _ Rocket India_ 1 Year Internship Program for 2027 POB.txt",
+     "company": "Rocket India (Mr. Cooper Group)",
+     "title": "Rocket India: 1 Year Internship Program for 2027 POB",
+     "role": "Software Engineer – Trainee",
+     "ctc_lpa": 13.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:java_language": 7,
+    "concept:python_language": 7,
+    "concept:c_language": 6,
+    "concept:git": 4,
+    "concept:data_pipelines": 3,
+    "concept:javascript": 3,
+    "concept:sdlc_and_agile": 2,
+    "concept:robotics_fundamentals": 2,
+    "concept:mobile_app_architecture": 2,
+    "concept:azure": 2,
+    "concept:ci_cd": 2,
+    "concept:aws": 2,
+    "concept:teamwork_and_collaboration": 2,
+    "concept:gcp": 2,
+    "concept:logical_reasoning": 2,
+    "concept:cloud_fundamentals": 2,
+    "concept:sql_queries": 2,
+    "concept:api_design": 2,
+    "concept:signal_processing": 1,
+    "concept:process_vs_thread": 1,
+    "concept:security_fundamentals": 1,
+    "concept:computer_vision": 1,
+    "concept:microcontrollers": 1,
+    "concept:rl_foundations": 1,
+    "concept:ux_design_fundamentals": 1,
+    "concept:go_language": 1,
+    "concept:linux_fundamentals": 1,
+    "concept:test_design": 1,
+    "concept:docker": 1,
+    "concept:kubernetes": 1,
+    "concept:distributed_data_processing": 1,
+    "concept:data_visualisation": 1,
+    "concept:nlp_fundamentals": 1,
+    "concept:llm_frameworks": 1,
+    "concept:microservices": 1,
+    "concept:observability": 1,
+    "concept:large_language_models": 1,
+    "concept:data_quality_and_governance": 1,
+    "concept:testing_and_debugging": 1,
+    "concept:low_level_design": 1,
+    "concept:leadership_and_initiative": 1,
+    "concept:exploratory_data_analysis": 1,
+    "concept:adaptability_and_learning": 1,
+    "concept:digital_electronics": 1
+   },
+   "unresolved": [
+    "Software Development",
+    "Problem Solving",
+    "Machine Learning",
+    "Software",
+    "Performance",
+    "Artificial Intelligence",
+    "Rest Apis",
+    "Algorithms",
+    "Communication",
+    "Analytics",
+    "Web Development",
+    "Full Stack"
+   ]
+  },
+  "graduate_engineer_trainee": {
+   "count": 13,
+   "companies": [
+    "Bosch Global Software Technologies",
+    "Amazon",
+    "SAP Labs",
+    "Psiog Digital",
+    "BNP Paribas",
+    "SIGMOID",
+    "Infosys",
+    "Mu Sigma",
+    "Fidelity",
+    "Cognizant",
+    "AlgoUniversity",
+    "Rocket India (Mr. Cooper Group)",
+    "NetApp"
+   ],
+   "names": [
+    "Bosch Global Software Technologies (BGSW) Program 2027 Batch | AI Hackathon | AI Club Launch",
+    "Hackathon",
+    "Graduate Intern (IMPACT Cohort)",
+    "DE Intern + SDE Trainee",
+    "Specialist Programmer L3 (Trainee) | Specialist Programmer L2 (Trainee) | Specialist Programmer L1 (Trainee) | Digital Specialist Engineer (Trainee)",
+    "Trainee Decision Scientist-1",
+    "Apprentice",
+    "Summer Internship",
+    "AlgoUniversity Summer internship for B.Tech 2027POB",
+    "Software Engineer – Trainee",
+    "Engineering Roles | IT Roles"
+   ],
+   "postings": [
+    {
+     "file": "01 Bosch Global Software Technologies _ Bosch Global Software Technologies _BGSW_ Program 2027 Batch _ AI Hackathon _ AI.txt",
+     "company": "Bosch Global Software Technologies",
+     "title": "Bosch Global Software Technologies (BGSW) Program 2027 Batch | AI Hackathon | AI Club Launch",
+     "role": "",
+     "ctc_lpa": 16.0,
+     "via": "title"
+    },
+    {
+     "file": "08 Amazon _ Amazon ML Challenge 2026 FOR _2027_2028 POB_.txt",
+     "company": "Amazon",
+     "title": "Amazon ML Challenge 2026 FOR (2027,2028 POB)",
+     "role": "",
+     "ctc_lpa": null,
+     "via": "skills"
+    },
+    {
+     "file": "10 SAP Labs _ SAP Hackfest Hackathon South _ East Region 2026 for 2027 batch.txt",
+     "company": "SAP Labs",
+     "title": "SAP Hackfest Hackathon South & East Region 2026 for 2027 batch",
+     "role": "Hackathon",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "18 Psiog Digital _ Psiog Digital _ Opportunity for B.Tech 2027POB.txt",
+     "company": "Psiog Digital",
+     "title": "Psiog Digital : Opportunity for B.Tech 2027POB",
+     "role": "Graduate Intern (IMPACT Cohort)",
+     "ctc_lpa": 8.2,
+     "via": "role"
+    },
+    {
+     "file": "p2-07 BNP Paribas _ BNP Paribas _ Opportunity for B.Tech_MCA 2027 POB.txt",
+     "company": "BNP Paribas",
+     "title": "BNP Paribas : Opportunity for B.Tech/MCA 2027 POB",
+     "role": "",
+     "ctc_lpa": 8.38,
+     "via": "skills"
+    },
+    {
+     "file": "p3-03 SIGMOID _ Sigmoid is hiring B.Tech 2027 pob Role DE Intern _ SDE Trainee.txt",
+     "company": "SIGMOID",
+     "title": "Sigmoid is hiring B.Tech 2027 pob Role DE Intern + SDE Trainee",
+     "role": "DE Intern + SDE Trainee",
+     "ctc_lpa": 8.0,
+     "via": "role"
+    },
+    {
+     "file": "p3-04 Infosys _ Infosys _ Recruitment for 2027 POB.txt",
+     "company": "Infosys",
+     "title": "Infosys : Recruitment for 2027 POB",
+     "role": "Specialist Programmer L3 (Trainee) | Specialist Programmer L2 (Trainee) | Specialist Programmer L1 (Trainee) | Digital Specialist Engineer (Trainee)",
+     "ctc_lpa": 21.0,
+     "via": "role"
+    },
+    {
+     "file": "p3-06 Mu Sigma _ Mu Sigma for B.Tech 2027 POB.txt",
+     "company": "Mu Sigma",
+     "title": "Mu Sigma for B.Tech 2027 POB",
+     "role": "Trainee Decision Scientist-1",
+     "ctc_lpa": 5.0,
+     "via": "role"
+    },
+    {
+     "file": "p3-17 Fidelity _ Fidelity International _ B. Tech CSE related _ 1-Year internship _Apprentice_ _ 2027 POB __.txt",
+     "company": "Fidelity",
+     "title": "Fidelity International | B. Tech CSE related | 1-Year internship (Apprentice) | 2027 POB ||",
+     "role": "Apprentice",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p4-02 Cognizant _ Cognizant _ Summer Internship _ PPO Opportunity for 2027 POB.txt",
+     "company": "Cognizant",
+     "title": "Cognizant : Summer Internship + PPO Opportunity for 2027 POB",
+     "role": "Summer Internship",
+     "ctc_lpa": 0.0,
+     "via": "role"
+    },
+    {
+     "file": "p4-03 AlgoUniversity _ AlgoUniversity Summer internship for B.Tech 2027POB.txt",
+     "company": "AlgoUniversity",
+     "title": "AlgoUniversity Summer internship for B.Tech 2027POB",
+     "role": "Intern",
+     "ctc_lpa": null,
+     "via": "title"
+    },
+    {
+     "file": "p4-07 Rocket India _Mr. Cooper Group_ _ Rocket India_ 1 Year Internship Program for 2027 POB.txt",
+     "company": "Rocket India (Mr. Cooper Group)",
+     "title": "Rocket India: 1 Year Internship Program for 2027 POB",
+     "role": "Software Engineer – Trainee",
+     "ctc_lpa": 13.0,
+     "via": "role"
+    },
+    {
+     "file": "p4-10 NetApp _ NetApp _ 1 Year Internship Program for 2027 POB.txt",
+     "company": "NetApp",
+     "title": "NetApp : 1 Year Internship Program for 2027 POB",
+     "role": "Engineering Roles | IT Roles",
+     "ctc_lpa": 30.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:teamwork_and_collaboration": 4,
+    "concept:distributed_data_processing": 3,
+    "concept:aws": 2,
+    "concept:sql_queries": 2,
+    "concept:python_language": 2,
+    "concept:data_pipelines": 2,
+    "concept:ci_cd": 2,
+    "concept:security_fundamentals": 2,
+    "concept:sap_platform": 1,
+    "concept:java_language": 1,
+    "concept:data_visualisation": 1,
+    "concept:azure": 1,
+    "concept:javascript": 1,
+    "concept:api_design": 1,
+    "concept:gcp": 1,
+    "concept:nlp_fundamentals": 1,
+    "concept:llm_frameworks": 1,
+    "concept:git": 1,
+    "concept:microservices": 1,
+    "concept:observability": 1,
+    "concept:large_language_models": 1,
+    "concept:data_quality_and_governance": 1,
+    "concept:cloud_fundamentals": 1,
+    "concept:c_language": 1,
+    "concept:excel_analytics": 1,
+    "concept:exploratory_data_analysis": 1,
+    "concept:ux_design_fundamentals": 1,
+    "concept:leadership_and_initiative": 1,
+    "concept:prioritisation_under_pressure": 1,
+    "concept:ml_problem_framing": 1,
+    "concept:adaptability_and_learning": 1,
+    "concept:secure_coding": 1,
+    "concept:mobile_app_architecture": 1
+   },
+   "unresolved": [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Data Science",
+    "Communication",
+    "Problem Solving",
+    "Hackathon",
+    "Roles",
+    "It",
+    "Data Structures",
+    "Analytics",
+    "Cloud",
+    "Data Fundamentals"
+   ]
+  },
+  "data_engineer": {
+   "count": 8,
+   "companies": [
+    "HyperVerge",
+    "Amazon",
+    "Caterpillar",
+    "SIGMOID",
+    "Tata Consultancy Services",
+    "SLB",
+    "Fidelity"
+   ],
+   "names": [
+    "Software Development Engineer (SDE) Intern and Data Engineer (DE) Intern",
+    "Support Engineer Intern | Quality Assurance Eng. Intern | Data Engineer Intern | Business Intel Eng Intern",
+    "DE Intern + SDE Trainee",
+    "Associate BI-HANA Developer | Associate BI Engineer | Associate Data Engineer",
+    "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II"
+   ],
+   "postings": [
+    {
+     "file": "09 HyperVerge _ HyperVerge _ Opportunity for B.Tech 2027POB.txt",
+     "company": "HyperVerge",
+     "title": "HyperVerge : Opportunity for B.Tech 2027POB",
+     "role": "Software Development Engineer (SDE) Intern and Data Engineer (DE) Intern",
+     "ctc_lpa": 16.0,
+     "via": "role"
+    },
+    {
+     "file": "p2-04 Amazon _ Amazon _ Tech Campus Placement - Non SDE roles 6 month Internship January - June_2027.txt",
+     "company": "Amazon",
+     "title": "Amazon | Tech Campus Placement - Non SDE roles 6 month Internship January - June'2027",
+     "role": "Support Engineer Intern | Quality Assurance Eng. Intern | Data Engineer Intern | Business Intel Eng Intern",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p2-08 Caterpillar _ Caterpillar Internship plus Full Time - BTech_ MTech - Mechanical_ EEE_ ECE - 2027 batch.txt",
+     "company": "Caterpillar",
+     "title": "Caterpillar Internship plus Full Time - BTech/ MTech - Mechanical, EEE, ECE - 2027 batch",
+     "role": "",
+     "ctc_lpa": 17.75,
+     "via": "skills"
+    },
+    {
+     "file": "p3-03 SIGMOID _ Sigmoid is hiring B.Tech 2027 pob Role DE Intern _ SDE Trainee.txt",
+     "company": "SIGMOID",
+     "title": "Sigmoid is hiring B.Tech 2027 pob Role DE Intern + SDE Trainee",
+     "role": "DE Intern + SDE Trainee",
+     "ctc_lpa": 8.0,
+     "via": "role"
+    },
+    {
+     "file": "p3-13 Tata Consultancy Services _ TCS National Qualifier Test _NQT_for Priority Institutes - 2027 Btach.txt",
+     "company": "Tata Consultancy Services",
+     "title": "TCS National Qualifier Test (NQT)for Priority Institutes - 2027 Btach",
+     "role": "",
+     "ctc_lpa": 11.59,
+     "via": "skills"
+    },
+    {
+     "file": "p3-19 SLB _ SLB _ Internship Hiring for B.Tech 2027 POB_Internship during 7th semester_.txt",
+     "company": "SLB",
+     "title": "SLB : Internship Hiring for B.Tech 2027 POB(Internship during 7th semester)",
+     "role": "Associate BI-HANA Developer | Associate BI Engineer | Associate Data Engineer",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p4-15 Amazon _ Amazon _ Summer Internship Hiring for Non SDE roles _ 2027 POB.txt",
+     "company": "Amazon",
+     "title": "Amazon : Summer Internship Hiring for Non SDE roles : 2027 POB",
+     "role": "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p4-18 Fidelity _ Fidelity - 2027 batch.txt",
+     "company": "Fidelity",
+     "title": "Fidelity - 2027 batch",
+     "role": "",
+     "ctc_lpa": null,
+     "via": "skills"
+    }
+   ],
+   "concepts": {
+    "concept:data_pipelines": 7,
+    "concept:teamwork_and_collaboration": 4,
+    "concept:azure": 3,
+    "concept:python_language": 3,
+    "concept:data_warehousing": 3,
+    "concept:sql_queries": 3,
+    "concept:sdlc_and_agile": 2,
+    "concept:distributed_data_processing": 2,
+    "concept:aws": 2,
+    "concept:java_language": 2,
+    "concept:nosql_vs_relational": 2,
+    "concept:c_language": 2,
+    "concept:data_visualisation": 2,
+    "concept:gcp": 2,
+    "concept:large_language_models": 2,
+    "concept:data_quality_and_governance": 2,
+    "concept:cloud_fundamentals": 2,
+    "concept:bi_dashboards": 2,
+    "concept:ux_design_fundamentals": 1,
+    "concept:exploratory_data_analysis": 1,
+    "concept:javascript": 1,
+    "concept:api_design": 1,
+    "concept:nlp_fundamentals": 1,
+    "concept:llm_frameworks": 1,
+    "concept:git": 1,
+    "concept:ci_cd": 1,
+    "concept:microservices": 1,
+    "concept:observability": 1,
+    "concept:troubleshooting": 1,
+    "concept:linux_fundamentals": 1,
+    "concept:adaptability_and_learning": 1,
+    "concept:data_modelling": 1,
+    "concept:sap_platform": 1,
+    "concept:test_design": 1,
+    "concept:project_management_basics": 1
+   },
+   "unresolved": [
+    "Communication",
+    "Data Structures",
+    "Algorithms",
+    "Ai/ml",
+    "Analytics",
+    "Problem Solving",
+    "Data Fundamentals",
+    "Sde",
+    "Amazon",
+    "Campus",
+    "Placement",
+    "Mechanical Engineering"
+   ]
+  },
+  "genai_engineer": {
+   "count": 5,
+   "companies": [
+    "Honeywell",
+    "Novo Nordisk Global Business Services",
+    "Orion Innovation",
+    "Tata Consultancy Services",
+    "Exeevo Inc."
+   ],
+   "names": [
+    "Cybersecurity Engineering & AI Intern",
+    "AI Intern",
+    "AI/ML Engineer Intern"
+   ],
+   "postings": [
+    {
+     "file": "03 Honeywell _ Honeywell Technologies_ B.Tech CSE related 2027 POB.txt",
+     "company": "Honeywell",
+     "title": "Honeywell Technologies: B.Tech CSE related 2027 POB",
+     "role": "Cybersecurity Engineering & AI Intern",
+     "ctc_lpa": 10.2,
+     "via": "role"
+    },
+    {
+     "file": "19 Novo Nordisk Global Business Services _ Novo Nordisk GBS_ B.Tech CSE _ AIE Related 2027 POB.txt",
+     "company": "Novo Nordisk Global Business Services",
+     "title": "Novo Nordisk GBS: B.Tech CSE & AIE Related 2027 POB",
+     "role": "AI Intern",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p2-15 Orion Innovation _ Orion Innovation _ B.Tech 2027 POB.txt",
+     "company": "Orion Innovation",
+     "title": "Orion Innovation : B.Tech 2027 POB",
+     "role": "",
+     "ctc_lpa": 6.0,
+     "via": "skills"
+    },
+    {
+     "file": "p3-13 Tata Consultancy Services _ TCS National Qualifier Test _NQT_for Priority Institutes - 2027 Btach.txt",
+     "company": "Tata Consultancy Services",
+     "title": "TCS National Qualifier Test (NQT)for Priority Institutes - 2027 Btach",
+     "role": "",
+     "ctc_lpa": 11.59,
+     "via": "skills"
+    },
+    {
+     "file": "p4-19 Exeevo Inc. _ Data Science Inten.txt",
+     "company": "Exeevo Inc.",
+     "title": "Data Science Inten",
+     "role": "AI/ML Engineer Intern",
+     "ctc_lpa": 8.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:large_language_models": 4,
+    "concept:ai_agents": 3,
+    "concept:cloud_fundamentals": 2,
+    "concept:retrieval_augmented_generation": 2,
+    "concept:project_management_basics": 1,
+    "concept:security_fundamentals": 1,
+    "concept:web_application_security": 1,
+    "concept:incident_response": 1,
+    "concept:secure_coding": 1,
+    "concept:ml_pipelines": 1,
+    "concept:time_series_forecasting": 1,
+    "concept:paging_and_segmentation": 1,
+    "concept:exploratory_data_analysis": 1,
+    "concept:feature_engineering": 1,
+    "concept:leadership_and_initiative": 1,
+    "concept:data_warehousing": 1,
+    "concept:data_pipelines": 1,
+    "concept:azure": 1,
+    "concept:python_language": 1,
+    "concept:tensorflow": 1,
+    "concept:llm_fine_tuning": 1,
+    "concept:pytorch": 1,
+    "concept:ml_deployment_and_monitoring": 1
+   },
+   "unresolved": [
+    "Artificial Intelligence",
+    "Automation",
+    "Ai Driven",
+    "Ai Platforms",
+    "Analytics",
+    "Data Science",
+    "Machine Learning",
+    "Problem Solving",
+    "Ai/ml",
+    "Applications",
+    "Data Integrations",
+    "Identity"
+   ]
+  },
+  "robotics_engineer": {
+   "count": 5,
+   "companies": [
+    "Evobi Automations Pvt. Ltd",
+    "Skylark Drones",
+    "CynLr",
+    "Perfint Healthcare",
+    "New Space Research Technologies"
+   ],
+   "names": [
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role",
+    "Computer Vision & Machine Learning Intern | Robotics Intern"
+   ],
+   "postings": [
+    {
+     "file": "16 Evobi Automations Pvt. Ltd _ Evobi Automations Pvt. Ltd _ B. Tech 2027 POB __.txt",
+     "company": "Evobi Automations Pvt. Ltd",
+     "title": "Evobi Automations Pvt. Ltd | B. Tech 2027 POB ||",
+     "role": "",
+     "ctc_lpa": 6.0,
+     "via": "skills"
+    },
+    {
+     "file": "p2-01 Skylark Drones _ Skylark Drones _ B. Tech _ M.Tech 2027 POB __.txt",
+     "company": "Skylark Drones",
+     "title": "Skylark Drones | B. Tech & M.Tech 2027 POB ||",
+     "role": "",
+     "ctc_lpa": 12.0,
+     "via": "skills"
+    },
+    {
+     "file": "p2-09 CynLr _ Cynlr _ Opportunity for BTech 2027 batch.txt",
+     "company": "CynLr",
+     "title": "Cynlr : Opportunity for BTech 2027 batch",
+     "role": "JD roles - check attachment",
+     "ctc_lpa": 20.0,
+     "via": "skills"
+    },
+    {
+     "file": "p3-14 Perfint Healthcare _ Perfint Healthcare Ltd I Multiple Internship roles I B.Tech _ M.Tech 2027 POB.txt",
+     "company": "Perfint Healthcare",
+     "title": "Perfint Healthcare Ltd I Multiple Internship roles I B.Tech & M.Tech 2027 POB",
+     "role": "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role",
+     "ctc_lpa": 0.0,
+     "via": "role"
+    },
+    {
+     "file": "p3-18 New Space Research Technologies _ NewSpace Research and Technologies _ B.Tech _ M.Tech 2027 POB __.txt",
+     "company": "New Space Research Technologies",
+     "title": "NewSpace Research and Technologies | B.Tech & M.Tech 2027 POB ||",
+     "role": "Computer Vision & Machine Learning Intern | Robotics Intern",
+     "ctc_lpa": 7.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:robotics_fundamentals": 4,
+    "concept:computer_vision": 4,
+    "concept:microcontrollers": 3,
+    "concept:python_language": 3,
+    "concept:c_language": 3,
+    "concept:opencv": 2,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:rl_foundations": 1,
+    "concept:ux_design_fundamentals": 1,
+    "concept:troubleshooting": 1,
+    "concept:paging_and_segmentation": 1,
+    "concept:data_visualisation": 1,
+    "concept:nlp_fundamentals": 1,
+    "concept:large_language_models": 1,
+    "concept:tensorflow": 1,
+    "concept:pytorch": 1,
+    "concept:model_optimisation": 1
+   },
+   "unresolved": [
+    "Machine Learning",
+    "MATLAB",
+    "Imu",
+    "Full Stack",
+    "Artificial Intelligence",
+    "Agents",
+    "Geospatial",
+    "Autonomous Drones",
+    "Water Resources",
+    "Analysis",
+    "Photogrammetry",
+    "Gis"
+   ]
+  },
+  "computer_vision_engineer": {
+   "count": 5,
+   "companies": [
+    "Skylark Drones",
+    "CynLr",
+    "New Space Research Technologies",
+    "Perfint Healthcare"
+   ],
+   "names": [
+    "CVML Intern | FPGA Intern",
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role",
+    "Computer Vision & Machine Learning Intern | Robotics Intern"
+   ],
+   "postings": [
+    {
+     "file": "p2-01 Skylark Drones _ Skylark Drones _ B. Tech _ M.Tech 2027 POB __.txt",
+     "company": "Skylark Drones",
+     "title": "Skylark Drones | B. Tech & M.Tech 2027 POB ||",
+     "role": "",
+     "ctc_lpa": 12.0,
+     "via": "skills"
+    },
+    {
+     "file": "p2-09 CynLr _ Cynlr _ Opportunity for BTech 2027 batch.txt",
+     "company": "CynLr",
+     "title": "Cynlr : Opportunity for BTech 2027 batch",
+     "role": "JD roles - check attachment",
+     "ctc_lpa": 20.0,
+     "via": "skills"
+    },
+    {
+     "file": "p2-10 New Space Research Technologies _ New Space Research Technologies_ B.Tech _ M.Tech 2027 POB.txt",
+     "company": "New Space Research Technologies",
+     "title": "New Space Research Technologies: B.Tech & M.Tech 2027 POB",
+     "role": "CVML Intern | FPGA Intern",
+     "ctc_lpa": 7.0,
+     "via": "role"
+    },
+    {
+     "file": "p3-14 Perfint Healthcare _ Perfint Healthcare Ltd I Multiple Internship roles I B.Tech _ M.Tech 2027 POB.txt",
+     "company": "Perfint Healthcare",
+     "title": "Perfint Healthcare Ltd I Multiple Internship roles I B.Tech & M.Tech 2027 POB",
+     "role": "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role",
+     "ctc_lpa": 0.0,
+     "via": "role"
+    },
+    {
+     "file": "p3-18 New Space Research Technologies _ NewSpace Research and Technologies _ B.Tech _ M.Tech 2027 POB __.txt",
+     "company": "New Space Research Technologies",
+     "title": "NewSpace Research and Technologies | B.Tech & M.Tech 2027 POB ||",
+     "role": "Computer Vision & Machine Learning Intern | Robotics Intern",
+     "ctc_lpa": 7.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:computer_vision": 5,
+    "concept:python_language": 4,
+    "concept:c_language": 4,
+    "concept:robotics_fundamentals": 3,
+    "concept:microcontrollers": 3,
+    "concept:opencv": 3,
+    "concept:pytorch": 2,
+    "concept:tensorflow": 2,
+    "concept:model_optimisation": 2,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:rl_foundations": 1,
+    "concept:ux_design_fundamentals": 1,
+    "concept:linux_fundamentals": 1,
+    "concept:git": 1,
+    "concept:rtos": 1,
+    "concept:embedded_protocols": 1,
+    "concept:fpga_and_hdl": 1,
+    "concept:troubleshooting": 1,
+    "concept:paging_and_segmentation": 1,
+    "concept:data_visualisation": 1,
+    "concept:nlp_fundamentals": 1,
+    "concept:large_language_models": 1
+   },
+   "unresolved": [
+    "Machine Learning",
+    "Imu",
+    "MATLAB",
+    "Monocular Camera",
+    "Stereo Camera",
+    "Lidar",
+    "Radar",
+    "Full Stack",
+    "Artificial Intelligence",
+    "Agents",
+    "Geospatial",
+    "Autonomous Drones"
+   ]
+  },
+  "full_stack_developer": {
+   "count": 4,
+   "companies": [
+    "SLB",
+    "Skylark Drones",
+    "New Space Research Technologies",
+    "Afford Medical Technologies Private Limited"
+   ],
+   "names": [
+    "SLB - Full Stack Software Engineer | BTech 2027 POB",
+    "Electronics Engineering Intern | Software Full Stack Intern",
+    "Full Stack Developer"
+   ],
+   "postings": [
+    {
+     "file": "07 SLB _ SLB - Full Stack Software Engineer _ BTech 2027 POB.txt",
+     "company": "SLB",
+     "title": "SLB - Full Stack Software Engineer | BTech 2027 POB",
+     "role": "",
+     "ctc_lpa": 19.74,
+     "via": "title"
+    },
+    {
+     "file": "p2-01 Skylark Drones _ Skylark Drones _ B. Tech _ M.Tech 2027 POB __.txt",
+     "company": "Skylark Drones",
+     "title": "Skylark Drones | B. Tech & M.Tech 2027 POB ||",
+     "role": "",
+     "ctc_lpa": 12.0,
+     "via": "skills"
+    },
+    {
+     "file": "p3-16 New Space Research Technologies _ New Space Research Technologies _ B.Tech Internship _ 2027 POB __.txt",
+     "company": "New Space Research Technologies",
+     "title": "New Space Research Technologies | B.Tech Internship | 2027 POB ||",
+     "role": "Electronics Engineering Intern | Software Full Stack Intern",
+     "ctc_lpa": 6.0,
+     "via": "role"
+    },
+    {
+     "file": "p3-20 Afford Medical Technologies Private Limited _ Afford Medical Technologies Private Limited _ Full Stack Developer_ .txt",
+     "company": "Afford Medical Technologies Private Limited",
+     "title": "Afford Medical Technologies Private Limited | Full Stack Developer| B Tech, M Tech and MCA 2027 ||",
+     "role": "Full Stack Developer",
+     "ctc_lpa": 13.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:react": 2,
+    "concept:api_design": 2,
+    "concept:git": 2,
+    "concept:computer_vision": 1,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:python_language": 1,
+    "concept:javascript": 1,
+    "concept:nodejs_express": 1,
+    "concept:control_systems": 1,
+    "concept:digital_electronics": 1,
+    "concept:microcontrollers": 1,
+    "concept:java_language": 1,
+    "concept:robotics_fundamentals": 1,
+    "concept:exploratory_data_analysis": 1,
+    "concept:react_native_and_flutter": 1,
+    "concept:mongodb": 1,
+    "concept:sql_queries": 1,
+    "concept:test_automation": 1,
+    "concept:azure": 1,
+    "concept:aws": 1,
+    "concept:gcp": 1,
+    "concept:redis": 1,
+    "concept:docker": 1,
+    "concept:kubernetes": 1,
+    "concept:ux_design_fundamentals": 1,
+    "concept:go_language": 1,
+    "concept:nextjs": 1,
+    "concept:ci_cd": 1,
+    "concept:scalability": 1,
+    "concept:microservices": 1,
+    "concept:caching_strategies": 1,
+    "concept:cloud_fundamentals": 1,
+    "concept:sdlc_and_agile": 1
+   },
+   "unresolved": [
+    "Full Stack",
+    "Automation",
+    "Artificial Intelligence",
+    "Agents",
+    "Geospatial",
+    "Autonomous Drones",
+    "Water Resources",
+    "Analysis",
+    "Photogrammetry",
+    "Gis",
+    "Drones",
+    "Ai Features"
+   ]
+  },
+  "qa_engineer": {
+   "count": 4,
+   "companies": [
+    "Constelli Signals Private Limited",
+    "Amazon",
+    "Aquera"
+   ],
+   "names": [
+    "DSP Intern | CS Test Intern | Software Engineering Intern",
+    "Support Engineer Intern | Quality Assurance Eng. Intern | Data Engineer Intern | Business Intel Eng Intern",
+    "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II",
+    "Backend Developer   Frontend Developer QA Customer Support"
+   ],
+   "postings": [
+    {
+     "file": "12 Constelli Signals Private Limited _ Constelli Signals Private Limited _ B. Tech 2027POB __.txt",
+     "company": "Constelli Signals Private Limited",
+     "title": "Constelli Signals Private Limited | B. Tech 2027POB ||",
+     "role": "DSP Intern | CS Test Intern | Software Engineering Intern",
+     "ctc_lpa": 8.0,
+     "via": "role"
+    },
+    {
+     "file": "p2-04 Amazon _ Amazon _ Tech Campus Placement - Non SDE roles 6 month Internship January - June_2027.txt",
+     "company": "Amazon",
+     "title": "Amazon | Tech Campus Placement - Non SDE roles 6 month Internship January - June'2027",
+     "role": "Support Engineer Intern | Quality Assurance Eng. Intern | Data Engineer Intern | Business Intel Eng Intern",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p4-15 Amazon _ Amazon _ Summer Internship Hiring for Non SDE roles _ 2027 POB.txt",
+     "company": "Amazon",
+     "title": "Amazon : Summer Internship Hiring for Non SDE roles : 2027 POB",
+     "role": "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p4-20 Aquera _ Aquera is hiring B.Tech__CSE_ECE_EEE__ MCA_ BCA__M.Tech__CSE__ MSC- IT 2026 pob.txt",
+     "company": "Aquera",
+     "title": "Aquera is hiring B.Tech (CSE/ECE/EEE), MCA, BCA, M.Tech (CSE), MSC- IT 2026 pob",
+     "role": "Backend Developer   Frontend Developer QA Customer Support",
+     "ctc_lpa": 8.3,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:test_design": 2,
+    "concept:signal_processing": 1,
+    "concept:process_vs_thread": 1,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:data_pipelines": 1,
+    "concept:bi_dashboards": 1,
+    "concept:javascript": 1,
+    "concept:nodejs_express": 1,
+    "concept:angular": 1,
+    "concept:api_design": 1,
+    "concept:component_architecture": 1
+   },
+   "unresolved": [
+    "Communication",
+    "Full Time Offer",
+    "Hyderabad",
+    "Bangalore",
+    "Signals",
+    "Software",
+    "Roles",
+    "Job Title",
+    "Intern",
+    "Full",
+    "Performance",
+    "Amazon"
+   ]
+  },
+  "embedded_software_engineer": {
+   "count": 4,
+   "companies": [
+    "Evobi Automations Pvt. Ltd",
+    "Perfint Healthcare",
+    "Wabtec Corporation",
+    "Infineon"
+   ],
+   "names": [
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role"
+   ],
+   "postings": [
+    {
+     "file": "16 Evobi Automations Pvt. Ltd _ Evobi Automations Pvt. Ltd _ B. Tech 2027 POB __.txt",
+     "company": "Evobi Automations Pvt. Ltd",
+     "title": "Evobi Automations Pvt. Ltd | B. Tech 2027 POB ||",
+     "role": "",
+     "ctc_lpa": 6.0,
+     "via": "skills"
+    },
+    {
+     "file": "p3-14 Perfint Healthcare _ Perfint Healthcare Ltd I Multiple Internship roles I B.Tech _ M.Tech 2027 POB.txt",
+     "company": "Perfint Healthcare",
+     "title": "Perfint Healthcare Ltd I Multiple Internship roles I B.Tech & M.Tech 2027 POB",
+     "role": "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role",
+     "ctc_lpa": 0.0,
+     "via": "role"
+    },
+    {
+     "file": "p4-14 Wabtec Corporation _ Wabtec Corporation _ Person with Disability PwD category _ B. Tech _ M. Tech _ 2027 POB __.txt",
+     "company": "Wabtec Corporation",
+     "title": "Wabtec Corporation | Person with Disability PwD category | B. Tech & M. Tech | 2027 POB ||",
+     "role": "Intern",
+     "ctc_lpa": null,
+     "via": "skills"
+    },
+    {
+     "file": "p4-16 Infineon _ Infineon _ Internship Opportunity for B.Tech_M.Tech 2027 POB.txt",
+     "company": "Infineon",
+     "title": "Infineon : Internship Opportunity for B.Tech/M.Tech 2027 POB",
+     "role": "",
+     "ctc_lpa": null,
+     "via": "skills"
+    }
+   ],
+   "concepts": {
+    "concept:microcontrollers": 4,
+    "concept:robotics_fundamentals": 2,
+    "concept:python_language": 2,
+    "concept:c_language": 2,
+    "concept:troubleshooting": 1,
+    "concept:computer_vision": 1,
+    "concept:opencv": 1,
+    "concept:paging_and_segmentation": 1,
+    "concept:data_visualisation": 1,
+    "concept:control_systems": 1,
+    "concept:java_language": 1,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:fpga_and_hdl": 1
+   },
+   "unresolved": [
+    "Deep Learning",
+    "Cnns",
+    "MATLAB",
+    "Gpu Computing",
+    "Multi Source Data",
+    "D Deep Learning",
+    "Simulink",
+    "Real Time Control",
+    "Encoders",
+    "Imu",
+    "Force/torque Sensors",
+    "Servo Motors"
+   ]
+  },
+  "business_intelligence_engineer": {
+   "count": 4,
+   "companies": [
+    "Amazon",
+    "SLB",
+    "Bloom Energy"
+   ],
+   "names": [
+    "Support Engineer Intern | Quality Assurance Eng. Intern | Data Engineer Intern | Business Intel Eng Intern",
+    "Associate BI-HANA Developer | Associate BI Engineer | Associate Data Engineer",
+    "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II"
+   ],
+   "postings": [
+    {
+     "file": "p2-04 Amazon _ Amazon _ Tech Campus Placement - Non SDE roles 6 month Internship January - June_2027.txt",
+     "company": "Amazon",
+     "title": "Amazon | Tech Campus Placement - Non SDE roles 6 month Internship January - June'2027",
+     "role": "Support Engineer Intern | Quality Assurance Eng. Intern | Data Engineer Intern | Business Intel Eng Intern",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p3-19 SLB _ SLB _ Internship Hiring for B.Tech 2027 POB_Internship during 7th semester_.txt",
+     "company": "SLB",
+     "title": "SLB : Internship Hiring for B.Tech 2027 POB(Internship during 7th semester)",
+     "role": "Associate BI-HANA Developer | Associate BI Engineer | Associate Data Engineer",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p4-09 Bloom Energy _ Bloom Energy _ 11-month internship opportunity for the B.Tech CSE_AIE _2027 batch_.txt",
+     "company": "Bloom Energy",
+     "title": "Bloom Energy : 11-month internship opportunity for the B.Tech CSE/AIE (2027 batch)",
+     "role": "",
+     "ctc_lpa": 7.7,
+     "via": "skills"
+    },
+    {
+     "file": "p4-15 Amazon _ Amazon _ Summer Internship Hiring for Non SDE roles _ 2027 POB.txt",
+     "company": "Amazon",
+     "title": "Amazon : Summer Internship Hiring for Non SDE roles : 2027 POB",
+     "role": "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II",
+     "ctc_lpa": null,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:bi_dashboards": 3,
+    "concept:python_language": 2,
+    "concept:data_warehousing": 2,
+    "concept:teamwork_and_collaboration": 2,
+    "concept:sql_queries": 2,
+    "concept:data_modelling": 2,
+    "concept:data_pipelines": 2,
+    "concept:troubleshooting": 1,
+    "concept:azure": 1,
+    "concept:linux_fundamentals": 1,
+    "concept:data_quality_and_governance": 1,
+    "concept:gcp": 1,
+    "concept:adaptability_and_learning": 1,
+    "concept:cloud_fundamentals": 1,
+    "concept:sdlc_and_agile": 1,
+    "concept:nosql_vs_relational": 1,
+    "concept:data_visualisation": 1,
+    "concept:sap_platform": 1,
+    "concept:aws": 1,
+    "concept:git": 1,
+    "concept:excel_analytics": 1,
+    "concept:cassandra": 1,
+    "concept:exploratory_data_analysis": 1,
+    "concept:test_design": 1
+   },
+   "unresolved": [
+    "Communication",
+    "Problem Solving",
+    "Amazon",
+    "Campus",
+    "Placement",
+    "Data Structures",
+    "Data Patterns",
+    "Workflow Automation",
+    "Documentation",
+    "Self Motivated",
+    "PowerPoint",
+    "Machine Learning"
+   ]
+  },
+  "support_engineer": {
+   "count": 3,
+   "companies": [
+    "Amazon",
+    "Aquera"
+   ],
+   "names": [
+    "Support Engineer Intern | Quality Assurance Eng. Intern | Data Engineer Intern | Business Intel Eng Intern",
+    "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II",
+    "Backend Developer   Frontend Developer QA Customer Support"
+   ],
+   "postings": [
+    {
+     "file": "p2-04 Amazon _ Amazon _ Tech Campus Placement - Non SDE roles 6 month Internship January - June_2027.txt",
+     "company": "Amazon",
+     "title": "Amazon | Tech Campus Placement - Non SDE roles 6 month Internship January - June'2027",
+     "role": "Support Engineer Intern | Quality Assurance Eng. Intern | Data Engineer Intern | Business Intel Eng Intern",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p4-15 Amazon _ Amazon _ Summer Internship Hiring for Non SDE roles _ 2027 POB.txt",
+     "company": "Amazon",
+     "title": "Amazon : Summer Internship Hiring for Non SDE roles : 2027 POB",
+     "role": "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p4-20 Aquera _ Aquera is hiring B.Tech__CSE_ECE_EEE__ MCA_ BCA__M.Tech__CSE__ MSC- IT 2026 pob.txt",
+     "company": "Aquera",
+     "title": "Aquera is hiring B.Tech (CSE/ECE/EEE), MCA, BCA, M.Tech (CSE), MSC- IT 2026 pob",
+     "role": "Backend Developer   Frontend Developer QA Customer Support",
+     "ctc_lpa": 8.3,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:test_design": 2,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:data_pipelines": 1,
+    "concept:bi_dashboards": 1,
+    "concept:javascript": 1,
+    "concept:nodejs_express": 1,
+    "concept:angular": 1,
+    "concept:api_design": 1,
+    "concept:component_architecture": 1
+   },
+   "unresolved": [
+    "Communication",
+    "Amazon",
+    "Campus",
+    "Placement",
+    "Front End Development",
+    "Programming",
+    "Support Engineering",
+    "Testing",
+    "Customer Support",
+    "Full Stack Development"
+   ]
+  },
+  "fpga_engineer": {
+   "count": 3,
+   "companies": [
+    "New Space Research Technologies",
+    "Intel Corporation",
+    "Infineon"
+   ],
+   "names": [
+    "CVML Intern | FPGA Intern",
+    "Hardware Intern & Software Intern"
+   ],
+   "postings": [
+    {
+     "file": "p2-10 New Space Research Technologies _ New Space Research Technologies_ B.Tech _ M.Tech 2027 POB.txt",
+     "company": "New Space Research Technologies",
+     "title": "New Space Research Technologies: B.Tech & M.Tech 2027 POB",
+     "role": "CVML Intern | FPGA Intern",
+     "ctc_lpa": 7.0,
+     "via": "role"
+    },
+    {
+     "file": "p2-20 Intel Corporation _ Intel is hiring B.Tech_M.Tech 2027 pob.txt",
+     "company": "Intel Corporation",
+     "title": "Intel is hiring B.Tech/M.Tech 2027 pob",
+     "role": "Hardware Intern & Software Intern",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p4-16 Infineon _ Infineon _ Internship Opportunity for B.Tech_M.Tech 2027 POB.txt",
+     "company": "Infineon",
+     "title": "Infineon : Internship Opportunity for B.Tech/M.Tech 2027 POB",
+     "role": "",
+     "ctc_lpa": null,
+     "via": "skills"
+    }
+   ],
+   "concepts": {
+    "concept:python_language": 2,
+    "concept:microcontrollers": 2,
+    "concept:c_language": 2,
+    "concept:fpga_and_hdl": 2,
+    "concept:pytorch": 1,
+    "concept:linux_fundamentals": 1,
+    "concept:computer_vision": 1,
+    "concept:git": 1,
+    "concept:opencv": 1,
+    "concept:rtos": 1,
+    "concept:tensorflow": 1,
+    "concept:embedded_protocols": 1,
+    "concept:model_optimisation": 1,
+    "concept:java_language": 1,
+    "concept:teamwork_and_collaboration": 1
+   },
+   "unresolved": [
+    "Machine Learning",
+    "Tcl Scripting",
+    "Vitis",
+    "Hardware/software Integration",
+    "Device Tree",
+    "Linux Kernel",
+    "U Boot",
+    "Gstreamer",
+    "Can",
+    "Ethernet",
+    "Object Tracking",
+    "State Estimation"
+   ]
+  },
+  "data_analyst": {
+   "count": 3,
+   "companies": [
+    "Fractal Analytics",
+    "Tata Consultancy Services",
+    "Bloom Energy"
+   ],
+   "names": [
+    "Fractal Analytics : Internship opportunity for B.Tech 2027POB"
+   ],
+   "postings": [
+    {
+     "file": "p2-13 Fractal Analytics _ Fractal Analytics _ Internship opportunity for B.Tech 2027POB.txt",
+     "company": "Fractal Analytics",
+     "title": "Fractal Analytics : Internship opportunity for B.Tech 2027POB",
+     "role": "",
+     "ctc_lpa": 9.5,
+     "via": "title"
+    },
+    {
+     "file": "p3-13 Tata Consultancy Services _ TCS National Qualifier Test _NQT_for Priority Institutes - 2027 Btach.txt",
+     "company": "Tata Consultancy Services",
+     "title": "TCS National Qualifier Test (NQT)for Priority Institutes - 2027 Btach",
+     "role": "",
+     "ctc_lpa": 11.59,
+     "via": "skills"
+    },
+    {
+     "file": "p4-09 Bloom Energy _ Bloom Energy _ 11-month internship opportunity for the B.Tech CSE_AIE _2027 batch_.txt",
+     "company": "Bloom Energy",
+     "title": "Bloom Energy : 11-month internship opportunity for the B.Tech CSE/AIE (2027 batch)",
+     "role": "",
+     "ctc_lpa": 7.7,
+     "via": "skills"
+    }
+   ],
+   "concepts": {
+    "concept:python_language": 2,
+    "concept:bi_dashboards": 2,
+    "concept:data_pipelines": 2,
+    "concept:data_warehousing": 2,
+    "concept:distributed_data_processing": 1,
+    "concept:wireframing_and_prototyping": 1,
+    "concept:microservices": 1,
+    "concept:stream_processing": 1,
+    "concept:apache_spark": 1,
+    "concept:cloud_fundamentals": 1,
+    "concept:data_visualisation": 1,
+    "concept:descriptive_statistics": 1,
+    "concept:large_language_models": 1,
+    "concept:aws": 1,
+    "concept:git": 1,
+    "concept:excel_analytics": 1,
+    "concept:cassandra": 1,
+    "concept:exploratory_data_analysis": 1,
+    "concept:sql_queries": 1,
+    "concept:data_modelling": 1
+   },
+   "unresolved": [
+    "Machine Learning",
+    "Analytics",
+    "Data Science",
+    "Decision Sciences",
+    "Open Source Stack",
+    "Knowledge Graphs",
+    "Digital Data",
+    "Iot Data",
+    "Client Consulting",
+    "Data Requirements Gathering",
+    "Solution Architecture",
+    "Operational Efficiency"
+   ]
+  },
+  "member_technical_staff": {
+   "count": 3,
+   "companies": [
+    "NetApp",
+    "LG Soft India"
+   ],
+   "names": [
+    "MTS Intern (Member Technical Staff)"
+   ],
+   "postings": [
+    {
+     "file": "p3-15 NetApp _ NetApp Internship opportunity for B.Tech 2027POB.txt",
+     "company": "NetApp",
+     "title": "NetApp Internship opportunity for B.Tech 2027POB",
+     "role": "MTS Intern (Member Technical Staff)",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p4-06 LG Soft India _ LG Soft India Pvt. Ltd for 2027 batch.txt",
+     "company": "LG Soft India",
+     "title": "LG Soft India Pvt. Ltd for 2027 batch",
+     "role": "",
+     "ctc_lpa": 7.5,
+     "via": "skills profile"
+    },
+    {
+     "file": "p4-08 LG Soft India _ LG Soft India Pvt. Ltd for 2027 batch.txt",
+     "company": "LG Soft India",
+     "title": "LG Soft India Pvt. Ltd for 2027 batch",
+     "role": "",
+     "ctc_lpa": 7.5,
+     "via": "skills profile"
+    }
+   ],
+   "concepts": {
+    "concept:c_language": 3,
+    "concept:teamwork_and_collaboration": 2,
+    "concept:sdlc_and_agile": 2,
+    "concept:memory_management": 2,
+    "concept:ci_cd": 1,
+    "concept:microservices": 1,
+    "concept:python_language": 1,
+    "concept:javascript": 1,
+    "concept:nodejs_express": 1,
+    "concept:java_language": 1,
+    "concept:typescript": 1,
+    "concept:distributed_systems_fundamentals": 1,
+    "concept:git": 1,
+    "concept:docker": 1,
+    "concept:kubernetes": 1,
+    "concept:go_language": 1,
+    "concept:test_automation": 1,
+    "concept:process_vs_thread": 1
+   },
+   "unresolved": [
+    "Data Structures",
+    "Algorithms",
+    "Communication",
+    "Operating Systems",
+    "DBMS",
+    "Problem Solving",
+    "Web Development",
+    "Automation",
+    "Rest Apis",
+    "Networking Concepts",
+    "Tcp/ip",
+    "Software Engineering Best Practices"
+   ]
+  },
+  "application_engineer": {
+   "count": 2,
+   "companies": [
+    "IDFC First Bank"
+   ],
+   "names": [
+    "Application Engineer"
+   ],
+   "postings": [
+    {
+     "file": "05 IDFC First Bank _ IDFC First Bank _ Application Engineer _ B. Tech CSE_ CSE- AIE _ CSE-CYS _ 2026 POB __.txt",
+     "company": "IDFC First Bank",
+     "title": "IDFC First Bank | Application Engineer | B. Tech CSE, CSE- AIE & CSE-CYS | 2026 POB ||",
+     "role": "Application Engineer",
+     "ctc_lpa": 16.0,
+     "via": "role"
+    },
+    {
+     "file": "06 IDFC First Bank _ IDFC First Bank_ B.Tech CSE related 2027 POB.txt",
+     "company": "IDFC First Bank",
+     "title": "IDFC First Bank: B.Tech CSE related 2027 POB",
+     "role": "Application Engineer",
+     "ctc_lpa": 16.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:teamwork_and_collaboration": 1,
+    "concept:troubleshooting": 1,
+    "concept:code_quality_and_review": 1,
+    "concept:project_management_basics": 1
+   },
+   "unresolved": [
+    "Application Development",
+    "Documentation",
+    "Security",
+    "Application Maintenance",
+    "Feedback",
+    "Latest Technologies",
+    "Idfc First Bank",
+    "Application",
+    "Engineer",
+    "It"
+   ]
+  },
+  "data_scientist": {
+   "count": 2,
+   "companies": [
+    "GE Aerospace",
+    "SLB"
+   ],
+   "names": [
+    "GE Aerospace - Hiring MTech/ B.Tech - DS interns 2027 POB",
+    "Data Scientist"
+   ],
+   "postings": [
+    {
+     "file": "11 GE Aerospace _ GE Aerospace - Hiring MTech_ B.Tech - DS interns 2027 POB.txt",
+     "company": "GE Aerospace",
+     "title": "GE Aerospace - Hiring MTech/ B.Tech - DS interns 2027 POB",
+     "role": "",
+     "ctc_lpa": null,
+     "via": "title"
+    },
+    {
+     "file": "p4-05 SLB _ SLB - Data Scientist -Intern.txt",
+     "company": "SLB",
+     "title": "SLB - Data Scientist -Intern",
+     "role": "Data Scientist",
+     "ctc_lpa": null,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:python_language": 2,
+    "concept:large_language_models": 1,
+    "concept:cloud_fundamentals": 1,
+    "concept:descriptive_statistics": 1,
+    "concept:azure": 1,
+    "concept:linux_fundamentals": 1,
+    "concept:django": 1,
+    "concept:nlp_fundamentals": 1,
+    "concept:javascript": 1,
+    "concept:computer_vision": 1,
+    "concept:gcp": 1,
+    "concept:api_design": 1,
+    "concept:html_semantics": 1,
+    "concept:angular": 1,
+    "concept:linear_algebra_for_ml": 1,
+    "concept:tensorflow": 1,
+    "concept:pytorch": 1,
+    "concept:fastapi": 1
+   },
+   "unresolved": [
+    "Machine Learning",
+    "Deep Learning",
+    "Data Science",
+    "Artificial Intelligence",
+    "Data Sets",
+    "Exploratory",
+    "Optimization",
+    "Speech Processing",
+    "Cloud",
+    "Probability Statistics",
+    "Genai",
+    "Unix/linux"
+   ]
+  },
+  "ai_assisted_software_engineer": {
+   "count": 2,
+   "companies": [
+    "Cognizant",
+    "Tata Consultancy Services"
+   ],
+   "names": [
+    "Ace Frontier Engineer"
+   ],
+   "postings": [
+    {
+     "file": "p2-06 Cognizant _ Cognizant Ace Team program 2027 - BTech_MTech 2027 batch.txt",
+     "company": "Cognizant",
+     "title": "Cognizant Ace Team program 2027 - BTech/MTech 2027 batch",
+     "role": "Ace Frontier Engineer",
+     "ctc_lpa": 18.0,
+     "via": "role"
+    },
+    {
+     "file": "p3-13 Tata Consultancy Services _ TCS National Qualifier Test _NQT_for Priority Institutes - 2027 Btach.txt",
+     "company": "Tata Consultancy Services",
+     "title": "TCS National Qualifier Test (NQT)for Priority Institutes - 2027 Btach",
+     "role": "",
+     "ctc_lpa": 11.59,
+     "via": "skills"
+    }
+   ],
+   "concepts": {
+    "concept:csharp_dotnet": 1,
+    "concept:retrieval_augmented_generation": 1,
+    "concept:java_language": 1,
+    "concept:sql_queries": 1,
+    "concept:azure": 1,
+    "concept:python_language": 1,
+    "concept:javascript": 1,
+    "concept:aws": 1,
+    "concept:angular": 1,
+    "concept:gcp": 1,
+    "concept:llm_frameworks": 1,
+    "concept:react": 1,
+    "concept:virtualisation_and_containers": 1,
+    "concept:prompt_engineering": 1,
+    "concept:typescript": 1,
+    "concept:git": 1,
+    "concept:ci_cd": 1,
+    "concept:observability": 1,
+    "concept:cloud_fundamentals": 1,
+    "concept:large_language_models": 1,
+    "concept:data_warehousing": 1,
+    "concept:data_pipelines": 1
+   },
+   "unresolved": [
+    "Ai Enabled Development",
+    "Full Stack Development",
+    "Ai Llm",
+    "Llms Embeddings",
+    "Ai Coding Assistants",
+    "Claude",
+    "Knowledge Engineering",
+    "Multi Agent Coordination",
+    "Rest Apis",
+    "Ai Evaluation Ops",
+    "Ai Quality Metrics",
+    "Cost Optimization"
+   ]
+  },
+  "mechanical_design_engineer": {
+   "count": 2,
+   "companies": [
+    "Caterpillar",
+    "Perfint Healthcare"
+   ],
+   "names": [
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role"
+   ],
+   "postings": [
+    {
+     "file": "p2-08 Caterpillar _ Caterpillar Internship plus Full Time - BTech_ MTech - Mechanical_ EEE_ ECE - 2027 batch.txt",
+     "company": "Caterpillar",
+     "title": "Caterpillar Internship plus Full Time - BTech/ MTech - Mechanical, EEE, ECE - 2027 batch",
+     "role": "",
+     "ctc_lpa": 17.75,
+     "via": "skills"
+    },
+    {
+     "file": "p3-14 Perfint Healthcare _ Perfint Healthcare Ltd I Multiple Internship roles I B.Tech _ M.Tech 2027 POB.txt",
+     "company": "Perfint Healthcare",
+     "title": "Perfint Healthcare Ltd I Multiple Internship roles I B.Tech & M.Tech 2027 POB",
+     "role": "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role",
+     "ctc_lpa": 0.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:python_language": 2,
+    "concept:c_language": 2,
+    "concept:distributed_data_processing": 1,
+    "concept:azure": 1,
+    "concept:aws": 1,
+    "concept:java_language": 1,
+    "concept:data_warehousing": 1,
+    "concept:ux_design_fundamentals": 1,
+    "concept:nosql_vs_relational": 1,
+    "concept:exploratory_data_analysis": 1,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:sql_queries": 1,
+    "concept:data_pipelines": 1,
+    "concept:troubleshooting": 1,
+    "concept:computer_vision": 1,
+    "concept:robotics_fundamentals": 1,
+    "concept:microcontrollers": 1,
+    "concept:opencv": 1,
+    "concept:paging_and_segmentation": 1,
+    "concept:data_visualisation": 1
+   },
+   "unresolved": [
+    "Creo",
+    "Mechanical Engineering",
+    "Product Design",
+    "Engineering Drawing",
+    "Machine Design",
+    "Fluid Dynamics",
+    "Materials Science",
+    "Welding",
+    "Bolted Joint Design",
+    "Creo Simulate",
+    "Teamcenter Engineering",
+    "Finite Element Analysis"
+   ]
+  },
+  "ml_engineer": {
+   "count": 2,
+   "companies": [
+    "HyperVerge",
+    "FedEx"
+   ],
+   "names": [
+    "Machine Learning Engineer Intern"
+   ],
+   "postings": [
+    {
+     "file": "p2-16 HyperVerge _ HyperVerge _ B.Tech 2026 _ 2027 POB.txt",
+     "company": "HyperVerge",
+     "title": "HyperVerge : B.Tech 2026 & 2027 POB",
+     "role": "Machine Learning Engineer Intern",
+     "ctc_lpa": 18.0,
+     "via": "role"
+    },
+    {
+     "file": "p4-04 FedEx _ FedEx - Internship - BTech 2026 and 2027 batch _3 months_.txt",
+     "company": "FedEx",
+     "title": "FedEx - Internship - BTech 2026 and 2027 batch (3 months)",
+     "role": "",
+     "ctc_lpa": 0.0,
+     "via": "skills"
+    }
+   ],
+   "concepts": {
+    "concept:python_language": 1,
+    "concept:computer_vision": 1,
+    "concept:git": 1,
+    "concept:attention_and_transformers": 1,
+    "concept:tensorflow": 1,
+    "concept:llm_fine_tuning": 1,
+    "concept:pytorch": 1,
+    "concept:llm_evaluation": 1,
+    "concept:model_optimisation": 1,
+    "concept:ml_deployment_and_monitoring": 1,
+    "concept:digital_electronics": 1
+   },
+   "unresolved": [
+    "Deep Learning",
+    "Machine Learning",
+    "Multimodal",
+    "Ocr",
+    "Image Forgery Detection",
+    "Identity Verification",
+    "Financial Risk",
+    "Data Augmentation",
+    "Synthetic Data",
+    "Preference Alignment",
+    "Distributed Training",
+    "Cuda Optimization"
+   ]
+  },
+  "project_coordinator": {
+   "count": 2,
+   "companies": [
+    "Station-S",
+    "Fidelity"
+   ],
+   "names": [],
+   "postings": [
+    {
+     "file": "p4-01 Station-S _ Station-S Internship opportunity for B.Tech 2026 _ 2027POB.txt",
+     "company": "Station-S",
+     "title": "Station-S Internship opportunity for B.Tech 2026 & 2027POB",
+     "role": "",
+     "ctc_lpa": 0.0,
+     "via": "skills"
+    },
+    {
+     "file": "p4-18 Fidelity _ Fidelity - 2027 batch.txt",
+     "company": "Fidelity",
+     "title": "Fidelity - 2027 batch",
+     "role": "",
+     "ctc_lpa": null,
+     "via": "skills"
+    }
+   ],
+   "concepts": {
+    "concept:teamwork_and_collaboration": 2,
+    "concept:project_management_basics": 2,
+    "concept:data_pipelines": 1
+   },
+   "unresolved": [
+    "Communication",
+    "Problem Solving",
+    "Software Engineering",
+    "Computer Networks"
+   ]
+  },
+  "frontend_engineer": {
+   "count": 2,
+   "companies": [
+    "Amazon",
+    "Aquera"
+   ],
+   "names": [
+    "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II",
+    "Backend Developer   Frontend Developer QA Customer Support"
+   ],
+   "postings": [
+    {
+     "file": "p4-15 Amazon _ Amazon _ Summer Internship Hiring for Non SDE roles _ 2027 POB.txt",
+     "company": "Amazon",
+     "title": "Amazon : Summer Internship Hiring for Non SDE roles : 2027 POB",
+     "role": "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II",
+     "ctc_lpa": null,
+     "via": "role"
+    },
+    {
+     "file": "p4-20 Aquera _ Aquera is hiring B.Tech__CSE_ECE_EEE__ MCA_ BCA__M.Tech__CSE__ MSC- IT 2026 pob.txt",
+     "company": "Aquera",
+     "title": "Aquera is hiring B.Tech (CSE/ECE/EEE), MCA, BCA, M.Tech (CSE), MSC- IT 2026 pob",
+     "role": "Backend Developer   Frontend Developer QA Customer Support",
+     "ctc_lpa": 8.3,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:test_design": 2,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:data_pipelines": 1,
+    "concept:bi_dashboards": 1,
+    "concept:javascript": 1,
+    "concept:nodejs_express": 1,
+    "concept:angular": 1,
+    "concept:api_design": 1,
+    "concept:component_architecture": 1
+   },
+   "unresolved": [
+    "Communication",
+    "Front End Development",
+    "Programming",
+    "Support Engineering",
+    "Testing",
+    "Customer Support",
+    "Full Stack Development"
+   ]
+  },
+  "cybersecurity_engineer": {
+   "count": 1,
+   "companies": [
+    "Honeywell"
+   ],
+   "names": [
+    "Cybersecurity Engineering & AI Intern"
+   ],
+   "postings": [
+    {
+     "file": "03 Honeywell _ Honeywell Technologies_ B.Tech CSE related 2027 POB.txt",
+     "company": "Honeywell",
+     "title": "Honeywell Technologies: B.Tech CSE related 2027 POB",
+     "role": "Cybersecurity Engineering & AI Intern",
+     "ctc_lpa": 10.2,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:project_management_basics": 1,
+    "concept:cloud_fundamentals": 1,
+    "concept:security_fundamentals": 1,
+    "concept:web_application_security": 1,
+    "concept:incident_response": 1,
+    "concept:secure_coding": 1
+   },
+   "unresolved": [
+    "Artificial Intelligence",
+    "Automation",
+    "Applications",
+    "Data Integrations",
+    "Identity"
+   ]
+  },
+  "dsp_engineer": {
+   "count": 1,
+   "companies": [
+    "Constelli Signals Private Limited"
+   ],
+   "names": [
+    "DSP Intern | CS Test Intern | Software Engineering Intern"
+   ],
+   "postings": [
+    {
+     "file": "12 Constelli Signals Private Limited _ Constelli Signals Private Limited _ B. Tech 2027POB __.txt",
+     "company": "Constelli Signals Private Limited",
+     "title": "Constelli Signals Private Limited | B. Tech 2027POB ||",
+     "role": "DSP Intern | CS Test Intern | Software Engineering Intern",
+     "ctc_lpa": 8.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:signal_processing": 1,
+    "concept:process_vs_thread": 1
+   },
+   "unresolved": [
+    "Full Time Offer",
+    "Hyderabad",
+    "Bangalore",
+    "Signals",
+    "Software",
+    "Roles",
+    "Job Title",
+    "Intern",
+    "Full",
+    "Performance"
+   ]
+  },
+  "technology_consultant": {
+   "count": 1,
+   "companies": [
+    "EY"
+   ],
+   "names": [
+    "Consulting – Technology Analyst"
+   ],
+   "postings": [
+    {
+     "file": "p2-05 EY _ EY _ Intern_FTE Opportunity for B.Tech 2027POB.txt",
+     "company": "EY",
+     "title": "EY : Intern+FTE Opportunity for B.Tech 2027POB",
+     "role": "Consulting – Technology Analyst",
+     "ctc_lpa": 7.61,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:csharp_dotnet": 1,
+    "concept:python_language": 1,
+    "concept:javascript": 1,
+    "concept:java_language": 1,
+    "concept:sap_platform": 1,
+    "concept:project_management_basics": 1,
+    "concept:cloud_fundamentals": 1,
+    "concept:oracle_plsql": 1,
+    "concept:exploratory_data_analysis": 1,
+    "concept:docker": 1,
+    "concept:sql_queries": 1,
+    "concept:bi_dashboards": 1
+   },
+   "unresolved": [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Data And Analytics",
+    "Information Management",
+    "Open Source",
+    "Blockchain",
+    "IOT",
+    "Ar/vr",
+    "Drones",
+    "Grc",
+    "Assessment",
+    "Design"
+   ]
+  },
+  "big_data_engineer": {
+   "count": 1,
+   "companies": [
+    "Caterpillar"
+   ],
+   "names": [],
+   "postings": [
+    {
+     "file": "p2-08 Caterpillar _ Caterpillar Internship plus Full Time - BTech_ MTech - Mechanical_ EEE_ ECE - 2027 batch.txt",
+     "company": "Caterpillar",
+     "title": "Caterpillar Internship plus Full Time - BTech/ MTech - Mechanical, EEE, ECE - 2027 batch",
+     "role": "",
+     "ctc_lpa": 17.75,
+     "via": "skills"
+    }
+   ],
+   "concepts": {
+    "concept:distributed_data_processing": 1,
+    "concept:azure": 1,
+    "concept:python_language": 1,
+    "concept:aws": 1,
+    "concept:java_language": 1,
+    "concept:data_warehousing": 1,
+    "concept:ux_design_fundamentals": 1,
+    "concept:nosql_vs_relational": 1,
+    "concept:exploratory_data_analysis": 1,
+    "concept:c_language": 1,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:sql_queries": 1,
+    "concept:data_pipelines": 1
+   },
+   "unresolved": [
+    "Mechanical Engineering",
+    "Product Design",
+    "Engineering Drawing",
+    "Machine Design",
+    "Fluid Dynamics",
+    "Materials Science",
+    "Welding",
+    "Bolted Joint Design",
+    "Creo",
+    "Creo Simulate",
+    "Teamcenter Engineering",
+    "Finite Element Analysis"
+   ]
+  },
+  "ui_ux_designer": {
+   "count": 1,
+   "companies": [
+    "Caterpillar"
+   ],
+   "names": [],
+   "postings": [
+    {
+     "file": "p2-08 Caterpillar _ Caterpillar Internship plus Full Time - BTech_ MTech - Mechanical_ EEE_ ECE - 2027 batch.txt",
+     "company": "Caterpillar",
+     "title": "Caterpillar Internship plus Full Time - BTech/ MTech - Mechanical, EEE, ECE - 2027 batch",
+     "role": "",
+     "ctc_lpa": 17.75,
+     "via": "skills"
+    }
+   ],
+   "concepts": {
+    "concept:distributed_data_processing": 1,
+    "concept:azure": 1,
+    "concept:python_language": 1,
+    "concept:aws": 1,
+    "concept:java_language": 1,
+    "concept:data_warehousing": 1,
+    "concept:ux_design_fundamentals": 1,
+    "concept:nosql_vs_relational": 1,
+    "concept:exploratory_data_analysis": 1,
+    "concept:c_language": 1,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:sql_queries": 1,
+    "concept:data_pipelines": 1
+   },
+   "unresolved": [
+    "Mechanical Engineering",
+    "Product Design",
+    "Engineering Drawing",
+    "Machine Design",
+    "Fluid Dynamics",
+    "Materials Science",
+    "Welding",
+    "Bolted Joint Design",
+    "Creo",
+    "Creo Simulate",
+    "Teamcenter Engineering",
+    "Finite Element Analysis"
+   ]
+  },
+  "ai_analyst": {
+   "count": 1,
+   "companies": [
+    "TheMathCompany"
+   ],
+   "names": [
+    "AI - Analyst"
+   ],
+   "postings": [
+    {
+     "file": "p2-18 TheMathCompany _ MathCo _ AI - Analyst role for B.Tech _ MSc 2027POB.txt",
+     "company": "TheMathCompany",
+     "title": "MathCo : AI - Analyst role for B.Tech & MSc 2027POB",
+     "role": "AI - Analyst",
+     "ctc_lpa": 8.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:pandas_numpy": 1,
+    "concept:python_language": 1,
+    "concept:nlp_fundamentals": 1,
+    "concept:computer_vision": 1,
+    "concept:large_language_models": 1,
+    "concept:apache_spark": 1,
+    "concept:data_quality_and_governance": 1,
+    "concept:llm_frameworks": 1,
+    "concept:exploratory_data_analysis": 1,
+    "concept:tensorflow": 1,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:feature_engineering": 1,
+    "concept:data_pipelines": 1
+   },
+   "unresolved": [
+    "Ai/ml",
+    "Deep Learning",
+    "Ai Workflows",
+    "Agentic Pipelines",
+    "Model Evaluation",
+    "Ai Systems",
+    "Ai Prototypes",
+    "Ai Automation Solutions",
+    "Business Problem Solving",
+    "Communication",
+    "Cross Functional Teams",
+    "Product Development"
+   ]
+  },
+  "sdet": {
+   "count": 1,
+   "companies": [
+    "Lam Research"
+   ],
+   "names": [],
+   "postings": [
+    {
+     "file": "p3-01 Lam Research _ Lam Research _ Intern_Fulltime opportunity for B.Tech 2027POB.txt",
+     "company": "Lam Research",
+     "title": "Lam Research : Intern+Fulltime opportunity for B.Tech 2027POB",
+     "role": "Multiple roles",
+     "ctc_lpa": 22.18,
+     "via": "skills"
+    }
+   ],
+   "concepts": {
+    "concept:wireframing_and_prototyping": 1,
+    "concept:troubleshooting": 1,
+    "concept:python_language": 1,
+    "concept:javascript": 1,
+    "concept:sockets": 1,
+    "concept:java_language": 1,
+    "concept:distributed_systems_fundamentals": 1,
+    "concept:testing_and_debugging": 1,
+    "concept:c_language": 1,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:sql_queries": 1,
+    "concept:design_patterns": 1,
+    "concept:test_automation": 1
+   },
+   "unresolved": [
+    "Programming Language",
+    "Scripting Language",
+    "Object Oriented Programming",
+    "Automation Tools",
+    "Ansys",
+    "Creo Simulate",
+    "CAD",
+    "Additive Manufacturing",
+    "D Printing",
+    "Water Jet Machining",
+    "Casting Processes",
+    "Material Science"
+   ]
+  },
+  "specialist_programmer": {
+   "count": 1,
+   "companies": [
+    "Infosys"
+   ],
+   "names": [
+    "Specialist Programmer L3 (Trainee) | Specialist Programmer L2 (Trainee) | Specialist Programmer L1 (Trainee) | Digital Specialist Engineer (Trainee)"
+   ],
+   "postings": [
+    {
+     "file": "p3-04 Infosys _ Infosys _ Recruitment for 2027 POB.txt",
+     "company": "Infosys",
+     "title": "Infosys : Recruitment for 2027 POB",
+     "role": "Specialist Programmer L3 (Trainee) | Specialist Programmer L2 (Trainee) | Specialist Programmer L1 (Trainee) | Digital Specialist Engineer (Trainee)",
+     "ctc_lpa": 21.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:teamwork_and_collaboration": 1,
+    "concept:security_fundamentals": 1
+   },
+   "unresolved": [
+    "Programming",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Data Science",
+    "Communication",
+    "Problem Solving"
+   ]
+  },
+  "digital_specialist_engineer": {
+   "count": 1,
+   "companies": [
+    "Infosys"
+   ],
+   "names": [
+    "Specialist Programmer L3 (Trainee) | Specialist Programmer L2 (Trainee) | Specialist Programmer L1 (Trainee) | Digital Specialist Engineer (Trainee)"
+   ],
+   "postings": [
+    {
+     "file": "p3-04 Infosys _ Infosys _ Recruitment for 2027 POB.txt",
+     "company": "Infosys",
+     "title": "Infosys : Recruitment for 2027 POB",
+     "role": "Specialist Programmer L3 (Trainee) | Specialist Programmer L2 (Trainee) | Specialist Programmer L1 (Trainee) | Digital Specialist Engineer (Trainee)",
+     "ctc_lpa": 21.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:teamwork_and_collaboration": 1,
+    "concept:security_fundamentals": 1
+   },
+   "unresolved": [
+    "Programming",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Data Science",
+    "Communication",
+    "Problem Solving"
+   ]
+  },
+  "systems_software_engineer": {
+   "count": 1,
+   "companies": [
+    "Multicoreware"
+   ],
+   "names": [
+    "Research Engineer/ Software Engineer"
+   ],
+   "postings": [
+    {
+     "file": "p3-05 Multicoreware _ Multicoreware _ Recruitment for B.Tech 2027 POB.txt",
+     "company": "Multicoreware",
+     "title": "Multicoreware : Recruitment for B.Tech 2027 POB",
+     "role": "Research Engineer/ Software Engineer",
+     "ctc_lpa": 10.2,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:memory_management": 1
+   },
+   "unresolved": []
+  },
+  "decision_scientist": {
+   "count": 1,
+   "companies": [
+    "Mu Sigma"
+   ],
+   "names": [
+    "Trainee Decision Scientist-1"
+   ],
+   "postings": [
+    {
+     "file": "p3-06 Mu Sigma _ Mu Sigma for B.Tech 2027 POB.txt",
+     "company": "Mu Sigma",
+     "title": "Mu Sigma for B.Tech 2027 POB",
+     "role": "Trainee Decision Scientist-1",
+     "ctc_lpa": 5.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:distributed_data_processing": 1,
+    "concept:python_language": 1,
+    "concept:excel_analytics": 1,
+    "concept:exploratory_data_analysis": 1,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:sql_queries": 1,
+    "concept:ux_design_fundamentals": 1
+   },
+   "unresolved": [
+    "Communication",
+    "Sas",
+    "Problem Solving",
+    "Attention To Detail",
+    "Cloud",
+    "Mathematical Modeling",
+    "Decision Science"
+   ]
+  },
+  "offensive_security_engineer": {
+   "count": 1,
+   "companies": [
+    "Rubrik"
+   ],
+   "names": [
+    "Offensive Security Intern hiring B,Tech 2027 pob"
+   ],
+   "postings": [
+    {
+     "file": "p3-08 Rubrik _ Offensive Security Intern hiring B_Tech 2027 pob.txt",
+     "company": "Rubrik",
+     "title": "Offensive Security Intern hiring B,Tech 2027 pob",
+     "role": "intern",
+     "ctc_lpa": null,
+     "via": "title"
+    }
+   ],
+   "concepts": {
+    "concept:teamwork_and_collaboration": 1,
+    "concept:vulnerability_assessment": 1
+   },
+   "unresolved": [
+    "Open Source Contribution",
+    "Htb",
+    "Thm",
+    "Communication"
+   ]
+  },
+  "ai_research_engineer": {
+   "count": 1,
+   "companies": [
+    "Ericsson"
+   ],
+   "names": [
+    "Research Intern"
+   ],
+   "postings": [
+    {
+     "file": "p3-10 Ericsson _ Ericsson _ Research Intern _ B.Tech CSE related 2027 POB _.txt",
+     "company": "Ericsson",
+     "title": "Ericsson | Research Intern | B.Tech CSE related 2027 POB |",
+     "role": "Research Intern",
+     "ctc_lpa": null,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:kubernetes": 1,
+    "concept:api_design": 1,
+    "concept:python_language": 1
+   },
+   "unresolved": [
+    "Machine Learning",
+    "Model Selection",
+    "Lifecycle Management",
+    "Simulations",
+    "Integration Engineering"
+   ]
+  },
+  "platform_engineer": {
+   "count": 1,
+   "companies": [
+    "AlgoUniversity"
+   ],
+   "names": [
+    "Platform Engineer"
+   ],
+   "postings": [
+    {
+     "file": "p3-12 AlgoUniversity _ AlgoUniversity Internship opportunity for B.Tech _ MCA 2027POB.txt",
+     "company": "AlgoUniversity",
+     "title": "AlgoUniversity Internship opportunity for B.Tech & MCA 2027POB",
+     "role": "Platform Engineer",
+     "ctc_lpa": null,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:dynamic_programming": 1,
+    "concept:adaptability_and_learning": 1
+   },
+   "unresolved": [
+    "Data Structures",
+    "Technical Interview",
+    "Online Assessment"
+   ]
+  },
+  "presales_solutions_engineer": {
+   "count": 1,
+   "companies": [
+    "Perfint Healthcare"
+   ],
+   "names": [
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role"
+   ],
+   "postings": [
+    {
+     "file": "p3-14 Perfint Healthcare _ Perfint Healthcare Ltd I Multiple Internship roles I B.Tech _ M.Tech 2027 POB.txt",
+     "company": "Perfint Healthcare",
+     "title": "Perfint Healthcare Ltd I Multiple Internship roles I B.Tech & M.Tech 2027 POB",
+     "role": "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role",
+     "ctc_lpa": 0.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:troubleshooting": 1,
+    "concept:python_language": 1,
+    "concept:computer_vision": 1,
+    "concept:robotics_fundamentals": 1,
+    "concept:microcontrollers": 1,
+    "concept:opencv": 1,
+    "concept:paging_and_segmentation": 1,
+    "concept:c_language": 1,
+    "concept:data_visualisation": 1
+   },
+   "unresolved": [
+    "Deep Learning",
+    "Cnns",
+    "MATLAB",
+    "Gpu Computing",
+    "Multi Source Data",
+    "D Deep Learning",
+    "Simulink",
+    "Real Time Control",
+    "Encoders",
+    "Imu",
+    "Force/torque Sensors",
+    "Servo Motors"
+   ]
+  },
+  "hr_talent_acquisition": {
+   "count": 1,
+   "companies": [
+    "Perfint Healthcare"
+   ],
+   "names": [
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role"
+   ],
+   "postings": [
+    {
+     "file": "p3-14 Perfint Healthcare _ Perfint Healthcare Ltd I Multiple Internship roles I B.Tech _ M.Tech 2027 POB.txt",
+     "company": "Perfint Healthcare",
+     "title": "Perfint Healthcare Ltd I Multiple Internship roles I B.Tech & M.Tech 2027 POB",
+     "role": "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role",
+     "ctc_lpa": 0.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:troubleshooting": 1,
+    "concept:python_language": 1,
+    "concept:computer_vision": 1,
+    "concept:robotics_fundamentals": 1,
+    "concept:microcontrollers": 1,
+    "concept:opencv": 1,
+    "concept:paging_and_segmentation": 1,
+    "concept:c_language": 1,
+    "concept:data_visualisation": 1
+   },
+   "unresolved": [
+    "Deep Learning",
+    "Cnns",
+    "MATLAB",
+    "Gpu Computing",
+    "Multi Source Data",
+    "D Deep Learning",
+    "Simulink",
+    "Real Time Control",
+    "Encoders",
+    "Imu",
+    "Force/torque Sensors",
+    "Servo Motors"
+   ]
+  },
+  "sales_business_development": {
+   "count": 1,
+   "companies": [
+    "Perfint Healthcare"
+   ],
+   "names": [
+    "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role"
+   ],
+   "postings": [
+    {
+     "file": "p3-14 Perfint Healthcare _ Perfint Healthcare Ltd I Multiple Internship roles I B.Tech _ M.Tech 2027 POB.txt",
+     "company": "Perfint Healthcare",
+     "title": "Perfint Healthcare Ltd I Multiple Internship roles I B.Tech & M.Tech 2027 POB",
+     "role": "Image Processing development | Robotics Systems | Computer Vision | Embedded Engineer | Mechanical Engineer | Application Specialist | CSR Facilitator | Sales Role",
+     "ctc_lpa": 0.0,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:troubleshooting": 1,
+    "concept:python_language": 1,
+    "concept:computer_vision": 1,
+    "concept:robotics_fundamentals": 1,
+    "concept:microcontrollers": 1,
+    "concept:opencv": 1,
+    "concept:paging_and_segmentation": 1,
+    "concept:c_language": 1,
+    "concept:data_visualisation": 1
+   },
+   "unresolved": [
+    "Deep Learning",
+    "Cnns",
+    "MATLAB",
+    "Gpu Computing",
+    "Multi Source Data",
+    "D Deep Learning",
+    "Simulink",
+    "Real Time Control",
+    "Encoders",
+    "Imu",
+    "Force/torque Sensors",
+    "Servo Motors"
+   ]
+  },
+  "sap_bi_developer": {
+   "count": 1,
+   "companies": [
+    "SLB"
+   ],
+   "names": [
+    "Associate BI-HANA Developer | Associate BI Engineer | Associate Data Engineer"
+   ],
+   "postings": [
+    {
+     "file": "p3-19 SLB _ SLB _ Internship Hiring for B.Tech 2027 POB_Internship during 7th semester_.txt",
+     "company": "SLB",
+     "title": "SLB : Internship Hiring for B.Tech 2027 POB(Internship during 7th semester)",
+     "role": "Associate BI-HANA Developer | Associate BI Engineer | Associate Data Engineer",
+     "ctc_lpa": null,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:troubleshooting": 1,
+    "concept:azure": 1,
+    "concept:linux_fundamentals": 1,
+    "concept:python_language": 1,
+    "concept:data_warehousing": 1,
+    "concept:data_quality_and_governance": 1,
+    "concept:gcp": 1,
+    "concept:adaptability_and_learning": 1,
+    "concept:cloud_fundamentals": 1,
+    "concept:sdlc_and_agile": 1,
+    "concept:nosql_vs_relational": 1,
+    "concept:bi_dashboards": 1,
+    "concept:teamwork_and_collaboration": 1,
+    "concept:sql_queries": 1,
+    "concept:data_modelling": 1,
+    "concept:data_visualisation": 1,
+    "concept:data_pipelines": 1,
+    "concept:sap_platform": 1
+   },
+   "unresolved": [
+    "Data Structures",
+    "Data Patterns",
+    "Workflow Automation",
+    "Communication",
+    "Problem Solving",
+    "Documentation",
+    "Self Motivated"
+   ]
+  },
+  "content_copywriter": {
+   "count": 1,
+   "companies": [
+    "Laukika Consultancy Solutions Private Limited"
+   ],
+   "names": [
+    "Junior Copywriter / Copy Intern"
+   ],
+   "postings": [
+    {
+     "file": "p4-11 Laukika Consultancy Solutions Private Limited _ Laukika Consultancy Solutions Private Limited _Mysuru Campus_.txt",
+     "company": "Laukika Consultancy Solutions Private Limited",
+     "title": "Laukika Consultancy Solutions Private Limited (Mysuru Campus)",
+     "role": "Junior Copywriter / Copy Intern",
+     "ctc_lpa": 3.5,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:prioritisation_under_pressure": 1,
+    "concept:ownership_and_accountability": 1,
+    "concept:writing_for_an_audience": 1
+   },
+   "unresolved": [
+    "Content",
+    "Campaigns",
+    "Social Media",
+    "SEO",
+    "Email",
+    "Automation",
+    "Visualisation",
+    "Creative Thinking",
+    "Research",
+    "Strategy",
+    "Attention To Detail",
+    "Openness To Feedback"
+   ]
+  },
+  "programmer_analyst": {
+   "count": 1,
+   "companies": [
+    "Amazon"
+   ],
+   "names": [
+    "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II"
+   ],
+   "postings": [
+    {
+     "file": "p4-15 Amazon _ Amazon _ Summer Internship Hiring for Non SDE roles _ 2027 POB.txt",
+     "company": "Amazon",
+     "title": "Amazon : Summer Internship Hiring for Non SDE roles : 2027 POB",
+     "role": "1. Business Intel Engineer I 2. Data Engineer I 3. Front-End Engineer I 4. Programmer/Analyst I 5. Quality Assurance Engineer I 6. Support Engineer II",
+     "ctc_lpa": null,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:teamwork_and_collaboration": 1,
+    "concept:test_design": 1,
+    "concept:data_pipelines": 1,
+    "concept:bi_dashboards": 1
+   },
+   "unresolved": [
+    "Front End Development",
+    "Programming",
+    "Support Engineering",
+    "Communication"
+   ]
+  },
+  "network_engineer": {
+   "count": 1,
+   "companies": [
+    "ARISTA Networks"
+   ],
+   "names": [
+    "Network"
+   ],
+   "postings": [
+    {
+     "file": "p4-17 ARISTA Networks _ ARISTA Networks_ Summer internship Campus hiring_ _Conversion based on performance_ _ B. Tech 20.txt",
+     "company": "ARISTA Networks",
+     "title": "ARISTA Networks| Summer internship Campus hiring| (Conversion based on performance) | B. Tech 2027 ||",
+     "role": "Network",
+     "ctc_lpa": 31.36,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:teamwork_and_collaboration": 1
+   },
+   "unresolved": [
+    "Network",
+    "Communication"
+   ]
+  },
+  "backend_engineer": {
+   "count": 1,
+   "companies": [
+    "Aquera"
+   ],
+   "names": [
+    "Backend Developer   Frontend Developer QA Customer Support"
+   ],
+   "postings": [
+    {
+     "file": "p4-20 Aquera _ Aquera is hiring B.Tech__CSE_ECE_EEE__ MCA_ BCA__M.Tech__CSE__ MSC- IT 2026 pob.txt",
+     "company": "Aquera",
+     "title": "Aquera is hiring B.Tech (CSE/ECE/EEE), MCA, BCA, M.Tech (CSE), MSC- IT 2026 pob",
+     "role": "Backend Developer   Frontend Developer QA Customer Support",
+     "ctc_lpa": 8.3,
+     "via": "role"
+    }
+   ],
+   "concepts": {
+    "concept:test_design": 1,
+    "concept:javascript": 1,
+    "concept:nodejs_express": 1,
+    "concept:angular": 1,
+    "concept:api_design": 1,
+    "concept:component_architecture": 1
+   },
+   "unresolved": [
+    "Testing",
+    "Communication",
+    "Customer Support",
+    "Full Stack Development"
+   ]
+  }
+ },
+ "options": {
+  "language:python": 28,
+  "language:c": 15,
+  "language:java": 14,
+  "language:javascript": 10,
+  "cloud:azure": 8,
+  "cloud:aws": 7,
+  "cloud:gcp": 6,
+  "ml_framework:tensorflow": 6,
+  "bi_tool:power_bi_tableau": 5,
+  "ml_framework:pytorch": 5,
+  "language:go": 4,
+  "backend_stack:go": 4,
+  "bi_tool:sap": 3,
+  "frontend_framework:react": 3,
+  "frontend_framework:angular": 3,
+  "backend_stack:node_express": 3,
+  "language:csharp": 2,
+  "backend_stack:dotnet": 2,
+  "data_processing:spark": 2,
+  "bi_tool:excel": 2,
+  "database:oracle": 1,
+  "database:mongodb": 1,
+  "mobile_platform:cross_platform": 1,
+  "frontend_framework:nextjs": 1,
+  "database:redis": 1,
+  "backend_stack:python_django": 1,
+  "backend_stack:python_fastapi": 1,
+  "database:cassandra": 1
+ },
+ "unmatched": [
+  {
+   "file": "02 Target in India _ Target in India Apprenticeship Program _ MTech_ BTech_ MCA_ MSc 2027 POB.txt",
+   "company": "Target in India",
+   "title": "Target in India Apprenticeship Program | MTech, BTech, MCA, MSc 2027 POB",
+   "role": ""
+  },
+  {
+   "file": "04 Evernorth Health Services _ Evernorth Health Services for BTech 2027 batch.txt",
+   "company": "Evernorth Health Services",
+   "title": "Evernorth Health Services for BTech 2027 batch",
+   "role": "HIH- Intern"
+  },
+  {
+   "file": "14 Amazon _ Amazon _ Opportunity for Engineering students with disabilities_2027 POB.txt",
+   "company": "Amazon",
+   "title": "Amazon : Opportunity for Engineering students with disabilities_2027 POB",
+   "role": ""
+  },
+  {
+   "file": "15 Goldman Sachs _ Goldman Sachs is hiring Internship role for B.Tech 2027 POB.txt",
+   "company": "Goldman Sachs",
+   "title": "Goldman Sachs is hiring Internship role for B.Tech 2027 POB",
+   "role": ""
+  },
+  {
+   "file": "17 NxtWave _ NxtWave _ B. Tech CSE _ related branches _ 2027POB __.txt",
+   "company": "NxtWave",
+   "title": "NxtWave | B. Tech CSE & related branches | 2027POB ||",
+   "role": ""
+  },
+  {
+   "file": "p2-11 Ingersoll Rand _ Ingersoll Rand Technologies is hiring interns form B.Tech_M.Tech 2027 pob.txt",
+   "company": "Ingersoll Rand",
+   "title": "Ingersoll Rand Technologies is hiring interns form B.Tech/M.Tech 2027 pob",
+   "role": ""
+  },
+  {
+   "file": "p2-17 Honeywell Aerospace _ Honeywell Aerospace_ B.Tech 2027 POB.txt",
+   "company": "Honeywell Aerospace",
+   "title": "Honeywell Aerospace: B.Tech 2027 POB",
+   "role": "Intern"
+  },
+  {
+   "file": "p4-12 Tata Technologies _ Tata Technologies - Tech Pulse Program - Student Nomination List -2027 batch.txt",
+   "company": "Tata Technologies",
+   "title": "Tata Technologies - Tech Pulse Program - Student Nomination List -2027 batch",
+   "role": ""
+  },
+  {
+   "file": "p4-13 Infosys _ HackWithInfy 2026 for 2027 batch.txt",
+   "company": "Infosys",
+   "title": "HackWithInfy 2026 for 2027 batch",
+   "role": ""
+  }
+ ]
+}

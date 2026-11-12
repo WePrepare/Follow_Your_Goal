@@ -1,0 +1,60 @@
+===============================================================================
+  M22 — FOLLOW YOUR GOAL · DEPENDENCIES
+  Repo: https://github.com/MNEMOS-PREP/Follow_Your_Goal
+  Spec: README.md
+  Last updated: 2026-11-13
+===============================================================================
+
+This repo holds ONE module. It clones, installs and runs on its own.
+The machine-readable version of this file is `module.json`. The backend reads
+it for /v1/deps; if you edit one, edit both.
+
+
+WHAT THIS MODULE NEEDS (upstream)
+-------------------------------------------------------------------------------
+Nothing is required to START. A goal is planned on the graph snapshot when M04
+is down; every other module adds evidence or questions, and one that is down
+is evidence the dashboard says is missing.
+
+  MODULE  WHAT WE USE IT FOR                       IF MISSING
+  ------  ---------------------------------------  ------------------------------
+  M04     the concept graph every goal is built     planned on the snapshot;
+          from; the student's mastery and           nothing counts as shown
+          trajectory                                until it is back
+  M01     skills the resume claims (to verify,      no resume claims on the
+          not re-learn)                             roadmap
+  M03     problems solved per topic on linked       no coding-profile practice
+          coding profiles                           as evidence
+  M06     goal interviews: it plans from our        goal interviews can't start
+          blueprint; its reports feed the roadmap   or be scored
+  M05     question tracks and coverage per          no question counts; each
+          competency                                area uses its own track
+  M02     a job description's requirements          "check a job" is off
+  M21     telling the student when the plan         changes show on the goal
+          changes or a gap opens or closes          page only
+
+Every call forwards the caller's identity, so each module decides what M22 may
+read - never more than the student could read themselves.
+
+DATA (not a module): the placement portal's postings, ../DATA (the folder
+beside this repo; M22_HAVELOC_DIR overrides). Read by jobs/sync_haveloc.py
+only; the generated catalogue/haveloc_index.json is committed.
+
+
+WHO USES THIS MODULE (downstream)
+-------------------------------------------------------------------------------
+  Platform_Shell   mounts the /goals pages (@ai/m22) and proxies /v1/goals.
+  M06              GET /v1/goals/configs/{id}/blueprint when a session is
+                   created with goal_config_id.
+  M05              GET /v1/goals/question-gaps: competencies needing questions.
+  any module       GET /v1/goals/context/{candidate_id}: the Goal Context
+                   (active goals, focus competencies, gaps, interview mixes);
+                   POST /v1/goals/events with the service secret.
+
+
+SHARED FOUNDATION
+-------------------------------------------------------------------------------
+  Platform_Core v0.43.1   ai_core (identity, guard, service headers, models,
+                          timeutil) and @ai/core (api, session, page parts).
+                          Pinned by tag in Backend/pyproject.toml and both
+                          Frontend package.json files.

@@ -1,0 +1,8405 @@
+{
+ "ontology_version": "1.0",
+ "faculty_reviewed": false,
+ "concepts": [
+  {
+   "id": "concept:variables_and_types",
+   "name": "Variables and Types",
+   "domain": "dsa",
+   "level": "foundational",
+   "aliases": [
+    "variables",
+    "data types",
+    "primitive types",
+    "type casting"
+   ],
+   "facets": [],
+   "typical_question_time_s": 120
+  },
+  {
+   "id": "concept:control_flow",
+   "name": "Control Flow",
+   "domain": "dsa",
+   "level": "foundational",
+   "aliases": [
+    "loops",
+    "conditionals",
+    "if else",
+    "iteration",
+    "for loop",
+    "while loop"
+   ],
+   "facets": [],
+   "typical_question_time_s": 120
+  },
+  {
+   "id": "concept:functions_and_scope",
+   "name": "Functions and Scope",
+   "domain": "dsa",
+   "level": "foundational",
+   "aliases": [
+    "functions",
+    "methods",
+    "parameters",
+    "scope",
+    "call stack"
+   ],
+   "facets": [],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:pointers_and_references",
+   "name": "Pointers and References",
+   "domain": "dsa",
+   "level": "foundational",
+   "aliases": [
+    "pointers",
+    "references",
+    "dereferencing",
+    "null pointer",
+    "aliasing"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:time_complexity",
+   "name": "Time Complexity",
+   "domain": "dsa",
+   "level": "foundational",
+   "aliases": [
+    "big o",
+    "big-o",
+    "asymptotic analysis",
+    "complexity analysis",
+    "order of growth"
+   ],
+   "facets": [],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:space_complexity",
+   "name": "Space Complexity",
+   "domain": "dsa",
+   "level": "foundational",
+   "aliases": [
+    "auxiliary space",
+    "memory complexity",
+    "in place"
+   ],
+   "facets": [],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:amortized_analysis",
+   "name": "Amortized Analysis",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "amortised analysis",
+    "amortized cost",
+    "dynamic array resizing"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:recurrence_relations",
+   "name": "Recurrence Relations",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "master theorem",
+    "recurrence",
+    "recursion tree method"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:arrays",
+   "name": "Arrays",
+   "domain": "dsa",
+   "level": "foundational",
+   "aliases": [
+    "array",
+    "lists",
+    "arrays and lists",
+    "1d array",
+    "dynamic array"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:strings",
+   "name": "Strings",
+   "domain": "dsa",
+   "level": "foundational",
+   "aliases": [
+    "string",
+    "string manipulation",
+    "character arrays",
+    "substrings"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:matrix_operations",
+   "name": "Matrices",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "matrix",
+    "2d arrays",
+    "grid",
+    "matrix manipulation",
+    "spiral traversal"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:hashing",
+   "name": "Hashing",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "hash map",
+    "hashmap",
+    "hash table",
+    "dictionary",
+    "hash set",
+    "unordered map"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:prefix_sums",
+   "name": "Prefix Sums",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "prefix sum",
+    "cumulative sum",
+    "running sum",
+    "difference array"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:two_pointers",
+   "name": "Two Pointers",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "two pointer",
+    "opposite pointers",
+    "fast and slow pointers"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:sliding_window",
+   "name": "Sliding Window",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "window technique",
+    "variable window",
+    "fixed window"
+   ],
+   "facets": [],
+   "typical_question_time_s": 540
+  },
+  {
+   "id": "concept:linked_lists",
+   "name": "Linked Lists",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "linked list",
+    "singly linked list",
+    "doubly linked list",
+    "ll"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:stacks",
+   "name": "Stacks",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "stack",
+    "lifo",
+    "stack data structure"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:queues",
+   "name": "Queues",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "queue",
+    "fifo",
+    "deque",
+    "circular queue"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:monotonic_stack",
+   "name": "Monotonic Stack",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "monotone stack",
+    "next greater element",
+    "largest rectangle histogram"
+   ],
+   "facets": [],
+   "typical_question_time_s": 600
+  },
+  {
+   "id": "concept:heaps",
+   "name": "Heaps",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "heap",
+    "priority queue",
+    "min heap",
+    "max heap",
+    "heapify"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:sorting",
+   "name": "Sorting",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "sort",
+    "merge sort",
+    "quick sort",
+    "comparison sort",
+    "insertion sort",
+    "bubble sort"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:non_comparison_sorting",
+   "name": "Non-comparison Sorting",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "counting sort",
+    "radix sort",
+    "bucket sort"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:binary_search",
+   "name": "Binary Search",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "binary search algorithm",
+    "bisect",
+    "log n search"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:binary_search_on_answer",
+   "name": "Binary Search on the Answer",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "parametric search",
+    "binary search the answer",
+    "minimise the maximum"
+   ],
+   "facets": [],
+   "typical_question_time_s": 720
+  },
+  {
+   "id": "concept:string_matching",
+   "name": "String Matching",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "kmp",
+    "pattern matching",
+    "rabin karp",
+    "z algorithm",
+    "substring search"
+   ],
+   "facets": [],
+   "typical_question_time_s": 720
+  },
+  {
+   "id": "concept:recursion",
+   "name": "Recursion",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "recursive",
+    "base case",
+    "recursive function",
+    "tail recursion"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:divide_and_conquer",
+   "name": "Divide and Conquer",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "divide conquer",
+    "split and merge"
+   ],
+   "facets": [],
+   "typical_question_time_s": 600
+  },
+  {
+   "id": "concept:backtracking",
+   "name": "Backtracking",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "backtrack",
+    "n queens",
+    "permutations generation",
+    "subsets generation"
+   ],
+   "facets": [],
+   "typical_question_time_s": 720
+  },
+  {
+   "id": "concept:dynamic_programming",
+   "name": "Dynamic Programming",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "dp",
+    "memoization",
+    "memoisation",
+    "tabulation",
+    "dynamic programing",
+    "overlapping subproblems"
+   ],
+   "facets": [],
+   "typical_question_time_s": 900
+  },
+  {
+   "id": "concept:dp_on_grids",
+   "name": "Grid DP",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "grid dp",
+    "path counting",
+    "unique paths",
+    "matrix dp"
+   ],
+   "facets": [],
+   "typical_question_time_s": 720
+  },
+  {
+   "id": "concept:knapsack",
+   "name": "Knapsack",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "0/1 knapsack",
+    "subset sum",
+    "bounded knapsack",
+    "unbounded knapsack"
+   ],
+   "facets": [],
+   "typical_question_time_s": 900
+  },
+  {
+   "id": "concept:longest_increasing_subsequence",
+   "name": "Longest Increasing Subsequence",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "lis",
+    "longest increasing subsequence",
+    "patience sorting"
+   ],
+   "facets": [],
+   "typical_question_time_s": 720
+  },
+  {
+   "id": "concept:edit_distance",
+   "name": "Edit Distance",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "levenshtein",
+    "edit distance",
+    "longest common subsequence",
+    "lcs"
+   ],
+   "facets": [],
+   "typical_question_time_s": 900
+  },
+  {
+   "id": "concept:dp_on_trees",
+   "name": "Tree DP",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "tree dp",
+    "dp on trees",
+    "rerooting"
+   ],
+   "facets": [],
+   "typical_question_time_s": 900
+  },
+  {
+   "id": "concept:greedy",
+   "name": "Greedy Algorithms",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "greedy",
+    "exchange argument",
+    "greedy choice"
+   ],
+   "facets": [],
+   "typical_question_time_s": 600
+  },
+  {
+   "id": "concept:interval_scheduling",
+   "name": "Interval Problems",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "intervals",
+    "merge intervals",
+    "meeting rooms",
+    "interval scheduling"
+   ],
+   "facets": [],
+   "typical_question_time_s": 600
+  },
+  {
+   "id": "concept:trees",
+   "name": "Trees",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "tree",
+    "binary tree",
+    "n-ary tree",
+    "tree data structure"
+   ],
+   "facets": [],
+   "typical_question_time_s": 540
+  },
+  {
+   "id": "concept:tree_traversals",
+   "name": "Tree Traversals",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "inorder",
+    "preorder",
+    "postorder",
+    "level order",
+    "dfs on tree"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:binary_search_trees",
+   "name": "Binary Search Trees",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "bst",
+    "binary search tree",
+    "ordered tree"
+   ],
+   "facets": [],
+   "typical_question_time_s": 600
+  },
+  {
+   "id": "concept:balanced_trees",
+   "name": "Balanced Trees",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "avl tree",
+    "red black tree",
+    "self balancing tree",
+    "rotations"
+   ],
+   "facets": [],
+   "typical_question_time_s": 720
+  },
+  {
+   "id": "concept:tries",
+   "name": "Tries",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "trie",
+    "prefix tree",
+    "radix tree"
+   ],
+   "facets": [],
+   "typical_question_time_s": 600
+  },
+  {
+   "id": "concept:segment_trees",
+   "name": "Segment Trees",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "segment tree",
+    "range query tree",
+    "lazy propagation"
+   ],
+   "facets": [],
+   "typical_question_time_s": 900
+  },
+  {
+   "id": "concept:fenwick_trees",
+   "name": "Fenwick Trees",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "fenwick tree",
+    "binary indexed tree",
+    "bit tree"
+   ],
+   "facets": [],
+   "typical_question_time_s": 720
+  },
+  {
+   "id": "concept:graphs_representation",
+   "name": "Graph Representation",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "graphs",
+    "adjacency list",
+    "adjacency matrix",
+    "graph basics",
+    "edge list"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:graph_traversal_bfs",
+   "name": "Breadth-First Search",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "bfs",
+    "breadth first search",
+    "level order graph",
+    "shortest path unweighted"
+   ],
+   "facets": [],
+   "typical_question_time_s": 540
+  },
+  {
+   "id": "concept:graph_traversal_dfs",
+   "name": "Depth-First Search",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "dfs",
+    "depth first search",
+    "connected components"
+   ],
+   "facets": [],
+   "typical_question_time_s": 540
+  },
+  {
+   "id": "concept:topological_sort",
+   "name": "Topological Sort",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "topological sorting",
+    "toposort",
+    "kahn algorithm",
+    "course schedule"
+   ],
+   "facets": [],
+   "typical_question_time_s": 600
+  },
+  {
+   "id": "concept:shortest_paths",
+   "name": "Shortest Paths",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "dijkstra",
+    "bellman ford",
+    "floyd warshall",
+    "weighted shortest path"
+   ],
+   "facets": [],
+   "typical_question_time_s": 900
+  },
+  {
+   "id": "concept:minimum_spanning_tree",
+   "name": "Minimum Spanning Tree",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "mst",
+    "kruskal",
+    "prim",
+    "spanning tree"
+   ],
+   "facets": [],
+   "typical_question_time_s": 720
+  },
+  {
+   "id": "concept:union_find",
+   "name": "Union-Find",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "dsu",
+    "disjoint set union",
+    "union by rank",
+    "path compression"
+   ],
+   "facets": [],
+   "typical_question_time_s": 600
+  },
+  {
+   "id": "concept:strongly_connected_components",
+   "name": "Strongly Connected Components",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "scc",
+    "tarjan",
+    "kosaraju",
+    "bridges and articulation points"
+   ],
+   "facets": [],
+   "typical_question_time_s": 900
+  },
+  {
+   "id": "concept:bit_manipulation",
+   "name": "Bit Manipulation",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "bitwise",
+    "bit tricks",
+    "xor tricks",
+    "bitmask"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:number_theory",
+   "name": "Number Theory",
+   "domain": "dsa",
+   "level": "intermediate",
+   "aliases": [
+    "primes",
+    "sieve of eratosthenes",
+    "gcd",
+    "lcm",
+    "factorisation"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:modular_arithmetic",
+   "name": "Modular Arithmetic",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "modulo",
+    "mod arithmetic",
+    "modular exponentiation",
+    "fermat little theorem"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:combinatorics",
+   "name": "Combinatorics",
+   "domain": "dsa",
+   "level": "advanced",
+   "aliases": [
+    "permutations and combinations",
+    "ncr",
+    "pigeonhole",
+    "counting problems"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:process_vs_thread",
+   "name": "Processes and Threads",
+   "domain": "cs_core",
+   "level": "foundational",
+   "aliases": [
+    "process",
+    "thread",
+    "multithreading",
+    "process vs thread"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:process_scheduling",
+   "name": "CPU Scheduling",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "scheduling algorithms",
+    "round robin",
+    "sjf",
+    "fcfs",
+    "preemptive scheduling"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:context_switching",
+   "name": "Context Switching",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "context switch",
+    "process control block",
+    "pcb"
+   ],
+   "facets": [],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:concurrency_synchronisation",
+   "name": "Synchronisation",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "mutex",
+    "semaphore",
+    "race condition",
+    "critical section",
+    "locks",
+    "synchronization"
+   ],
+   "facets": [],
+   "typical_question_time_s": 600
+  },
+  {
+   "id": "concept:deadlocks",
+   "name": "Deadlocks",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "deadlock",
+    "bankers algorithm",
+    "coffman conditions",
+    "livelock"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:inter_process_communication",
+   "name": "Inter-process Communication",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "ipc",
+    "pipes",
+    "shared memory",
+    "message passing"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:system_calls",
+   "name": "System Calls",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "syscall",
+    "kernel mode",
+    "user mode",
+    "trap"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:memory_management",
+   "name": "Memory Management",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "stack vs heap",
+    "memory allocation",
+    "fragmentation",
+    "malloc"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:virtual_memory",
+   "name": "Virtual Memory",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "virtual address space",
+    "mmu",
+    "address translation"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:paging_and_segmentation",
+   "name": "Paging and Segmentation",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "paging",
+    "segmentation",
+    "page table",
+    "tlb"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:page_replacement",
+   "name": "Page Replacement",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "lru page replacement",
+    "fifo page replacement",
+    "optimal page replacement",
+    "thrashing"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:file_systems",
+   "name": "File Systems",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "file system",
+    "inode",
+    "directory structure",
+    "journaling"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:relational_model",
+   "name": "The Relational Model",
+   "domain": "cs_core",
+   "level": "foundational",
+   "aliases": [
+    "relational database",
+    "tables and keys",
+    "primary key",
+    "foreign key",
+    "schema design"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:sql_queries",
+   "name": "SQL Queries",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "sql",
+    "select query",
+    "where clause",
+    "subquery",
+    "dbms queries"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:joins",
+   "name": "Joins",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "inner join",
+    "left join",
+    "outer join",
+    "self join",
+    "cross join"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:aggregation_and_grouping",
+   "name": "Aggregation and Grouping",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "group by",
+    "having clause",
+    "aggregate functions",
+    "window functions"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:functional_dependencies",
+   "name": "Functional Dependencies",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "functional dependency",
+    "closure of attributes",
+    "candidate keys"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:normalisation",
+   "name": "Normalisation",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "normalization",
+    "1nf",
+    "2nf",
+    "3nf",
+    "bcnf",
+    "denormalisation"
+   ],
+   "facets": [],
+   "typical_question_time_s": 540
+  },
+  {
+   "id": "concept:indexing",
+   "name": "Database Indexing",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "index",
+    "b tree index",
+    "clustered index",
+    "composite index",
+    "covering index"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:query_optimisation",
+   "name": "Query Optimisation",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "query optimization",
+    "execution plan",
+    "query planner",
+    "explain analyze"
+   ],
+   "facets": [],
+   "typical_question_time_s": 540
+  },
+  {
+   "id": "concept:transactions_acid",
+   "name": "Transactions and ACID",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "acid",
+    "transaction",
+    "atomicity",
+    "durability",
+    "commit and rollback"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:concurrency_control",
+   "name": "Concurrency Control",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "two phase locking",
+    "mvcc",
+    "database locks",
+    "serialisability"
+   ],
+   "facets": [],
+   "typical_question_time_s": 540
+  },
+  {
+   "id": "concept:isolation_levels",
+   "name": "Isolation Levels",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "read committed",
+    "repeatable read",
+    "dirty read",
+    "phantom read",
+    "snapshot isolation"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:nosql_vs_relational",
+   "name": "NoSQL and When to Use It",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "nosql",
+    "document database",
+    "key value store",
+    "cap theorem"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:osi_and_tcp_ip_model",
+   "name": "Network Layer Models",
+   "domain": "cs_core",
+   "level": "foundational",
+   "aliases": [
+    "osi model",
+    "tcp ip model",
+    "network layers",
+    "seven layers"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:ip_addressing",
+   "name": "IP Addressing",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "ipv4",
+    "ipv6",
+    "ip address",
+    "cidr",
+    "private ip"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:subnetting",
+   "name": "Subnetting",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "subnet mask",
+    "subnet",
+    "vlsm",
+    "network address"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:tcp_vs_udp",
+   "name": "TCP and UDP",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "tcp",
+    "udp",
+    "transport layer",
+    "connection oriented"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:tcp_reliability",
+   "name": "TCP Reliability",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "three way handshake",
+    "retransmission",
+    "sliding window protocol",
+    "sequence numbers"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:congestion_control",
+   "name": "Congestion Control",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "slow start",
+    "congestion avoidance",
+    "flow control",
+    "aimd"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:routing",
+   "name": "Routing",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "routing table",
+    "distance vector",
+    "link state",
+    "bgp",
+    "ospf"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:dns",
+   "name": "DNS",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "domain name system",
+    "dns resolution",
+    "name server",
+    "dns record"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:http_and_rest",
+   "name": "HTTP and REST",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "http",
+    "rest api",
+    "http methods",
+    "status codes",
+    "restful"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:https_and_tls",
+   "name": "HTTPS and TLS",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "https",
+    "tls",
+    "ssl",
+    "certificate",
+    "tls handshake"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:sockets",
+   "name": "Sockets",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "socket programming",
+    "socket api",
+    "port binding"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:network_security_basics",
+   "name": "Network Security Basics",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "firewall",
+    "symmetric encryption",
+    "public key cryptography",
+    "hashing for security"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:classes_and_objects",
+   "name": "Classes and Objects",
+   "domain": "cs_core",
+   "level": "foundational",
+   "aliases": [
+    "class",
+    "object",
+    "instance",
+    "constructor",
+    "oop basics"
+   ],
+   "facets": [],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:encapsulation",
+   "name": "Encapsulation",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "data hiding",
+    "access modifiers",
+    "getters and setters"
+   ],
+   "facets": [],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:inheritance",
+   "name": "Inheritance",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "subclass",
+    "superclass",
+    "extends",
+    "multiple inheritance",
+    "diamond problem"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:polymorphism",
+   "name": "Polymorphism",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "method overriding",
+    "method overloading",
+    "dynamic dispatch",
+    "virtual functions"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:abstraction_and_interfaces",
+   "name": "Abstraction and Interfaces",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "abstract class",
+    "interface",
+    "abstraction",
+    "contract based design"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:solid_principles",
+   "name": "SOLID Principles",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "solid",
+    "single responsibility",
+    "dependency inversion",
+    "open closed principle"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:design_patterns",
+   "name": "Design Patterns",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "singleton",
+    "factory pattern",
+    "observer pattern",
+    "strategy pattern",
+    "gof patterns"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:exception_handling",
+   "name": "Exception Handling",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "try catch",
+    "exceptions",
+    "error handling",
+    "finally block",
+    "checked exceptions"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:memory_model_gc",
+   "name": "Garbage Collection",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "gc",
+    "garbage collector",
+    "reference counting",
+    "memory leak"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:computer_architecture_basics",
+   "name": "Computer Architecture Basics",
+   "domain": "cs_core",
+   "level": "foundational",
+   "aliases": [
+    "cpu architecture",
+    "registers",
+    "instruction cycle",
+    "pipelining"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:caching_and_locality",
+   "name": "Caching and Locality",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "cache",
+    "cache hit",
+    "locality of reference",
+    "cache invalidation",
+    "write through"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:compilation_and_interpretation",
+   "name": "Compilation and Interpretation",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "compiler",
+    "interpreter",
+    "jit",
+    "bytecode",
+    "linking"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:testing_and_debugging",
+   "name": "Testing and Debugging",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "unit test",
+    "test cases",
+    "debugging",
+    "edge cases",
+    "test driven development"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:hashing_internals",
+   "name": "Hash Function Design",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "collision resolution",
+    "open addressing",
+    "chaining",
+    "load factor",
+    "rehashing"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:answer_structuring",
+   "name": "Structuring an Answer",
+   "domain": "communication",
+   "level": "foundational",
+   "aliases": [
+    "star method",
+    "structured answer",
+    "situation task action result",
+    "answer structure"
+   ],
+   "facets": [],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:clarifying_questions",
+   "name": "Asking Clarifying Questions",
+   "domain": "communication",
+   "level": "foundational",
+   "aliases": [
+    "clarifying question",
+    "requirement gathering",
+    "asking questions before solving"
+   ],
+   "facets": [],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:thinking_aloud",
+   "name": "Thinking Aloud",
+   "domain": "communication",
+   "level": "intermediate",
+   "aliases": [
+    "think aloud",
+    "narrating your approach",
+    "verbalising reasoning"
+   ],
+   "facets": [],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:explaining_tradeoffs",
+   "name": "Explaining Trade-offs",
+   "domain": "communication",
+   "level": "advanced",
+   "aliases": [
+    "tradeoffs",
+    "justifying a choice",
+    "comparing approaches",
+    "pros and cons"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:summarising_concisely",
+   "name": "Being Concise",
+   "domain": "communication",
+   "level": "intermediate",
+   "aliases": [
+    "conciseness",
+    "rambling",
+    "answer length",
+    "getting to the point"
+   ],
+   "facets": [],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:saying_i_dont_know",
+   "name": "Handling What You Don't Know",
+   "domain": "communication",
+   "level": "intermediate",
+   "aliases": [
+    "i dont know",
+    "admitting uncertainty",
+    "calibrated confidence",
+    "guessing"
+   ],
+   "facets": [],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:pace_and_pausing",
+   "name": "Pace and Pausing",
+   "domain": "communication",
+   "level": "foundational",
+   "aliases": [
+    "speaking pace",
+    "speaking too fast",
+    "pauses",
+    "wpm"
+   ],
+   "facets": [],
+   "typical_question_time_s": 120
+  },
+  {
+   "id": "concept:filler_reduction",
+   "name": "Filler Words",
+   "domain": "communication",
+   "level": "foundational",
+   "aliases": [
+    "filler words",
+    "um and uh",
+    "verbal fillers",
+    "disfluency"
+   ],
+   "facets": [],
+   "typical_question_time_s": 120
+  },
+  {
+   "id": "concept:active_listening",
+   "name": "Listening to the Question",
+   "domain": "communication",
+   "level": "foundational",
+   "aliases": [
+    "active listening",
+    "answering what was asked",
+    "misreading the question"
+   ],
+   "facets": [],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:handling_interruptions",
+   "name": "Handling Interruptions",
+   "domain": "communication",
+   "level": "intermediate",
+   "aliases": [
+    "being interrupted",
+    "talking over",
+    "turn taking",
+    "recovering after interruption"
+   ],
+   "facets": [],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:quantifying_impact",
+   "name": "Quantifying Impact",
+   "domain": "communication",
+   "level": "advanced",
+   "aliases": [
+    "numbers in answers",
+    "measurable impact",
+    "metrics in a story"
+   ],
+   "facets": [],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:project_storytelling",
+   "name": "Talking About Your Projects",
+   "domain": "communication",
+   "level": "advanced",
+   "aliases": [
+    "project explanation",
+    "walk me through your project",
+    "resume deep dive"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:receiving_feedback",
+   "name": "Taking a Hint",
+   "domain": "communication",
+   "level": "intermediate",
+   "aliases": [
+    "using a hint",
+    "responding to feedback",
+    "course correcting mid answer"
+   ],
+   "facets": [],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:disagreeing_respectfully",
+   "name": "Disagreeing With the Interviewer",
+   "domain": "communication",
+   "level": "advanced",
+   "aliases": [
+    "pushing back",
+    "defending your answer",
+    "respectful disagreement"
+   ],
+   "facets": [],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:closing_questions",
+   "name": "Questions You Ask Them",
+   "domain": "communication",
+   "level": "intermediate",
+   "aliases": [
+    "questions to ask the interviewer",
+    "closing the interview",
+    "do you have any questions"
+   ],
+   "facets": [],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:ml_problem_framing",
+   "name": "Framing an ML Problem",
+   "domain": "ml",
+   "level": "foundational",
+   "aliases": [
+    "supervised learning",
+    "unsupervised learning",
+    "supervised vs unsupervised",
+    "regression vs classification",
+    "ml problem types"
+   ],
+   "facets": [],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:probability_for_ml",
+   "name": "Probability and Statistics for ML",
+   "domain": "ml",
+   "level": "foundational",
+   "aliases": [
+    "bayes theorem",
+    "probability distributions",
+    "maximum likelihood estimation",
+    "mle",
+    "conditional probability"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:linear_algebra_for_ml",
+   "name": "Linear Algebra for ML",
+   "domain": "ml",
+   "level": "foundational",
+   "aliases": [
+    "linear algebra",
+    "matrix multiplication",
+    "eigenvalues",
+    "eigenvectors",
+    "dot product"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:loss_functions",
+   "name": "Loss Functions",
+   "domain": "ml",
+   "level": "foundational",
+   "aliases": [
+    "loss function",
+    "cost function",
+    "cross entropy loss",
+    "squared error loss",
+    "objective function"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:gradient_descent",
+   "name": "Gradient Descent",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "gradient descent",
+    "sgd",
+    "stochastic gradient descent",
+    "mini batch gradient descent",
+    "learning rate"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:train_test_split",
+   "name": "Train, Validation and Test Sets",
+   "domain": "ml",
+   "level": "foundational",
+   "aliases": [
+    "train test split",
+    "validation set",
+    "holdout set",
+    "test set leakage check",
+    "data splitting"
+   ],
+   "facets": [],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:overfitting",
+   "name": "Overfitting and Underfitting",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "overfitting",
+    "underfitting",
+    "generalisation",
+    "generalization error"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:bias_variance_tradeoff",
+   "name": "Bias\u2013Variance Trade-off",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "bias variance tradeoff",
+    "bias variance trade off",
+    "high bias",
+    "high variance"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:regularisation",
+   "name": "Regularisation",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "regularization",
+    "regularisation",
+    "l1 regularization",
+    "l2 regularization",
+    "lasso",
+    "ridge regression",
+    "weight decay"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:cross_validation",
+   "name": "Cross-Validation",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "cross validation",
+    "k fold cross validation",
+    "kfold",
+    "k fold"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:feature_engineering",
+   "name": "Feature Engineering",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "feature engineering",
+    "feature scaling",
+    "one hot encoding",
+    "feature selection",
+    "standardisation of features"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:data_leakage",
+   "name": "Data Leakage",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "data leakage",
+    "target leakage",
+    "train test contamination"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:classification_metrics",
+   "name": "Classification Metrics",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "precision and recall",
+    "f1 score",
+    "confusion matrix",
+    "roc auc",
+    "roc curve",
+    "precision recall curve"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:regression_metrics",
+   "name": "Regression Metrics",
+   "domain": "ml",
+   "level": "foundational",
+   "aliases": [
+    "mean squared error",
+    "mean absolute error",
+    "rmse",
+    "r squared",
+    "r2 score"
+   ],
+   "facets": [],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:class_imbalance",
+   "name": "Class Imbalance",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "class imbalance",
+    "imbalanced data",
+    "imbalanced dataset",
+    "oversampling",
+    "undersampling",
+    "smote"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:hyperparameter_tuning",
+   "name": "Hyperparameter Tuning",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "hyperparameter tuning",
+    "hyperparameters",
+    "grid search",
+    "random search"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:linear_regression",
+   "name": "Linear Regression",
+   "domain": "ml",
+   "level": "foundational",
+   "aliases": [
+    "linear regression",
+    "ordinary least squares",
+    "ols regression",
+    "least squares fit"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:logistic_regression",
+   "name": "Logistic Regression",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "logistic regression",
+    "sigmoid classifier",
+    "log loss classifier"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:decision_trees",
+   "name": "Decision Trees",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "decision tree",
+    "decision trees",
+    "gini impurity",
+    "information gain"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:ensemble_methods",
+   "name": "Ensembles \u2014 Bagging and Boosting",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "random forest",
+    "bagging",
+    "boosting",
+    "gradient boosting",
+    "xgboost",
+    "adaboost",
+    "ensemble methods"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:support_vector_machines",
+   "name": "Support Vector Machines",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "svm",
+    "support vector machine",
+    "kernel trick",
+    "maximum margin classifier"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:k_nearest_neighbours",
+   "name": "k-Nearest Neighbours",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "knn",
+    "k nearest neighbours",
+    "k nearest neighbors",
+    "nearest neighbour classifier"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:naive_bayes",
+   "name": "Naive Bayes",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "naive bayes",
+    "naive bayes classifier",
+    "multinomial naive bayes"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:clustering",
+   "name": "Clustering",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "clustering",
+    "k means",
+    "kmeans",
+    "hierarchical clustering",
+    "dbscan"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:dimensionality_reduction",
+   "name": "Dimensionality Reduction",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "pca",
+    "principal component analysis",
+    "dimensionality reduction",
+    "t sne",
+    "tsne"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:neural_network_basics",
+   "name": "Neural Network Basics",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "neural network",
+    "neural networks",
+    "perceptron",
+    "multilayer perceptron",
+    "mlp",
+    "activation function",
+    "relu"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:backpropagation",
+   "name": "Backpropagation",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "backpropagation",
+    "backprop",
+    "computational graph",
+    "chain rule in neural networks"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:optimisers",
+   "name": "Optimisers",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "adam",
+    "adam optimizer",
+    "momentum",
+    "rmsprop",
+    "optimizers",
+    "optimisers",
+    "learning rate schedule"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:training_deep_networks",
+   "name": "Training Deep Networks",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "dropout",
+    "batch normalization",
+    "batch normalisation",
+    "vanishing gradient",
+    "exploding gradient",
+    "weight initialization",
+    "early stopping"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:convolutional_networks",
+   "name": "Convolutional Neural Networks",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "cnn",
+    "convolutional neural network",
+    "convolutional layer",
+    "pooling layer"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:sequence_models",
+   "name": "Recurrent and Sequence Models",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "rnn",
+    "recurrent neural network",
+    "lstm",
+    "gru",
+    "sequence model"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:embeddings",
+   "name": "Embeddings",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "embeddings",
+    "word embeddings",
+    "word2vec",
+    "vector embeddings",
+    "embedding layer"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:attention_and_transformers",
+   "name": "Attention and Transformers",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "transformer",
+    "transformers",
+    "attention mechanism",
+    "self attention",
+    "multi head attention"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:transfer_learning",
+   "name": "Transfer Learning",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "transfer learning",
+    "fine tuning",
+    "finetuning",
+    "pretrained model"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:large_language_models",
+   "name": "Large Language Models",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "llm",
+    "large language model",
+    "large language models",
+    "llms",
+    "foundation models",
+    "generative ai",
+    "gen ai",
+    "transformer language models"
+   ],
+   "facets": [],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:ml_deployment_and_monitoring",
+   "name": "Deploying and Monitoring Models",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "model deployment",
+    "model monitoring",
+    "data drift",
+    "concept drift",
+    "mlops",
+    "model serving"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:rl_foundations",
+   "name": "Reinforcement Learning Basics",
+   "domain": "ml",
+   "level": "foundational",
+   "aliases": [
+    "reinforcement learning",
+    "agent and environment",
+    "reward signal",
+    "rl agent",
+    "exploration vs exploitation",
+    "exploration and exploitation"
+   ],
+   "facets": [],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:multi_armed_bandits",
+   "name": "Multi-armed Bandits",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "multi armed bandit",
+    "multi armed bandits",
+    "k armed bandit",
+    "epsilon greedy",
+    "upper confidence bound"
+   ],
+   "facets": [],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:markov_decision_processes",
+   "name": "Markov Decision Processes",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "markov decision process",
+    "markov decision processes",
+    "mdp",
+    "finite mdp",
+    "bellman equation",
+    "discount factor",
+    "state value function"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:policy_and_value_iteration",
+   "name": "Policy and Value Iteration",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "policy iteration",
+    "value iteration",
+    "policy evaluation",
+    "policy improvement",
+    "generalized policy iteration"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:monte_carlo_methods",
+   "name": "Monte Carlo Methods in RL",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "monte carlo methods",
+    "monte carlo prediction",
+    "monte carlo control",
+    "first visit monte carlo",
+    "every visit monte carlo"
+   ],
+   "facets": [],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:temporal_difference_learning",
+   "name": "Temporal-Difference Learning",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "temporal difference",
+    "temporal difference learning",
+    "temporal differencing",
+    "td learning",
+    "td error",
+    "td prediction",
+    "td target"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:q_learning_and_sarsa",
+   "name": "Q-learning and SARSA",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "q learning",
+    "sarsa",
+    "on policy",
+    "off policy",
+    "action value function",
+    "q value",
+    "td control"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:n_step_bootstrapping",
+   "name": "n-step Bootstrapping",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "n step td",
+    "n step return",
+    "n step bootstrapping",
+    "n step sarsa"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:planning_with_models",
+   "name": "Planning and Learning with Models",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "model based reinforcement learning",
+    "dyna",
+    "dyna q",
+    "prioritized sweeping",
+    "trajectory sampling",
+    "rollout algorithms"
+   ],
+   "facets": [],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:html_semantics",
+   "name": "HTML and Semantic Markup",
+   "domain": "cs_core",
+   "level": "foundational",
+   "aliases": [
+    "html",
+    "html5",
+    "semantic html",
+    "semantic markup",
+    "html forms"
+   ],
+   "facets": [
+    "document structure",
+    "semantic elements",
+    "forms and validation",
+    "metadata and links"
+   ],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:css_layout",
+   "name": "CSS Layout and Styling",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "css",
+    "css3",
+    "flexbox",
+    "css grid",
+    "box model",
+    "css specificity",
+    "responsive design",
+    "media queries"
+   ],
+   "facets": [
+    "box model",
+    "flexbox and grid",
+    "cascade and specificity",
+    "responsive layout",
+    "positioning"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:dom_and_events",
+   "name": "The DOM and Events",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "dom",
+    "document object model",
+    "dom manipulation",
+    "event bubbling",
+    "event delegation",
+    "event listeners"
+   ],
+   "facets": [
+    "the DOM tree",
+    "event propagation",
+    "event delegation",
+    "updating the page efficiently"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:browser_rendering",
+   "name": "How Browsers Render a Page",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "browser rendering",
+    "browser internals",
+    "critical rendering path",
+    "reflow and repaint",
+    "javascript event loop",
+    "event loop"
+   ],
+   "facets": [
+    "critical rendering path",
+    "reflow and repaint",
+    "the event loop",
+    "script loading"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:web_storage_and_cookies",
+   "name": "Cookies, Sessions and Web Storage",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "cookies",
+    "local storage",
+    "session storage",
+    "browser storage",
+    "http cookies",
+    "same origin policy",
+    "cors"
+   ],
+   "facets": [
+    "cookies and their flags",
+    "local and session storage",
+    "same-origin policy and CORS"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:web_accessibility",
+   "name": "Web Accessibility",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "aria",
+    "screen reader support",
+    "keyboard navigation"
+   ],
+   "facets": [
+    "semantic structure for assistive technology",
+    "keyboard access and focus",
+    "ARIA",
+    "colour and contrast"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:web_performance",
+   "name": "Web Performance",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "web performance",
+    "frontend performance",
+    "performance optimization",
+    "core web vitals",
+    "lazy loading",
+    "code splitting",
+    "bundle size"
+   ],
+   "facets": [
+    "measuring with web vitals",
+    "loading less",
+    "rendering faster",
+    "caching on the client"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:linux_fundamentals",
+   "name": "Linux and the Command Line",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "linux",
+    "unix",
+    "linux os",
+    "bash",
+    "shell scripting",
+    "command line",
+    "linux commands",
+    "scripting"
+   ],
+   "facets": [
+    "files and permissions",
+    "processes and services",
+    "shell scripting",
+    "networking tools",
+    "logs and troubleshooting"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:virtualisation_and_containers",
+   "name": "Virtual Machines and Containers",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "virtualisation",
+    "virtualization",
+    "virtual machines",
+    "hypervisor",
+    "containers",
+    "containerization",
+    "containerisation",
+    "namespaces and cgroups"
+   ],
+   "facets": [
+    "virtual machines and hypervisors",
+    "how a container isolates",
+    "containers versus virtual machines"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:sdlc_and_agile",
+   "name": "SDLC and Agile Delivery",
+   "domain": "cs_core",
+   "level": "foundational",
+   "aliases": [
+    "sdlc",
+    "software development lifecycle",
+    "software development life cycle",
+    "agile methodology",
+    "scrum",
+    "kanban",
+    "sprint planning",
+    "waterfall model"
+   ],
+   "facets": [
+    "phases of the lifecycle",
+    "agile and scrum",
+    "estimating and planning",
+    "definition of done"
+   ],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:code_quality_and_review",
+   "name": "Code Quality and Review",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "code review",
+    "code quality",
+    "clean code",
+    "refactoring",
+    "code smells",
+    "coding standards",
+    "technical debt"
+   ],
+   "facets": [
+    "readability and naming",
+    "refactoring safely",
+    "reviewing someone else's code",
+    "technical debt"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:troubleshooting",
+   "name": "Troubleshooting and Root-Cause Analysis",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "troubleshooting",
+    "root cause analysis",
+    "rca",
+    "production support",
+    "incident management",
+    "technical support",
+    "application support"
+   ],
+   "facets": [
+    "reproducing and isolating a fault",
+    "reading logs and metrics",
+    "escalation and communication",
+    "writing a root-cause analysis"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:test_design",
+   "name": "Test Case Design",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "test case design",
+    "testing fundamentals",
+    "manual testing",
+    "software testing",
+    "boundary value analysis",
+    "equivalence partitioning",
+    "test plan",
+    "quality assurance",
+    "qa"
+   ],
+   "facets": [
+    "equivalence classes and boundaries",
+    "levels of testing",
+    "exploratory testing",
+    "writing a bug report",
+    "regression testing"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:test_automation",
+   "name": "Test Automation",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "test automation",
+    "automation testing",
+    "automated testing",
+    "test automation framework",
+    "testing frameworks",
+    "integration testing",
+    "end to end testing",
+    "mocking",
+    "test pyramid"
+   ],
+   "facets": [
+    "the test pyramid",
+    "mocks stubs and fakes",
+    "flaky tests",
+    "tests in a pipeline",
+    "page objects and maintainability"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:api_testing",
+   "name": "API Testing",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "api testing",
+    "rest api testing",
+    "postman",
+    "contract testing",
+    "api automation"
+   ],
+   "facets": [
+    "what to assert on a response",
+    "negative and boundary cases",
+    "authentication in tests",
+    "contract testing"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:performance_testing",
+   "name": "Performance and Load Testing",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "performance testing",
+    "load testing",
+    "stress testing",
+    "jmeter",
+    "benchmarking"
+   ],
+   "facets": [
+    "load stress and soak tests",
+    "choosing what to measure",
+    "reading latency percentiles",
+    "finding the bottleneck"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:security_fundamentals",
+   "name": "Security Fundamentals",
+   "domain": "cs_core",
+   "level": "foundational",
+   "aliases": [
+    "cybersecurity",
+    "cyber security",
+    "cybersecurity fundamentals",
+    "information security",
+    "security basics",
+    "cia triad",
+    "threat modelling",
+    "threat modeling",
+    "least privilege",
+    "defence in depth"
+   ],
+   "facets": [
+    "confidentiality integrity availability",
+    "threats and attack surface",
+    "least privilege",
+    "defence in depth"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:applied_cryptography",
+   "name": "Applied Cryptography",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "cryptography",
+    "cryptography basics",
+    "encryption",
+    "digital signatures",
+    "key exchange",
+    "password hashing",
+    "salting",
+    "hashing vs encryption"
+   ],
+   "facets": [
+    "hashing versus encryption",
+    "symmetric and asymmetric keys",
+    "signatures and certificates",
+    "storing passwords"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:web_application_security",
+   "name": "Web Application Security",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "web security",
+    "application security",
+    "owasp",
+    "owasp top 10",
+    "xss",
+    "cross site scripting",
+    "csrf",
+    "sql injection",
+    "input validation",
+    "product security"
+   ],
+   "facets": [
+    "injection",
+    "cross-site scripting",
+    "cross-site request forgery",
+    "broken access control",
+    "validating input"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:secure_coding",
+   "name": "Secure Coding Practices",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "secure coding",
+    "secure coding practices",
+    "secure software development",
+    "secrets management",
+    "dependency vulnerabilities",
+    "devsecops"
+   ],
+   "facets": [
+    "never trusting input",
+    "handling secrets",
+    "vulnerable dependencies",
+    "security in review and CI"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:vulnerability_assessment",
+   "name": "Vulnerability Assessment and Penetration Testing",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "vulnerability assessment",
+    "penetration testing",
+    "pentesting",
+    "vapt",
+    "ethical hacking",
+    "offensive security",
+    "bug bounty",
+    "capture the flag",
+    "ctf",
+    "ctfs",
+    "red teaming"
+   ],
+   "facets": [
+    "reconnaissance and scanning",
+    "exploiting a finding",
+    "rating severity",
+    "writing the report",
+    "staying in scope"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:memory_corruption_and_exploitation",
+   "name": "Memory Corruption and Exploitation",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "buffer overflow",
+    "memory corruption",
+    "binary exploitation",
+    "stack smashing",
+    "use after free",
+    "exploit development",
+    "reverse engineering"
+   ],
+   "facets": [
+    "stack and heap overflows",
+    "how an overflow becomes control",
+    "mitigations",
+    "reading a binary"
+   ],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:incident_response",
+   "name": "Incident Response and Security Operations",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "incident response",
+    "security operations",
+    "soc",
+    "siem",
+    "security monitoring",
+    "cyber defense",
+    "cyber defence",
+    "threat detection"
+   ],
+   "facets": [
+    "detect triage contain recover",
+    "reading security logs",
+    "indicators of compromise",
+    "the post-incident review"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:identity_and_access_management",
+   "name": "Identity and Access Management",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "identity and access management",
+    "iam",
+    "single sign on",
+    "sso",
+    "identity federation",
+    "user provisioning",
+    "multi factor authentication",
+    "mfa"
+   ],
+   "facets": [
+    "single sign-on and federation",
+    "provisioning and deprovisioning",
+    "multi-factor authentication",
+    "auditing access"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:cloud_security",
+   "name": "Cloud Security",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "cloud security",
+    "shared responsibility model",
+    "cloud iam",
+    "security groups",
+    "cloud compliance"
+   ],
+   "facets": [
+    "the shared responsibility model",
+    "identities and policies",
+    "network boundaries",
+    "encrypting data at rest and in transit"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:digital_electronics",
+   "name": "Digital Logic and Electronics",
+   "domain": "cs_core",
+   "level": "foundational",
+   "aliases": [
+    "digital electronics",
+    "digital logic",
+    "logic gates",
+    "flip flops",
+    "combinational circuits",
+    "sequential circuits",
+    "finite state machines",
+    "electronics"
+   ],
+   "facets": [
+    "gates and boolean algebra",
+    "combinational circuits",
+    "flip-flops and state machines",
+    "timing"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:microcontrollers",
+   "name": "Microcontrollers and Peripherals",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "microcontrollers",
+    "microcontroller",
+    "embedded systems",
+    "embedded software",
+    "embedded design",
+    "gpio",
+    "interrupts",
+    "timers and counters",
+    "adc",
+    "arm cortex",
+    "arm processor",
+    "firmware"
+   ],
+   "facets": [
+    "memory map and registers",
+    "interrupts",
+    "timers and PWM",
+    "analogue to digital conversion",
+    "low-power design"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:rtos",
+   "name": "Real-Time Operating Systems",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "rtos",
+    "real time operating system",
+    "real time systems",
+    "freertos",
+    "priority inversion",
+    "real time scheduling"
+   ],
+   "facets": [
+    "tasks and scheduling",
+    "priority inversion",
+    "what an interrupt handler may do",
+    "queues and semaphores",
+    "meeting a deadline"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:embedded_protocols",
+   "name": "Embedded Communication Protocols",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "communication protocols",
+    "uart",
+    "spi",
+    "i2c",
+    "can bus",
+    "serial communication",
+    "modbus"
+   ],
+   "facets": [
+    "UART",
+    "SPI",
+    "I2C",
+    "CAN",
+    "choosing between them"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:fpga_and_hdl",
+   "name": "FPGA Design and HDL",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "fpga",
+    "verilog",
+    "vhdl",
+    "hdl",
+    "vlsi",
+    "rtl design",
+    "timing closure",
+    "clock domain crossing"
+   ],
+   "facets": [
+    "describing hardware in an HDL",
+    "synthesis and timing",
+    "clock domains",
+    "simulation and verification"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:signal_processing",
+   "name": "Digital Signal Processing",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "signal processing",
+    "digital signal processing",
+    "dsp",
+    "sampling theorem",
+    "fourier transform",
+    "fft",
+    "digital filters",
+    "signals and systems"
+   ],
+   "facets": [
+    "sampling and aliasing",
+    "the Fourier transform",
+    "FIR and IIR filters",
+    "convolution"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:control_systems",
+   "name": "Control Systems",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "control systems",
+    "feedback control",
+    "pid controller",
+    "pid control",
+    "stability analysis",
+    "controls",
+    "instrumentation"
+   ],
+   "facets": [
+    "open and closed loop",
+    "PID tuning",
+    "stability",
+    "sensors and actuators"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:robotics_fundamentals",
+   "name": "Robotics \u2014 Kinematics and Motion Planning",
+   "domain": "cs_core",
+   "level": "advanced",
+   "aliases": [
+    "robotics",
+    "robotics kinematics",
+    "forward kinematics",
+    "inverse kinematics",
+    "motion planning",
+    "path planning",
+    "ros",
+    "robot operating system",
+    "slam"
+   ],
+   "facets": [
+    "frames and transforms",
+    "forward and inverse kinematics",
+    "planning a path",
+    "localisation and mapping",
+    "ROS nodes and topics"
+   ],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:api_design",
+   "name": "API Design",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "api design",
+    "api development",
+    "rest api design",
+    "apis",
+    "restful apis",
+    "api versioning",
+    "pagination",
+    "idempotency",
+    "web services",
+    "backend development"
+   ],
+   "facets": [
+    "modelling resources",
+    "status codes and error contracts",
+    "pagination and filtering",
+    "idempotency",
+    "versioning"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:authentication",
+   "name": "Authentication",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "authentication",
+    "user authentication",
+    "jwt",
+    "json web token",
+    "oauth",
+    "oauth2",
+    "openid connect",
+    "session based authentication",
+    "token based authentication",
+    "login flow"
+   ],
+   "facets": [
+    "sessions versus tokens",
+    "JWT",
+    "OAuth 2.0 and OpenID Connect",
+    "storing credentials",
+    "refresh and revocation"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:authorization",
+   "name": "Authorization and Access Control",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "authorization",
+    "authorisation",
+    "access control",
+    "rbac",
+    "role based access control",
+    "abac",
+    "permissions model"
+   ],
+   "facets": [
+    "roles and permissions",
+    "checking access on every request",
+    "attribute-based rules",
+    "least privilege in practice"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:caching_strategies",
+   "name": "Caching Strategies",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "caching",
+    "cache aside",
+    "application caching",
+    "distributed cache",
+    "cdn",
+    "content delivery network",
+    "cache eviction",
+    "ttl"
+   ],
+   "facets": [
+    "what to cache and where",
+    "cache-aside and write-behind",
+    "expiry and eviction",
+    "keeping a cache correct",
+    "CDNs"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:message_queues",
+   "name": "Message Queues and Asynchronous Processing",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "message queues",
+    "message queue",
+    "message broker",
+    "asynchronous processing",
+    "background jobs",
+    "pub sub",
+    "publish subscribe",
+    "rabbitmq",
+    "dead letter queue"
+   ],
+   "facets": [
+    "queues versus topics",
+    "delivery guarantees",
+    "retries and dead letters",
+    "ordering",
+    "backpressure"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:microservices",
+   "name": "Microservices",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "microservices",
+    "microservices architecture",
+    "microservice",
+    "service oriented architecture",
+    "api gateway",
+    "service discovery",
+    "monolith vs microservices"
+   ],
+   "facets": [
+    "drawing a service boundary",
+    "how services talk",
+    "who owns which data",
+    "the API gateway",
+    "when a monolith is the better answer"
+   ],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:event_driven_architecture",
+   "name": "Event-Driven Architecture",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "event driven architecture",
+    "event driven",
+    "event sourcing",
+    "cqrs",
+    "outbox pattern",
+    "domain events"
+   ],
+   "facets": [
+    "events versus commands",
+    "eventual consistency between services",
+    "the outbox pattern",
+    "event sourcing"
+   ],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:rate_limiting",
+   "name": "Rate Limiting and Throttling",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "rate limiting",
+    "rate limiter",
+    "throttling",
+    "token bucket",
+    "leaky bucket",
+    "api quotas"
+   ],
+   "facets": [
+    "token bucket and sliding window",
+    "where to enforce a limit",
+    "limiting across many servers"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:data_modelling",
+   "name": "Data Modelling",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "data modelling",
+    "data modeling",
+    "database design",
+    "er diagram",
+    "entity relationship model",
+    "schema modelling"
+   ],
+   "facets": [
+    "entities and relationships",
+    "modelling for how data is read",
+    "relational versus document models",
+    "evolving a schema"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:load_balancing",
+   "name": "Load Balancing",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "load balancing",
+    "load balancer",
+    "reverse proxy",
+    "round robin load balancing",
+    "health checks",
+    "sticky sessions"
+   ],
+   "facets": [
+    "layer 4 versus layer 7",
+    "balancing algorithms",
+    "health checks",
+    "session affinity"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:scalability",
+   "name": "Scalability",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "scalability",
+    "horizontal scaling",
+    "vertical scaling",
+    "scaling a system",
+    "stateless services",
+    "high throughput"
+   ],
+   "facets": [
+    "scaling up versus out",
+    "statelessness",
+    "finding the bottleneck",
+    "scaling reads and writes"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:database_replication",
+   "name": "Database Replication",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "replication",
+    "database replication",
+    "read replicas",
+    "leader follower replication",
+    "master slave replication",
+    "replication lag"
+   ],
+   "facets": [
+    "leader and followers",
+    "synchronous versus asynchronous",
+    "replication lag",
+    "failover"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:database_sharding",
+   "name": "Partitioning and Sharding",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "sharding",
+    "database sharding",
+    "partitioning",
+    "horizontal partitioning",
+    "shard key",
+    "consistent hashing"
+   ],
+   "facets": [
+    "choosing a shard key",
+    "consistent hashing",
+    "rebalancing",
+    "queries that cross shards"
+   ],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:consistency_models",
+   "name": "Consistency in Distributed Systems",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "consistency models",
+    "eventual consistency",
+    "strong consistency",
+    "quorum",
+    "linearizability",
+    "consistency vs availability"
+   ],
+   "facets": [
+    "strong versus eventual consistency",
+    "the availability trade-off under a partition",
+    "quorums",
+    "choosing per feature"
+   ],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:distributed_systems_fundamentals",
+   "name": "Distributed Systems Fundamentals",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "distributed systems",
+    "distributed computing",
+    "consensus",
+    "raft",
+    "leader election",
+    "distributed transactions",
+    "two phase commit",
+    "exactly once"
+   ],
+   "facets": [
+    "partial failure",
+    "time and ordering",
+    "consensus and leader election",
+    "idempotency and retries",
+    "distributed transactions"
+   ],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:availability_and_reliability",
+   "name": "Availability and Reliability",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "high availability",
+    "availability",
+    "reliability",
+    "redundancy",
+    "failover",
+    "slo",
+    "sla",
+    "single point of failure",
+    "disaster recovery"
+   ],
+   "facets": [
+    "removing single points of failure",
+    "redundancy and failover",
+    "measuring with SLOs",
+    "degrading gracefully",
+    "recovering from disaster"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:fault_tolerance",
+   "name": "Fault Tolerance and Resilience",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "fault tolerance",
+    "resilience",
+    "circuit breaker",
+    "retries with backoff",
+    "bulkhead pattern",
+    "timeouts",
+    "graceful degradation"
+   ],
+   "facets": [
+    "timeouts and retries with backoff",
+    "circuit breakers",
+    "bulkheads",
+    "stopping a failure from spreading"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:high_level_design",
+   "name": "High-Level System Design",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "system design",
+    "high level design",
+    "hld",
+    "system architecture",
+    "designing scalable systems",
+    "architecture design",
+    "software architecture"
+   ],
+   "facets": [
+    "pinning down requirements",
+    "back-of-envelope estimation",
+    "components and data flow",
+    "the data store",
+    "bottlenecks and trade-offs"
+   ],
+   "typical_question_time_s": 480
+  },
+  {
+   "id": "concept:low_level_design",
+   "name": "Low-Level Design",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "low level design",
+    "lld",
+    "object oriented design",
+    "class design",
+    "machine coding",
+    "uml class diagram"
+   ],
+   "facets": [
+    "finding the classes",
+    "responsibilities and interfaces",
+    "designing for change",
+    "concurrency in the design"
+   ],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:ci_cd",
+   "name": "Continuous Integration and Delivery",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "ci cd",
+    "cicd",
+    "continuous integration",
+    "continuous delivery",
+    "continuous deployment",
+    "build pipeline",
+    "jenkins",
+    "github actions",
+    "gitlab ci",
+    "devops",
+    "devops tools"
+   ],
+   "facets": [
+    "what a pipeline does on each commit",
+    "stages and gates",
+    "artefacts and environments",
+    "keeping the pipeline fast"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:deployment_strategies",
+   "name": "Deployment Strategies",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "deployment strategies",
+    "blue green deployment",
+    "canary release",
+    "rolling update",
+    "rollback",
+    "feature flags",
+    "zero downtime deployment"
+   ],
+   "facets": [
+    "rolling blue-green and canary",
+    "rolling back",
+    "feature flags",
+    "changing a database without downtime"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:observability",
+   "name": "Monitoring, Logging and Observability",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "observability",
+    "monitoring",
+    "logging",
+    "monitoring systems",
+    "distributed tracing",
+    "alerting",
+    "prometheus",
+    "grafana",
+    "metrics and logs"
+   ],
+   "facets": [
+    "metrics logs and traces",
+    "what to alert on",
+    "latency percentiles",
+    "finding a fault from the outside"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:cloud_fundamentals",
+   "name": "Cloud Computing Fundamentals",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "cloud computing",
+    "cloud platforms",
+    "cloud concepts",
+    "cloud services",
+    "cloud technologies",
+    "cloud native",
+    "iaas paas saas",
+    "regions and availability zones",
+    "serverless",
+    "object storage"
+   ],
+   "facets": [
+    "service models",
+    "regions and zones",
+    "compute storage and network building blocks",
+    "serverless",
+    "paying for what you use"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:infrastructure_as_code",
+   "name": "Infrastructure as Code",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "infrastructure as code",
+    "iac",
+    "terraform",
+    "cloudformation",
+    "ansible",
+    "configuration management"
+   ],
+   "facets": [
+    "declaring infrastructure",
+    "state and drift",
+    "modules and environments",
+    "reviewing an infrastructure change"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:component_architecture",
+   "name": "Component-Based UI Architecture",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "component architecture",
+    "component based architecture",
+    "ui components",
+    "component design",
+    "props and state",
+    "component composition",
+    "frontend architecture",
+    "frontend development"
+   ],
+   "facets": [
+    "splitting a screen into components",
+    "props state and data flow",
+    "composition over inheritance",
+    "reusable versus one-off"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:state_management",
+   "name": "Client-Side State Management",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "state management",
+    "client side state",
+    "global state",
+    "redux",
+    "context api",
+    "state store",
+    "ngrx",
+    "pinia"
+   ],
+   "facets": [
+    "local versus shared state",
+    "server state versus UI state",
+    "stores and reducers",
+    "avoiding needless re-renders"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:rendering_strategies",
+   "name": "Rendering Strategies \u2014 CSR, SSR and SSG",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "server side rendering",
+    "ssr",
+    "client side rendering",
+    "csr",
+    "static site generation",
+    "ssg",
+    "hydration",
+    "single page application",
+    "spa"
+   ],
+   "facets": [
+    "client versus server rendering",
+    "hydration",
+    "static generation",
+    "choosing per page"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:frontend_testing",
+   "name": "Testing User Interfaces",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "frontend testing",
+    "ui testing",
+    "component testing",
+    "react testing library",
+    "jest",
+    "cypress",
+    "playwright"
+   ],
+   "facets": [
+    "testing behaviour not implementation",
+    "component tests",
+    "end-to-end tests",
+    "mocking the network"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:mobile_app_architecture",
+   "name": "Mobile App Architecture",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "mobile app development",
+    "mobile development",
+    "mobile app design",
+    "app lifecycle",
+    "mobile app lifecycle",
+    "offline first",
+    "mobile architecture",
+    "mvvm"
+   ],
+   "facets": [
+    "the app lifecycle",
+    "navigation and state",
+    "working offline",
+    "battery and network limits",
+    "releasing an app"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:data_pipelines",
+   "name": "Data Pipelines \u2014 ETL and ELT",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "data pipelines",
+    "data pipeline",
+    "etl",
+    "elt",
+    "data engineering",
+    "data ingestion",
+    "data integration",
+    "batch processing",
+    "data flow development",
+    "dataops"
+   ],
+   "facets": [
+    "extract transform load",
+    "batch versus streaming",
+    "idempotent and re-runnable loads",
+    "orchestration",
+    "handling late and bad data"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:data_warehousing",
+   "name": "Data Warehousing and Dimensional Modelling",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "data warehousing",
+    "data warehouse",
+    "dimensional modelling",
+    "star schema",
+    "snowflake schema",
+    "olap",
+    "oltp vs olap",
+    "columnar storage",
+    "bigquery",
+    "redshift",
+    "data lake",
+    "cloud data platforms"
+   ],
+   "facets": [
+    "facts and dimensions",
+    "OLTP versus OLAP",
+    "columnar storage and partitioning",
+    "slowly changing dimensions",
+    "lake versus warehouse"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:distributed_data_processing",
+   "name": "Distributed Data Processing",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "big data",
+    "big data technologies",
+    "mapreduce",
+    "hadoop",
+    "distributed data processing",
+    "batch data processing",
+    "data partitioning",
+    "shuffle"
+   ],
+   "facets": [
+    "splitting work across machines",
+    "partitions and shuffles",
+    "skewed data",
+    "wide versus narrow transformations"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:stream_processing",
+   "name": "Stream Processing",
+   "domain": "system_design",
+   "level": "advanced",
+   "aliases": [
+    "stream processing",
+    "real time data",
+    "streaming data",
+    "event streaming",
+    "windowing",
+    "watermarks",
+    "real time analytics"
+   ],
+   "facets": [
+    "event time versus processing time",
+    "windows and watermarks",
+    "state and checkpoints",
+    "delivery guarantees"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:data_quality_and_governance",
+   "name": "Data Quality and Governance",
+   "domain": "system_design",
+   "level": "intermediate",
+   "aliases": [
+    "data quality",
+    "data governance",
+    "data quality frameworks",
+    "data validation",
+    "data lineage",
+    "data catalog",
+    "master data management"
+   ],
+   "facets": [
+    "checks that catch bad data",
+    "lineage",
+    "ownership and access",
+    "privacy and retention"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:ux_design_fundamentals",
+   "name": "UX Design Fundamentals",
+   "domain": "cs_core",
+   "level": "foundational",
+   "aliases": [
+    "ux design",
+    "user experience design",
+    "ui ux",
+    "ui ux design",
+    "ui ux development",
+    "usability heuristics",
+    "user centred design",
+    "user centered design",
+    "design thinking",
+    "information architecture"
+   ],
+   "facets": [
+    "who the user is",
+    "usability heuristics",
+    "information architecture",
+    "design thinking"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:wireframing_and_prototyping",
+   "name": "Wireframing and Prototyping",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "wireframing",
+    "wireframes",
+    "prototyping",
+    "figma",
+    "interaction design",
+    "design systems",
+    "user flows"
+   ],
+   "facets": [
+    "from flow to wireframe",
+    "fidelity and when to raise it",
+    "design systems",
+    "handing a design to engineers"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:usability_research",
+   "name": "User Research and Usability Testing",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "user research",
+    "usability testing",
+    "user interviews",
+    "user testing",
+    "personas"
+   ],
+   "facets": [
+    "planning a study",
+    "asking without leading",
+    "usability tests",
+    "turning findings into decisions"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:switching_and_vlans",
+   "name": "Switching and VLANs",
+   "domain": "cs_core",
+   "level": "intermediate",
+   "aliases": [
+    "switching",
+    "routing and switching",
+    "vlan",
+    "vlans",
+    "mac address table",
+    "spanning tree protocol",
+    "stp",
+    "ethernet switching",
+    "ccna"
+   ],
+   "facets": [
+    "how a switch learns",
+    "VLANs and trunks",
+    "spanning tree",
+    "ARP"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:python_language",
+   "name": "Python",
+   "domain": "tooling",
+   "level": "foundational",
+   "aliases": [
+    "python programming",
+    "python 3",
+    "python scripting",
+    "core python"
+   ],
+   "facets": [
+    "data types and mutability",
+    "comprehensions and generators",
+    "functions and decorators",
+    "the GIL and concurrency",
+    "packaging and virtual environments"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:java_language",
+   "name": "Java",
+   "domain": "tooling",
+   "level": "foundational",
+   "aliases": [
+    "core java",
+    "java programming",
+    "java collections",
+    "jvm",
+    "java virtual machine",
+    "java 8 streams"
+   ],
+   "facets": [
+    "the JVM and memory",
+    "collections",
+    "equals and hashCode",
+    "concurrency in Java",
+    "streams and lambdas"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:javascript",
+   "name": "JavaScript",
+   "domain": "tooling",
+   "level": "foundational",
+   "aliases": [
+    "javascript",
+    "js",
+    "es6",
+    "ecmascript",
+    "closures in javascript",
+    "promises",
+    "async await",
+    "javascript prototypes"
+   ],
+   "facets": [
+    "scope closures and this",
+    "prototypes",
+    "promises and async-await",
+    "equality and types",
+    "modules"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:typescript",
+   "name": "TypeScript",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "typescript",
+    "ts",
+    "static typing in javascript",
+    "typescript generics"
+   ],
+   "facets": [
+    "types versus interfaces",
+    "generics",
+    "narrowing",
+    "typing a real codebase"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:c_language",
+   "name": "C Programming",
+   "domain": "tooling",
+   "level": "foundational",
+   "aliases": [
+    "c programming",
+    "c language",
+    "ansi c",
+    "embedded c"
+   ],
+   "facets": [
+    "pointers and arrays",
+    "memory allocation",
+    "undefined behaviour",
+    "the preprocessor",
+    "structs and bit fields"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:cpp_language",
+   "name": "Modern C++",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "cpp",
+    "c plus plus",
+    "cplusplus",
+    "modern cpp",
+    "stl",
+    "standard template library",
+    "raii",
+    "smart pointers",
+    "move semantics"
+   ],
+   "facets": [
+    "RAII and smart pointers",
+    "the STL",
+    "move semantics",
+    "virtual functions",
+    "templates"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:go_language",
+   "name": "Go (Golang)",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "golang",
+    "go language",
+    "go programming",
+    "goroutines",
+    "go channels"
+   ],
+   "facets": [
+    "goroutines and channels",
+    "interfaces",
+    "error handling",
+    "the standard library for services"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:csharp_dotnet",
+   "name": "C# and .NET",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "csharp",
+    "c sharp",
+    "dotnet",
+    "dot net",
+    "net core",
+    "asp net",
+    "asp net core",
+    "net framework"
+   ],
+   "facets": [
+    "the CLR and garbage collection",
+    "LINQ",
+    "async and tasks",
+    "ASP.NET Core services"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:kotlin_android",
+   "name": "Kotlin and Android",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "android",
+    "android development",
+    "android developer",
+    "android sdk",
+    "kotlin",
+    "jetpack compose",
+    "android activity lifecycle"
+   ],
+   "facets": [
+    "activity and fragment lifecycle",
+    "Kotlin null safety and coroutines",
+    "Jetpack Compose",
+    "background work"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:swift_ios",
+   "name": "Swift and iOS",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "ios",
+    "ios development",
+    "ios developer",
+    "swift",
+    "swiftui",
+    "uikit",
+    "xcode"
+   ],
+   "facets": [
+    "the app lifecycle on iOS",
+    "optionals and value types",
+    "SwiftUI and UIKit",
+    "memory and ARC"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:react",
+   "name": "React.js",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "react js",
+    "reactjs",
+    "react hooks",
+    "react components",
+    "jsx",
+    "virtual dom",
+    "react reconciliation",
+    "custom hooks"
+   ],
+   "facets": [
+    "components and JSX",
+    "hooks",
+    "rendering and reconciliation",
+    "state and context",
+    "performance",
+    "testing React"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:angular",
+   "name": "Angular Framework",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "angular js",
+    "angularjs",
+    "angular framework",
+    "angular components",
+    "rxjs",
+    "angular services",
+    "dependency injection in angular"
+   ],
+   "facets": [
+    "components and modules",
+    "dependency injection",
+    "RxJS and observables",
+    "change detection",
+    "routing and forms"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:vue",
+   "name": "Vue.js",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "vue js",
+    "vuejs",
+    "vue 3",
+    "composition api",
+    "vue reactivity"
+   ],
+   "facets": [
+    "the reactivity system",
+    "options and composition API",
+    "components and props",
+    "state with Pinia"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:nextjs",
+   "name": "Next.js",
+   "domain": "tooling",
+   "level": "advanced",
+   "aliases": [
+    "next js",
+    "nextjs",
+    "next js app router",
+    "react server components"
+   ],
+   "facets": [
+    "server and client components",
+    "data fetching and caching",
+    "routing",
+    "static versus dynamic pages"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:react_native_and_flutter",
+   "name": "Cross-Platform Mobile \u2014 React Native and Flutter",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "react native",
+    "flutter",
+    "dart",
+    "cross platform mobile development",
+    "flutter widgets"
+   ],
+   "facets": [
+    "how cross-platform rendering works",
+    "widgets and components",
+    "platform channels and native modules",
+    "performance on a phone"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:nodejs_express",
+   "name": "Node.js and Express",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "node js",
+    "nodejs",
+    "node",
+    "express js",
+    "expressjs",
+    "express middleware",
+    "node event loop"
+   ],
+   "facets": [
+    "the Node event loop",
+    "middleware",
+    "async error handling",
+    "streams",
+    "structuring an Express service"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:nestjs",
+   "name": "NestJS",
+   "domain": "tooling",
+   "level": "advanced",
+   "aliases": [
+    "nest js",
+    "nestjs",
+    "nestjs modules",
+    "nestjs guards"
+   ],
+   "facets": [
+    "modules providers and controllers",
+    "dependency injection",
+    "guards pipes and interceptors",
+    "testing a Nest service"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:spring_boot",
+   "name": "Spring Boot",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "spring boot",
+    "spring",
+    "spring framework",
+    "spring mvc",
+    "spring data jpa",
+    "hibernate",
+    "jpa",
+    "spring security",
+    "dependency injection in spring"
+   ],
+   "facets": [
+    "dependency injection and beans",
+    "REST controllers",
+    "Spring Data and JPA",
+    "transactions",
+    "Spring Security"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:django",
+   "name": "Django",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "django",
+    "django rest framework",
+    "drf",
+    "django orm",
+    "django models"
+   ],
+   "facets": [
+    "models and the ORM",
+    "views and URLs",
+    "the request cycle and middleware",
+    "Django REST framework"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:fastapi",
+   "name": "FastAPI",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "fastapi",
+    "fast api",
+    "pydantic",
+    "asgi",
+    "uvicorn"
+   ],
+   "facets": [
+    "path operations and Pydantic models",
+    "dependency injection",
+    "async endpoints",
+    "generated API docs"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:graphql",
+   "name": "GraphQL",
+   "domain": "tooling",
+   "level": "advanced",
+   "aliases": [
+    "graphql",
+    "graphql schema",
+    "resolvers",
+    "apollo"
+   ],
+   "facets": [
+    "schemas and resolvers",
+    "the N+1 problem",
+    "GraphQL versus REST",
+    "caching GraphQL"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:postgresql",
+   "name": "PostgreSQL",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "postgresql",
+    "postgres",
+    "psql",
+    "postgres indexes",
+    "jsonb"
+   ],
+   "facets": [
+    "MVCC and vacuum",
+    "index types",
+    "reading EXPLAIN",
+    "JSONB",
+    "extensions"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:mysql",
+   "name": "MySQL",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "mysql",
+    "innodb",
+    "mariadb",
+    "mysql replication"
+   ],
+   "facets": [
+    "InnoDB and clustered indexes",
+    "isolation in MySQL",
+    "replication",
+    "tuning a slow query"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:oracle_plsql",
+   "name": "Oracle and PL/SQL",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "oracle",
+    "oracle database",
+    "pl sql",
+    "plsql",
+    "stored procedures",
+    "triggers",
+    "teradata"
+   ],
+   "facets": [
+    "stored procedures and functions",
+    "cursors",
+    "triggers",
+    "packages",
+    "performance in PL/SQL"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:mongodb",
+   "name": "MongoDB",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "mongodb",
+    "mongo",
+    "document store",
+    "aggregation pipeline",
+    "mongoose"
+   ],
+   "facets": [
+    "document modelling",
+    "embedding versus referencing",
+    "indexes",
+    "the aggregation pipeline",
+    "replica sets"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:redis",
+   "name": "Redis",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "redis",
+    "redis cache",
+    "in memory data store",
+    "redis pub sub"
+   ],
+   "facets": [
+    "data structures",
+    "expiry and eviction",
+    "persistence",
+    "Redis as a cache lock and queue"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:cassandra",
+   "name": "Cassandra and Wide-Column Stores",
+   "domain": "tooling",
+   "level": "advanced",
+   "aliases": [
+    "cassandra",
+    "wide column store",
+    "dynamodb",
+    "hbase",
+    "scylladb"
+   ],
+   "facets": [
+    "partition and clustering keys",
+    "modelling by query",
+    "tunable consistency",
+    "compaction"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:git",
+   "name": "Git and Version Control",
+   "domain": "tooling",
+   "level": "foundational",
+   "aliases": [
+    "git",
+    "version control",
+    "github",
+    "gitlab",
+    "branching strategy",
+    "merge conflicts",
+    "git rebase",
+    "pull requests"
+   ],
+   "facets": [
+    "commits branches and merges",
+    "rebase versus merge",
+    "resolving conflicts",
+    "branching strategies",
+    "undoing safely"
+   ],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:docker",
+   "name": "Docker",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "docker",
+    "dockerfile",
+    "docker compose",
+    "dockerization",
+    "docker images",
+    "container images"
+   ],
+   "facets": [
+    "images and layers",
+    "writing a Dockerfile",
+    "volumes and networks",
+    "compose",
+    "small and secure images"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:kubernetes",
+   "name": "Kubernetes",
+   "domain": "tooling",
+   "level": "advanced",
+   "aliases": [
+    "kubernetes",
+    "k8s",
+    "kubectl",
+    "pods",
+    "kubernetes deployments",
+    "helm",
+    "container orchestration"
+   ],
+   "facets": [
+    "pods deployments and services",
+    "scheduling and resources",
+    "configuration and secrets",
+    "scaling and probes",
+    "networking and ingress"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:aws",
+   "name": "Amazon Web Services",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "aws",
+    "amazon web services",
+    "ec2",
+    "s3",
+    "aws lambda",
+    "rds",
+    "aws iam",
+    "vpc"
+   ],
+   "facets": [
+    "compute choices",
+    "storage choices",
+    "networking in a VPC",
+    "IAM",
+    "managed services"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:azure",
+   "name": "Microsoft Azure",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "azure",
+    "microsoft azure",
+    "ms azure",
+    "azure functions",
+    "azure data factory",
+    "azure devops",
+    "azure machine learning",
+    "azure cognitive services"
+   ],
+   "facets": [
+    "compute choices",
+    "storage and data services",
+    "identity with Entra ID",
+    "networking"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:gcp",
+   "name": "Google Cloud Platform",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "gcp",
+    "google cloud",
+    "google cloud platform",
+    "cloud run",
+    "gke",
+    "cloud functions",
+    "vertex ai"
+   ],
+   "facets": [
+    "compute choices",
+    "BigQuery and data services",
+    "identity and projects",
+    "networking"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:kafka",
+   "name": "Apache Kafka",
+   "domain": "tooling",
+   "level": "advanced",
+   "aliases": [
+    "kafka",
+    "apache kafka",
+    "kafka topics",
+    "consumer groups",
+    "kafka streams"
+   ],
+   "facets": [
+    "topics partitions and offsets",
+    "consumer groups",
+    "delivery semantics",
+    "retention and compaction"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:selenium",
+   "name": "Selenium and Browser Automation",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "selenium",
+    "selenium webdriver",
+    "webdriver",
+    "browser automation",
+    "page object model"
+   ],
+   "facets": [
+    "locators and waits",
+    "the page object model",
+    "flaky UI tests",
+    "running in a grid"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:sql_for_analytics",
+   "name": "SQL for Analytics",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "analytical sql",
+    "sql for analysis",
+    "cte",
+    "common table expressions",
+    "ranking functions",
+    "cohort queries",
+    "sql queries for reporting"
+   ],
+   "facets": [
+    "window functions",
+    "CTEs",
+    "cohorts and funnels in SQL",
+    "dates and time zones"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:excel_analytics",
+   "name": "Spreadsheet Analysis",
+   "domain": "tooling",
+   "level": "foundational",
+   "aliases": [
+    "ms excel",
+    "microsoft excel",
+    "excel formulas",
+    "pivot tables",
+    "vlookup",
+    "xlookup",
+    "spreadsheets",
+    "vba",
+    "google sheets"
+   ],
+   "facets": [
+    "lookups and references",
+    "pivot tables",
+    "cleaning data in a sheet",
+    "building a model someone else can read"
+   ],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:bi_dashboards",
+   "name": "BI Tools and Dashboards",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "power bi",
+    "tableau",
+    "looker",
+    "dashboarding",
+    "dashboards",
+    "business intelligence",
+    "bi solutions",
+    "dax",
+    "data storytelling"
+   ],
+   "facets": [
+    "choosing the right chart",
+    "building a dashboard people use",
+    "data models in a BI tool",
+    "refresh and performance"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:sap_platform",
+   "name": "SAP \u2014 HANA and BW",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "sap",
+    "sap hana",
+    "hana",
+    "sap bi",
+    "sap bw",
+    "sap s 4hana",
+    "abap"
+   ],
+   "facets": [
+    "HANA's column store",
+    "modelling views",
+    "extraction and BW",
+    "reporting on SAP data"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:pandas_numpy",
+   "name": "pandas and NumPy",
+   "domain": "tooling",
+   "level": "foundational",
+   "aliases": [
+    "pandas",
+    "numpy",
+    "dataframes",
+    "data wrangling",
+    "data cleaning",
+    "vectorisation",
+    "vectorization"
+   ],
+   "facets": [
+    "vectorised operations",
+    "indexing and selection",
+    "groupby and joins",
+    "missing values",
+    "memory and performance"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:apache_spark",
+   "name": "Apache Spark",
+   "domain": "tooling",
+   "level": "advanced",
+   "aliases": [
+    "apache spark",
+    "pyspark",
+    "spark sql",
+    "databricks",
+    "spark rdd"
+   ],
+   "facets": [
+    "lazy evaluation and the DAG",
+    "partitions and shuffles",
+    "DataFrames and Spark SQL",
+    "tuning a slow job"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:airflow",
+   "name": "Workflow Orchestration with Airflow",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "airflow",
+    "apache airflow",
+    "dag scheduling",
+    "workflow orchestration",
+    "prefect",
+    "dagster"
+   ],
+   "facets": [
+    "DAGs tasks and dependencies",
+    "scheduling and backfills",
+    "retries and idempotency",
+    "sensors"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:scikit_learn",
+   "name": "scikit-learn",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "scikit learn",
+    "sklearn",
+    "sklearn pipelines"
+   ],
+   "facets": [
+    "estimators and pipelines",
+    "preprocessing without leakage",
+    "model selection",
+    "persisting a model"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:pytorch",
+   "name": "PyTorch",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "pytorch",
+    "torch",
+    "autograd",
+    "pytorch lightning"
+   ],
+   "facets": [
+    "tensors and autograd",
+    "writing a training loop",
+    "datasets and data loaders",
+    "moving to the GPU",
+    "saving and loading"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:tensorflow",
+   "name": "TensorFlow and Keras",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "tensorflow",
+    "keras",
+    "tf keras",
+    "tensorflow lite",
+    "jax"
+   ],
+   "facets": [
+    "Keras models and layers",
+    "graphs and eager mode",
+    "tf.data input pipelines",
+    "exporting a model"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:opencv",
+   "name": "OpenCV and Image Processing",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "opencv",
+    "image processing",
+    "image filtering",
+    "edge detection",
+    "image segmentation basics",
+    "itk",
+    "vtk"
+   ],
+   "facets": [
+    "images as arrays",
+    "filtering and edges",
+    "colour spaces",
+    "geometric transforms",
+    "contours"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:llm_frameworks",
+   "name": "LLM Application Frameworks",
+   "domain": "tooling",
+   "level": "intermediate",
+   "aliases": [
+    "langchain",
+    "langgraph",
+    "llamaindex",
+    "autogen",
+    "semantic kernel",
+    "llm orchestration frameworks",
+    "ai orchestration"
+   ],
+   "facets": [
+    "chains and graphs",
+    "tools and memory",
+    "when a framework helps and when it hides too much",
+    "tracing a run"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:descriptive_statistics",
+   "name": "Descriptive Statistics",
+   "domain": "ml",
+   "level": "foundational",
+   "aliases": [
+    "descriptive statistics",
+    "statistics",
+    "mean median mode",
+    "variance and standard deviation",
+    "distributions",
+    "percentiles",
+    "outliers",
+    "statistical analysis"
+   ],
+   "facets": [
+    "centre and spread",
+    "distributions and skew",
+    "percentiles",
+    "outliers",
+    "correlation versus causation"
+   ],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:hypothesis_testing",
+   "name": "Hypothesis Testing",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "hypothesis testing",
+    "p value",
+    "p values",
+    "t test",
+    "chi square test",
+    "confidence intervals",
+    "statistical significance",
+    "statistical inference"
+   ],
+   "facets": [
+    "null and alternative",
+    "p-values and what they are not",
+    "confidence intervals",
+    "type I and type II errors",
+    "choosing a test"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:ab_testing",
+   "name": "A/B Testing and Experimentation",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "ab testing",
+    "a b testing",
+    "experimentation",
+    "online experiments",
+    "split testing",
+    "sample size calculation"
+   ],
+   "facets": [
+    "designing the experiment",
+    "sample size and power",
+    "reading the result",
+    "novelty and peeking",
+    "guardrail metrics"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:exploratory_data_analysis",
+   "name": "Exploratory Data Analysis",
+   "domain": "ml",
+   "level": "foundational",
+   "aliases": [
+    "exploratory data analysis",
+    "eda",
+    "data exploration",
+    "data profiling",
+    "data analysis",
+    "analytical skills"
+   ],
+   "facets": [
+    "first look at a dataset",
+    "missing and odd values",
+    "distributions and relationships",
+    "forming hypotheses"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:data_visualisation",
+   "name": "Data Visualisation",
+   "domain": "ml",
+   "level": "foundational",
+   "aliases": [
+    "data visualisation",
+    "data visualization",
+    "charts",
+    "matplotlib",
+    "seaborn",
+    "plotly",
+    "visualization"
+   ],
+   "facets": [
+    "choosing a chart",
+    "honest axes and scales",
+    "showing uncertainty",
+    "a chart for an audience"
+   ],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:time_series_forecasting",
+   "name": "Time-Series Forecasting",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "time series",
+    "time series forecasting",
+    "forecasting",
+    "arima",
+    "seasonality",
+    "demand forecasting"
+   ],
+   "facets": [
+    "trend and seasonality",
+    "validating without leakage",
+    "classical versus ML forecasting",
+    "forecast error"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:recommender_systems",
+   "name": "Recommender Systems",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "recommender systems",
+    "recommendation engines",
+    "collaborative filtering",
+    "content based filtering",
+    "matrix factorization"
+   ],
+   "facets": [
+    "collaborative and content-based",
+    "cold start",
+    "ranking metrics",
+    "feedback loops"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:nlp_fundamentals",
+   "name": "NLP Fundamentals",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "nlp",
+    "natural language processing",
+    "text classification",
+    "tokenization",
+    "tokenisation",
+    "named entity recognition",
+    "ner",
+    "tf idf",
+    "sentiment analysis"
+   ],
+   "facets": [
+    "tokenising text",
+    "representing text",
+    "classic NLP tasks",
+    "evaluating language models"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:computer_vision",
+   "name": "Computer Vision",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "computer vision",
+    "object detection",
+    "image classification",
+    "semantic segmentation",
+    "instance segmentation",
+    "yolo",
+    "image registration",
+    "cvml"
+   ],
+   "facets": [
+    "classification detection and segmentation",
+    "augmentation",
+    "evaluation with IoU and mAP",
+    "deploying a vision model"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:retrieval_augmented_generation",
+   "name": "Retrieval-Augmented Generation",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "rag",
+    "retrieval augmented generation",
+    "rag pipeline",
+    "rag pipelines",
+    "vector database",
+    "vector databases",
+    "vector search",
+    "semantic search",
+    "chunking",
+    "information retrieval",
+    "knowledge bases",
+    "enterprise search"
+   ],
+   "facets": [
+    "chunking and indexing",
+    "retrieval quality",
+    "grounding and citations",
+    "evaluating a RAG system",
+    "when RAG is the wrong tool"
+   ],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:prompt_engineering",
+   "name": "Prompt Engineering and Structured Output",
+   "domain": "ml",
+   "level": "intermediate",
+   "aliases": [
+    "prompt engineering",
+    "prompting",
+    "few shot prompting",
+    "chain of thought",
+    "structured outputs",
+    "context engineering",
+    "system prompts"
+   ],
+   "facets": [
+    "instructions and examples",
+    "structured output",
+    "reducing hallucination",
+    "prompt injection",
+    "testing prompts"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:llm_fine_tuning",
+   "name": "Fine-Tuning Language Models",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "fine tuning llms",
+    "llm fine tuning",
+    "lora",
+    "qlora",
+    "peft",
+    "instruction tuning",
+    "rlhf",
+    "model fine tuning"
+   ],
+   "facets": [
+    "when to fine-tune instead of prompt",
+    "LoRA and parameter-efficient tuning",
+    "data for tuning",
+    "evaluating the tuned model"
+   ],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:ai_agents",
+   "name": "AI Agents and Tool Use",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "ai agents",
+    "agentic ai",
+    "llm agents",
+    "tool calling",
+    "function calling",
+    "agentic workflows",
+    "multi agent systems",
+    "model context protocol",
+    "mcp"
+   ],
+   "facets": [
+    "tools and function calling",
+    "planning loops",
+    "memory",
+    "guardrails and failure modes",
+    "evaluating an agent"
+   ],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:llm_evaluation",
+   "name": "Evaluating LLM Systems",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "llm evaluation",
+    "evaluation benchmarks",
+    "llm as a judge",
+    "hallucination detection",
+    "red teaming llms",
+    "ai safety evaluation"
+   ],
+   "facets": [
+    "golden sets and benchmarks",
+    "model-graded evaluation",
+    "measuring hallucination",
+    "regression tests for prompts"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:model_optimisation",
+   "name": "Model Optimisation and Edge Deployment",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "model optimization",
+    "model optimisation",
+    "quantization",
+    "quantisation",
+    "pruning",
+    "knowledge distillation",
+    "onnx",
+    "tensorrt",
+    "edge deployment",
+    "tflite",
+    "nvidia jetson",
+    "cuda"
+   ],
+   "facets": [
+    "quantisation",
+    "pruning and distillation",
+    "exporting with ONNX",
+    "latency on a device",
+    "GPU basics"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:ml_pipelines",
+   "name": "ML Pipelines and Experiment Tracking",
+   "domain": "ml",
+   "level": "advanced",
+   "aliases": [
+    "ml pipelines",
+    "experiment tracking",
+    "mlflow",
+    "feature store",
+    "model registry",
+    "ml lifecycle",
+    "ai lifecycle",
+    "kubeflow"
+   ],
+   "facets": [
+    "reproducible training",
+    "tracking experiments",
+    "feature stores",
+    "registries and promotion",
+    "retraining"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:quantitative_aptitude",
+   "name": "Quantitative Aptitude",
+   "domain": "aptitude",
+   "level": "foundational",
+   "aliases": [
+    "quantitative aptitude",
+    "quants",
+    "arithmetic aptitude",
+    "percentages and ratios",
+    "time and work",
+    "speed and distance",
+    "profit and loss"
+   ],
+   "facets": [
+    "percentages and ratios",
+    "rates and work",
+    "probability puzzles",
+    "estimation under time pressure"
+   ],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:logical_reasoning",
+   "name": "Logical Reasoning",
+   "domain": "aptitude",
+   "level": "foundational",
+   "aliases": [
+    "logical reasoning",
+    "analytical reasoning",
+    "puzzles",
+    "deductive reasoning",
+    "syllogisms",
+    "seating arrangement"
+   ],
+   "facets": [
+    "deduction",
+    "sequences and patterns",
+    "constraint puzzles",
+    "explaining your reasoning aloud"
+   ],
+   "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:data_interpretation",
+   "name": "Data Interpretation",
+   "domain": "aptitude",
+   "level": "intermediate",
+   "aliases": [
+    "data interpretation",
+    "reading charts",
+    "data sufficiency",
+    "table interpretation"
+   ],
+   "facets": [
+    "reading a chart correctly",
+    "comparing rates not totals",
+    "sufficiency",
+    "spotting a misleading figure"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:guesstimates",
+   "name": "Guesstimates and Estimation",
+   "domain": "aptitude",
+   "level": "intermediate",
+   "aliases": [
+    "guesstimates",
+    "guesstimate",
+    "market sizing",
+    "estimation questions",
+    "fermi estimation"
+   ],
+   "facets": [
+    "structuring the estimate",
+    "stating assumptions",
+    "sanity checks",
+    "top-down versus bottom-up"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:business_case_analysis",
+   "name": "Business Case Analysis",
+   "domain": "aptitude",
+   "level": "advanced",
+   "aliases": [
+    "case study",
+    "case analysis",
+    "case interview",
+    "business case",
+    "profitability case",
+    "root cause case",
+    "consulting case"
+   ],
+   "facets": [
+    "structuring the problem",
+    "hypotheses and data",
+    "profitability and growth cases",
+    "a recommendation with its risks"
+   ],
+   "typical_question_time_s": 420
+  },
+  {
+   "id": "concept:product_sense",
+   "name": "Product Sense",
+   "domain": "aptitude",
+   "level": "intermediate",
+   "aliases": [
+    "product sense",
+    "product thinking",
+    "product design question",
+    "improve a product",
+    "product strategy",
+    "product management"
+   ],
+   "facets": [
+    "who the users are",
+    "problems worth solving",
+    "designing a feature",
+    "trade-offs and scope"
+   ],
+   "typical_question_time_s": 360
+  },
+  {
+   "id": "concept:product_metrics",
+   "name": "Metrics and KPIs",
+   "domain": "aptitude",
+   "level": "intermediate",
+   "aliases": [
+    "kpis",
+    "kpi",
+    "product metrics",
+    "business metrics",
+    "north star metric",
+    "funnel analysis",
+    "retention analysis",
+    "metrics and analytics",
+    "success metrics"
+   ],
+   "facets": [
+    "choosing a north-star metric",
+    "funnels and retention",
+    "diagnosing a metric drop",
+    "counter-metrics"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:prioritisation_frameworks",
+   "name": "Prioritisation and Roadmapping",
+   "domain": "aptitude",
+   "level": "intermediate",
+   "aliases": [
+    "prioritisation",
+    "prioritization",
+    "product roadmap",
+    "rice framework",
+    "moscow method",
+    "backlog prioritisation",
+    "roadmap planning"
+   ],
+   "facets": [
+    "impact against effort",
+    "saying no",
+    "sequencing a roadmap",
+    "communicating a trade-off"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:requirements_elicitation",
+   "name": "Requirements Elicitation",
+   "domain": "aptitude",
+   "level": "intermediate",
+   "aliases": [
+    "requirements elicitation",
+    "business requirements",
+    "brd",
+    "user stories",
+    "functional requirements",
+    "non functional requirements",
+    "use cases",
+    "gap analysis"
+   ],
+   "facets": [
+    "finding the real need",
+    "user stories and acceptance criteria",
+    "functional and non-functional",
+    "documenting so others can build"
+   ],
+   "typical_question_time_s": 300
+  },
+  {
+   "id": "concept:process_modelling",
+   "name": "Process Modelling",
+   "domain": "aptitude",
+   "level": "intermediate",
+   "aliases": [
+    "process modelling",
+    "process modeling",
+    "bpmn",
+    "process mapping",
+    "flowcharts",
+    "as is to be analysis"
+   ],
+   "facets": [
+    "mapping the current process",
+    "finding waste",
+    "the to-be process",
+    "measuring the change"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:project_management_basics",
+   "name": "Project Management Basics",
+   "domain": "aptitude",
+   "level": "foundational",
+   "aliases": [
+    "project management",
+    "project planning",
+    "risk management",
+    "raid log",
+    "milestones and deliverables",
+    "project coordination"
+   ],
+   "facets": [
+    "scope time and cost",
+    "risks and dependencies",
+    "tracking a plan",
+    "reporting status honestly"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:stakeholder_communication",
+   "name": "Stakeholder Communication",
+   "domain": "communication",
+   "level": "intermediate",
+   "aliases": [
+    "stakeholder management",
+    "stakeholder communication",
+    "client communication",
+    "business communication",
+    "presenting to non technical audiences",
+    "cross functional collaboration"
+   ],
+   "facets": [
+    "knowing what each audience needs",
+    "explaining technical work simply",
+    "bad news early",
+    "written updates"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:negotiation_and_persuasion",
+   "name": "Negotiation and Persuasion",
+   "domain": "communication",
+   "level": "intermediate",
+   "aliases": [
+    "negotiation",
+    "persuasion",
+    "objection handling",
+    "sales pitch",
+    "closing a deal",
+    "consultative selling"
+   ],
+   "facets": [
+    "understanding the other side",
+    "handling an objection",
+    "framing value",
+    "knowing your walk-away"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:writing_for_an_audience",
+   "name": "Writing for an Audience",
+   "domain": "communication",
+   "level": "foundational",
+   "aliases": [
+    "copywriting",
+    "content writing",
+    "technical writing",
+    "documentation writing",
+    "brand communication",
+    "storytelling in writing",
+    "seo writing"
+   ],
+   "facets": [
+    "audience and purpose",
+    "structure and headlines",
+    "editing for clarity",
+    "tone and brand voice"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:ownership_and_accountability",
+   "name": "Ownership and Accountability",
+   "domain": "behavioural",
+   "level": "foundational",
+   "aliases": [
+    "ownership",
+    "accountability",
+    "taking ownership",
+    "bias for action",
+    "owning a mistake"
+   ],
+   "facets": [
+    "owning an outcome end to end",
+    "admitting a mistake",
+    "going beyond the assignment"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:teamwork_and_collaboration",
+   "name": "Teamwork and Collaboration",
+   "domain": "behavioural",
+   "level": "foundational",
+   "aliases": [
+    "teamwork",
+    "collaboration",
+    "team player",
+    "working in a team",
+    "cross team collaboration"
+   ],
+   "facets": [
+    "your role in a team",
+    "helping a struggling teammate",
+    "sharing credit",
+    "working with people unlike you"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:conflict_resolution",
+   "name": "Conflict Resolution",
+   "domain": "behavioural",
+   "level": "intermediate",
+   "aliases": [
+    "conflict resolution",
+    "handling conflict",
+    "disagreement with a teammate",
+    "difficult colleague",
+    "conflict management"
+   ],
+   "facets": [
+    "a disagreement over a decision",
+    "a difficult person",
+    "conflict over workload",
+    "what changed afterwards"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:leadership_and_initiative",
+   "name": "Leadership and Initiative",
+   "domain": "behavioural",
+   "level": "intermediate",
+   "aliases": [
+    "leadership",
+    "initiative",
+    "leading a team",
+    "mentoring",
+    "influence without authority",
+    "self motivation"
+   ],
+   "facets": [
+    "leading without a title",
+    "starting something nobody asked for",
+    "mentoring",
+    "making a call under uncertainty"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:learning_from_failure",
+   "name": "Learning from Failure",
+   "domain": "behavioural",
+   "level": "intermediate",
+   "aliases": [
+    "failure",
+    "learning from failure",
+    "biggest mistake",
+    "setback",
+    "resilience at work",
+    "handling rejection"
+   ],
+   "facets": [
+    "a real failure and your part in it",
+    "what you changed",
+    "bouncing back"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:adaptability_and_learning",
+   "name": "Adaptability and Learning Agility",
+   "domain": "behavioural",
+   "level": "foundational",
+   "aliases": [
+    "adaptability",
+    "learning agility",
+    "learning ability",
+    "self learning",
+    "curiosity",
+    "learning a new technology quickly",
+    "flexibility"
+   ],
+   "facets": [
+    "learning something fast",
+    "a change of plan",
+    "working with ambiguity"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:prioritisation_under_pressure",
+   "name": "Prioritising Under Pressure",
+   "domain": "behavioural",
+   "level": "intermediate",
+   "aliases": [
+    "time management",
+    "prioritising under pressure",
+    "meeting deadlines",
+    "deadline discipline",
+    "multitasking",
+    "working under pressure"
+   ],
+   "facets": [
+    "competing deadlines",
+    "deciding what to drop",
+    "telling people early",
+    "sustaining quality under pressure"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:customer_focus",
+   "name": "Customer Focus",
+   "domain": "behavioural",
+   "level": "intermediate",
+   "aliases": [
+    "customer focus",
+    "customer obsession",
+    "customer handling",
+    "user empathy",
+    "customer centricity",
+    "service orientation"
+   ],
+   "facets": [
+    "understanding what the customer needed",
+    "an unhappy customer",
+    "a trade-off made for the user"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:integrity_and_ethics",
+   "name": "Integrity and Ethics",
+   "domain": "behavioural",
+   "level": "intermediate",
+   "aliases": [
+    "integrity",
+    "ethics",
+    "ethical dilemma",
+    "honesty at work",
+    "professional ethics",
+    "responsible ai"
+   ],
+   "facets": [
+    "an ethical dilemma",
+    "saying no to a shortcut",
+    "protecting user data",
+    "reporting a problem"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:motivation_and_role_fit",
+   "name": "Motivation and Role Fit",
+   "domain": "behavioural",
+   "level": "foundational",
+   "aliases": [
+    "why this company",
+    "why this role",
+    "career goals",
+    "motivation",
+    "tell me about yourself",
+    "where do you see yourself"
+   ],
+   "facets": [
+    "tell me about yourself",
+    "why this role",
+    "why this company",
+    "where you are heading"
+   ],
+   "typical_question_time_s": 180
+  }
+ ],
+ "edges": [
+  {
+   "src": "concept:control_flow",
+   "dst": "concept:functions_and_scope",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:variables_and_types",
+   "dst": "concept:pointers_and_references",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:control_flow",
+   "dst": "concept:time_complexity",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:time_complexity",
+   "dst": "concept:space_complexity",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:time_complexity",
+   "dst": "concept:amortized_analysis",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:recursion",
+   "dst": "concept:recurrence_relations",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:time_complexity",
+   "dst": "concept:recurrence_relations",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:control_flow",
+   "dst": "concept:arrays",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:arrays",
+   "dst": "concept:strings",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:arrays",
+   "dst": "concept:matrix_operations",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:arrays",
+   "dst": "concept:hashing",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:arrays",
+   "dst": "concept:prefix_sums",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:arrays",
+   "dst": "concept:two_pointers",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:two_pointers",
+   "dst": "concept:sliding_window",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:hashing",
+   "dst": "concept:sliding_window",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:pointers_and_references",
+   "dst": "concept:linked_lists",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:arrays",
+   "dst": "concept:stacks",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:arrays",
+   "dst": "concept:queues",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:stacks",
+   "dst": "concept:monotonic_stack",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:arrays",
+   "dst": "concept:heaps",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:sorting",
+   "dst": "concept:heaps",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:arrays",
+   "dst": "concept:sorting",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:time_complexity",
+   "dst": "concept:sorting",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:sorting",
+   "dst": "concept:non_comparison_sorting",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:arrays",
+   "dst": "concept:binary_search",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:time_complexity",
+   "dst": "concept:binary_search",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:binary_search",
+   "dst": "concept:binary_search_on_answer",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:strings",
+   "dst": "concept:string_matching",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:functions_and_scope",
+   "dst": "concept:recursion",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:recursion",
+   "dst": "concept:divide_and_conquer",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:recurrence_relations",
+   "dst": "concept:divide_and_conquer",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:recursion",
+   "dst": "concept:backtracking",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:recursion",
+   "dst": "concept:dynamic_programming",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:arrays",
+   "dst": "concept:dynamic_programming",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:knapsack",
+   "dst": "concept:dynamic_programming",
+   "kind": "specialises",
+   "strength": 1.0
+  },
+  {
+   "src": "concept:longest_increasing_subsequence",
+   "dst": "concept:dynamic_programming",
+   "kind": "specialises",
+   "strength": 1.0
+  },
+  {
+   "src": "concept:edit_distance",
+   "dst": "concept:dynamic_programming",
+   "kind": "specialises",
+   "strength": 1.0
+  },
+  {
+   "src": "concept:dp_on_grids",
+   "dst": "concept:dynamic_programming",
+   "kind": "specialises",
+   "strength": 1.0
+  },
+  {
+   "src": "concept:dp_on_trees",
+   "dst": "concept:dynamic_programming",
+   "kind": "specialises",
+   "strength": 1.0
+  },
+  {
+   "src": "concept:dynamic_programming",
+   "dst": "concept:dp_on_grids",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:matrix_operations",
+   "dst": "concept:dp_on_grids",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:dynamic_programming",
+   "dst": "concept:knapsack",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:dynamic_programming",
+   "dst": "concept:longest_increasing_subsequence",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:binary_search",
+   "dst": "concept:longest_increasing_subsequence",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:dynamic_programming",
+   "dst": "concept:edit_distance",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:strings",
+   "dst": "concept:edit_distance",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:dynamic_programming",
+   "dst": "concept:dp_on_trees",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:trees",
+   "dst": "concept:dp_on_trees",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:sorting",
+   "dst": "concept:greedy",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:time_complexity",
+   "dst": "concept:greedy",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:greedy",
+   "dst": "concept:interval_scheduling",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:sorting",
+   "dst": "concept:interval_scheduling",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:recursion",
+   "dst": "concept:trees",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:pointers_and_references",
+   "dst": "concept:trees",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:trees",
+   "dst": "concept:tree_traversals",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:recursion",
+   "dst": "concept:tree_traversals",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:trees",
+   "dst": "concept:binary_search_trees",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:binary_search",
+   "dst": "concept:binary_search_trees",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:binary_search_trees",
+   "dst": "concept:balanced_trees",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:trees",
+   "dst": "concept:tries",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:strings",
+   "dst": "concept:tries",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:trees",
+   "dst": "concept:segment_trees",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:recursion",
+   "dst": "concept:segment_trees",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:prefix_sums",
+   "dst": "concept:fenwick_trees",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:bit_manipulation",
+   "dst": "concept:fenwick_trees",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:arrays",
+   "dst": "concept:graphs_representation",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:hashing",
+   "dst": "concept:graphs_representation",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:graphs_representation",
+   "dst": "concept:graph_traversal_bfs",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:queues",
+   "dst": "concept:graph_traversal_bfs",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:graphs_representation",
+   "dst": "concept:graph_traversal_dfs",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:recursion",
+   "dst": "concept:graph_traversal_dfs",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:graph_traversal_dfs",
+   "dst": "concept:topological_sort",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:graph_traversal_bfs",
+   "dst": "concept:shortest_paths",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:heaps",
+   "dst": "concept:shortest_paths",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:graphs_representation",
+   "dst": "concept:minimum_spanning_tree",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:union_find",
+   "dst": "concept:minimum_spanning_tree",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:heaps",
+   "dst": "concept:minimum_spanning_tree",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:arrays",
+   "dst": "concept:union_find",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:graph_traversal_dfs",
+   "dst": "concept:strongly_connected_components",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:variables_and_types",
+   "dst": "concept:bit_manipulation",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:control_flow",
+   "dst": "concept:number_theory",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:number_theory",
+   "dst": "concept:modular_arithmetic",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:number_theory",
+   "dst": "concept:combinatorics",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:memory_management",
+   "dst": "concept:process_vs_thread",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:process_vs_thread",
+   "dst": "concept:process_scheduling",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:process_vs_thread",
+   "dst": "concept:context_switching",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:process_vs_thread",
+   "dst": "concept:concurrency_synchronisation",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:concurrency_synchronisation",
+   "dst": "concept:deadlocks",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:process_vs_thread",
+   "dst": "concept:inter_process_communication",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:process_vs_thread",
+   "dst": "concept:system_calls",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:pointers_and_references",
+   "dst": "concept:memory_management",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:memory_management",
+   "dst": "concept:virtual_memory",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:virtual_memory",
+   "dst": "concept:paging_and_segmentation",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:paging_and_segmentation",
+   "dst": "concept:page_replacement",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:memory_management",
+   "dst": "concept:file_systems",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:relational_model",
+   "dst": "concept:sql_queries",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:sql_queries",
+   "dst": "concept:joins",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:sql_queries",
+   "dst": "concept:aggregation_and_grouping",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:relational_model",
+   "dst": "concept:functional_dependencies",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:functional_dependencies",
+   "dst": "concept:normalisation",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:relational_model",
+   "dst": "concept:indexing",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:trees",
+   "dst": "concept:indexing",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:indexing",
+   "dst": "concept:query_optimisation",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:joins",
+   "dst": "concept:query_optimisation",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:relational_model",
+   "dst": "concept:transactions_acid",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:transactions_acid",
+   "dst": "concept:concurrency_control",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:concurrency_synchronisation",
+   "dst": "concept:concurrency_control",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:concurrency_control",
+   "dst": "concept:isolation_levels",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:relational_model",
+   "dst": "concept:nosql_vs_relational",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:osi_and_tcp_ip_model",
+   "dst": "concept:ip_addressing",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:ip_addressing",
+   "dst": "concept:subnetting",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:osi_and_tcp_ip_model",
+   "dst": "concept:tcp_vs_udp",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:tcp_vs_udp",
+   "dst": "concept:tcp_reliability",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:tcp_reliability",
+   "dst": "concept:congestion_control",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:ip_addressing",
+   "dst": "concept:routing",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:osi_and_tcp_ip_model",
+   "dst": "concept:dns",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:tcp_vs_udp",
+   "dst": "concept:http_and_rest",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:http_and_rest",
+   "dst": "concept:https_and_tls",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:tcp_vs_udp",
+   "dst": "concept:sockets",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:osi_and_tcp_ip_model",
+   "dst": "concept:network_security_basics",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:functions_and_scope",
+   "dst": "concept:classes_and_objects",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:classes_and_objects",
+   "dst": "concept:encapsulation",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:classes_and_objects",
+   "dst": "concept:inheritance",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:inheritance",
+   "dst": "concept:polymorphism",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:polymorphism",
+   "dst": "concept:abstraction_and_interfaces",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:abstraction_and_interfaces",
+   "dst": "concept:solid_principles",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:inheritance",
+   "dst": "concept:solid_principles",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:solid_principles",
+   "dst": "concept:design_patterns",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:functions_and_scope",
+   "dst": "concept:exception_handling",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:memory_management",
+   "dst": "concept:memory_model_gc",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:classes_and_objects",
+   "dst": "concept:memory_model_gc",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:computer_architecture_basics",
+   "dst": "concept:caching_and_locality",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:memory_management",
+   "dst": "concept:caching_and_locality",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:computer_architecture_basics",
+   "dst": "concept:compilation_and_interpretation",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:functions_and_scope",
+   "dst": "concept:testing_and_debugging",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:hashing",
+   "dst": "concept:hashing_internals",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:answer_structuring",
+   "dst": "concept:thinking_aloud",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:thinking_aloud",
+   "dst": "concept:explaining_tradeoffs",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:answer_structuring",
+   "dst": "concept:summarising_concisely",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:active_listening",
+   "dst": "concept:handling_interruptions",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:answer_structuring",
+   "dst": "concept:quantifying_impact",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:answer_structuring",
+   "dst": "concept:project_storytelling",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:quantifying_impact",
+   "dst": "concept:project_storytelling",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:active_listening",
+   "dst": "concept:receiving_feedback",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:explaining_tradeoffs",
+   "dst": "concept:disagreeing_respectfully",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:ml_problem_framing",
+   "dst": "concept:loss_functions",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:loss_functions",
+   "dst": "concept:gradient_descent",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:linear_algebra_for_ml",
+   "dst": "concept:gradient_descent",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:ml_problem_framing",
+   "dst": "concept:train_test_split",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:train_test_split",
+   "dst": "concept:overfitting",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:overfitting",
+   "dst": "concept:bias_variance_tradeoff",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:overfitting",
+   "dst": "concept:regularisation",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:loss_functions",
+   "dst": "concept:regularisation",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:train_test_split",
+   "dst": "concept:cross_validation",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:ml_problem_framing",
+   "dst": "concept:feature_engineering",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:train_test_split",
+   "dst": "concept:data_leakage",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:feature_engineering",
+   "dst": "concept:data_leakage",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:ml_problem_framing",
+   "dst": "concept:classification_metrics",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:ml_problem_framing",
+   "dst": "concept:regression_metrics",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:classification_metrics",
+   "dst": "concept:class_imbalance",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:cross_validation",
+   "dst": "concept:hyperparameter_tuning",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:loss_functions",
+   "dst": "concept:linear_regression",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:linear_algebra_for_ml",
+   "dst": "concept:linear_regression",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:linear_regression",
+   "dst": "concept:logistic_regression",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:gradient_descent",
+   "dst": "concept:logistic_regression",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:probability_for_ml",
+   "dst": "concept:logistic_regression",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:ml_problem_framing",
+   "dst": "concept:decision_trees",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:decision_trees",
+   "dst": "concept:ensemble_methods",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:bias_variance_tradeoff",
+   "dst": "concept:ensemble_methods",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:linear_algebra_for_ml",
+   "dst": "concept:support_vector_machines",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:logistic_regression",
+   "dst": "concept:support_vector_machines",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:ml_problem_framing",
+   "dst": "concept:k_nearest_neighbours",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:feature_engineering",
+   "dst": "concept:k_nearest_neighbours",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:probability_for_ml",
+   "dst": "concept:naive_bayes",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:ml_problem_framing",
+   "dst": "concept:clustering",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:linear_algebra_for_ml",
+   "dst": "concept:clustering",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:linear_algebra_for_ml",
+   "dst": "concept:dimensionality_reduction",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:logistic_regression",
+   "dst": "concept:neural_network_basics",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:gradient_descent",
+   "dst": "concept:neural_network_basics",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:neural_network_basics",
+   "dst": "concept:backpropagation",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:gradient_descent",
+   "dst": "concept:backpropagation",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:gradient_descent",
+   "dst": "concept:optimisers",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:backpropagation",
+   "dst": "concept:training_deep_networks",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:regularisation",
+   "dst": "concept:training_deep_networks",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:neural_network_basics",
+   "dst": "concept:convolutional_networks",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:neural_network_basics",
+   "dst": "concept:sequence_models",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:backpropagation",
+   "dst": "concept:sequence_models",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:neural_network_basics",
+   "dst": "concept:embeddings",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:linear_algebra_for_ml",
+   "dst": "concept:embeddings",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:sequence_models",
+   "dst": "concept:attention_and_transformers",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:embeddings",
+   "dst": "concept:attention_and_transformers",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:neural_network_basics",
+   "dst": "concept:transfer_learning",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:attention_and_transformers",
+   "dst": "concept:large_language_models",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:embeddings",
+   "dst": "concept:large_language_models",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:train_test_split",
+   "dst": "concept:ml_deployment_and_monitoring",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:classification_metrics",
+   "dst": "concept:ml_deployment_and_monitoring",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:probability_for_ml",
+   "dst": "concept:rl_foundations",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:rl_foundations",
+   "dst": "concept:multi_armed_bandits",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:rl_foundations",
+   "dst": "concept:markov_decision_processes",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:probability_for_ml",
+   "dst": "concept:markov_decision_processes",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:markov_decision_processes",
+   "dst": "concept:policy_and_value_iteration",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:markov_decision_processes",
+   "dst": "concept:monte_carlo_methods",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:monte_carlo_methods",
+   "dst": "concept:temporal_difference_learning",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:policy_and_value_iteration",
+   "dst": "concept:temporal_difference_learning",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:temporal_difference_learning",
+   "dst": "concept:q_learning_and_sarsa",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:temporal_difference_learning",
+   "dst": "concept:n_step_bootstrapping",
+   "kind": "prerequisite_of",
+   "strength": 0.9
+  },
+  {
+   "src": "concept:q_learning_and_sarsa",
+   "dst": "concept:planning_with_models",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:html_semantics",
+   "dst": "concept:css_layout",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:html_semantics",
+   "dst": "concept:dom_and_events",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:javascript",
+   "dst": "concept:dom_and_events",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:dom_and_events",
+   "dst": "concept:browser_rendering",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:css_layout",
+   "dst": "concept:browser_rendering",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:http_and_rest",
+   "dst": "concept:web_storage_and_cookies",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:html_semantics",
+   "dst": "concept:web_accessibility",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:browser_rendering",
+   "dst": "concept:web_performance",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:http_and_rest",
+   "dst": "concept:web_performance",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:file_systems",
+   "dst": "concept:linux_fundamentals",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:process_vs_thread",
+   "dst": "concept:linux_fundamentals",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:process_vs_thread",
+   "dst": "concept:virtualisation_and_containers",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:virtual_memory",
+   "dst": "concept:virtualisation_and_containers",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:functions_and_scope",
+   "dst": "concept:code_quality_and_review",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:testing_and_debugging",
+   "dst": "concept:code_quality_and_review",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:code_quality_and_review",
+   "dst": "concept:solid_principles",
+   "kind": "co_occurs_with",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:testing_and_debugging",
+   "dst": "concept:troubleshooting",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:testing_and_debugging",
+   "dst": "concept:test_design",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:test_design",
+   "dst": "concept:test_automation",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:functions_and_scope",
+   "dst": "concept:test_automation",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:http_and_rest",
+   "dst": "concept:api_testing",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:test_design",
+   "dst": "concept:api_testing",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:test_automation",
+   "dst": "concept:performance_testing",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:http_and_rest",
+   "dst": "concept:performance_testing",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:security_fundamentals",
+   "dst": "concept:applied_cryptography",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:applied_cryptography",
+   "dst": "concept:network_security_basics",
+   "kind": "co_occurs_with",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:applied_cryptography",
+   "dst": "concept:https_and_tls",
+   "kind": "co_occurs_with",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:http_and_rest",
+   "dst": "concept:web_application_security",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:security_fundamentals",
+   "dst": "concept:web_application_security",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:web_storage_and_cookies",
+   "dst": "concept:web_application_security",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:security_fundamentals",
+   "dst": "concept:secure_coding",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:web_application_security",
+   "dst": "concept:vulnerability_assessment",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:network_security_basics",
+   "dst": "concept:vulnerability_assessment",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:pointers_and_references",
+   "dst": "concept:memory_corruption_and_exploitation",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:memory_management",
+   "dst": "concept:memory_corruption_and_exploitation",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:security_fundamentals",
+   "dst": "concept:incident_response",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:network_security_basics",
+   "dst": "concept:incident_response",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:authorization",
+   "dst": "concept:identity_and_access_management",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:cloud_fundamentals",
+   "dst": "concept:cloud_security",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:security_fundamentals",
+   "dst": "concept:cloud_security",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:computer_architecture_basics",
+   "dst": "concept:microcontrollers",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:digital_electronics",
+   "dst": "concept:microcontrollers",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:c_language",
+   "dst": "concept:microcontrollers",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:process_scheduling",
+   "dst": "concept:rtos",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:concurrency_synchronisation",
+   "dst": "concept:rtos",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:microcontrollers",
+   "dst": "concept:rtos",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:microcontrollers",
+   "dst": "concept:embedded_protocols",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:digital_electronics",
+   "dst": "concept:fpga_and_hdl",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:linear_algebra_for_ml",
+   "dst": "concept:signal_processing",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:linear_algebra_for_ml",
+   "dst": "concept:robotics_fundamentals",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:control_systems",
+   "dst": "concept:robotics_fundamentals",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:http_and_rest",
+   "dst": "concept:api_design",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:http_and_rest",
+   "dst": "concept:authentication",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:web_storage_and_cookies",
+   "dst": "concept:authentication",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:authentication",
+   "dst": "concept:applied_cryptography",
+   "kind": "co_occurs_with",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:authentication",
+   "dst": "concept:authorization",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:caching_and_locality",
+   "dst": "concept:caching_strategies",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:http_and_rest",
+   "dst": "concept:caching_strategies",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:inter_process_communication",
+   "dst": "concept:message_queues",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:api_design",
+   "dst": "concept:message_queues",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:api_design",
+   "dst": "concept:microservices",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:message_queues",
+   "dst": "concept:microservices",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:message_queues",
+   "dst": "concept:event_driven_architecture",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:api_design",
+   "dst": "concept:rate_limiting",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:caching_strategies",
+   "dst": "concept:rate_limiting",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:relational_model",
+   "dst": "concept:data_modelling",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:normalisation",
+   "dst": "concept:data_modelling",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:http_and_rest",
+   "dst": "concept:load_balancing",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:osi_and_tcp_ip_model",
+   "dst": "concept:load_balancing",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:load_balancing",
+   "dst": "concept:scalability",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:caching_strategies",
+   "dst": "concept:scalability",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:transactions_acid",
+   "dst": "concept:database_replication",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:indexing",
+   "dst": "concept:database_sharding",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:database_replication",
+   "dst": "concept:database_sharding",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:hashing",
+   "dst": "concept:database_sharding",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:database_replication",
+   "dst": "concept:consistency_models",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:transactions_acid",
+   "dst": "concept:consistency_models",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:consistency_models",
+   "dst": "concept:nosql_vs_relational",
+   "kind": "co_occurs_with",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:concurrency_synchronisation",
+   "dst": "concept:distributed_systems_fundamentals",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:tcp_reliability",
+   "dst": "concept:distributed_systems_fundamentals",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:message_queues",
+   "dst": "concept:distributed_systems_fundamentals",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:scalability",
+   "dst": "concept:availability_and_reliability",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:database_replication",
+   "dst": "concept:availability_and_reliability",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:distributed_systems_fundamentals",
+   "dst": "concept:fault_tolerance",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:scalability",
+   "dst": "concept:high_level_design",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:api_design",
+   "dst": "concept:high_level_design",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:data_modelling",
+   "dst": "concept:high_level_design",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:solid_principles",
+   "dst": "concept:low_level_design",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:design_patterns",
+   "dst": "concept:low_level_design",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:abstraction_and_interfaces",
+   "dst": "concept:low_level_design",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:git",
+   "dst": "concept:ci_cd",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:testing_and_debugging",
+   "dst": "concept:ci_cd",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:ci_cd",
+   "dst": "concept:deployment_strategies",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:http_and_rest",
+   "dst": "concept:observability",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:virtualisation_and_containers",
+   "dst": "concept:cloud_fundamentals",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:ip_addressing",
+   "dst": "concept:cloud_fundamentals",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:cloud_fundamentals",
+   "dst": "concept:infrastructure_as_code",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:git",
+   "dst": "concept:infrastructure_as_code",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:dom_and_events",
+   "dst": "concept:component_architecture",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:javascript",
+   "dst": "concept:component_architecture",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:component_architecture",
+   "dst": "concept:state_management",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:browser_rendering",
+   "dst": "concept:rendering_strategies",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:component_architecture",
+   "dst": "concept:rendering_strategies",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:component_architecture",
+   "dst": "concept:frontend_testing",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:testing_and_debugging",
+   "dst": "concept:frontend_testing",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:classes_and_objects",
+   "dst": "concept:mobile_app_architecture",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:http_and_rest",
+   "dst": "concept:mobile_app_architecture",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:sql_queries",
+   "dst": "concept:data_pipelines",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:data_modelling",
+   "dst": "concept:data_pipelines",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:data_modelling",
+   "dst": "concept:data_warehousing",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:aggregation_and_grouping",
+   "dst": "concept:data_warehousing",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:data_pipelines",
+   "dst": "concept:distributed_data_processing",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:hashing",
+   "dst": "concept:distributed_data_processing",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:message_queues",
+   "dst": "concept:stream_processing",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:data_pipelines",
+   "dst": "concept:stream_processing",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:data_pipelines",
+   "dst": "concept:data_quality_and_governance",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:ux_design_fundamentals",
+   "dst": "concept:wireframing_and_prototyping",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:ux_design_fundamentals",
+   "dst": "concept:usability_research",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:osi_and_tcp_ip_model",
+   "dst": "concept:switching_and_vlans",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:functions_and_scope",
+   "dst": "concept:python_language",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:classes_and_objects",
+   "dst": "concept:java_language",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:functions_and_scope",
+   "dst": "concept:javascript",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:javascript",
+   "dst": "concept:typescript",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:pointers_and_references",
+   "dst": "concept:c_language",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:c_language",
+   "dst": "concept:cpp_language",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:classes_and_objects",
+   "dst": "concept:cpp_language",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:concurrency_synchronisation",
+   "dst": "concept:go_language",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:classes_and_objects",
+   "dst": "concept:csharp_dotnet",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:mobile_app_architecture",
+   "dst": "concept:kotlin_android",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:mobile_app_architecture",
+   "dst": "concept:swift_ios",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:javascript",
+   "dst": "concept:react",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:component_architecture",
+   "dst": "concept:react",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:typescript",
+   "dst": "concept:angular",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:component_architecture",
+   "dst": "concept:angular",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:javascript",
+   "dst": "concept:vue",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:component_architecture",
+   "dst": "concept:vue",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:react",
+   "dst": "concept:nextjs",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:rendering_strategies",
+   "dst": "concept:nextjs",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:mobile_app_architecture",
+   "dst": "concept:react_native_and_flutter",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:component_architecture",
+   "dst": "concept:react_native_and_flutter",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:javascript",
+   "dst": "concept:nodejs_express",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:api_design",
+   "dst": "concept:nodejs_express",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:nodejs_express",
+   "dst": "concept:nestjs",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:typescript",
+   "dst": "concept:nestjs",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:java_language",
+   "dst": "concept:spring_boot",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:api_design",
+   "dst": "concept:spring_boot",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:python_language",
+   "dst": "concept:django",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:api_design",
+   "dst": "concept:django",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:python_language",
+   "dst": "concept:fastapi",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:api_design",
+   "dst": "concept:fastapi",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:api_design",
+   "dst": "concept:graphql",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:sql_queries",
+   "dst": "concept:postgresql",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:sql_queries",
+   "dst": "concept:mysql",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:sql_queries",
+   "dst": "concept:oracle_plsql",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:nosql_vs_relational",
+   "dst": "concept:mongodb",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:caching_strategies",
+   "dst": "concept:redis",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:nosql_vs_relational",
+   "dst": "concept:cassandra",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:database_sharding",
+   "dst": "concept:cassandra",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:virtualisation_and_containers",
+   "dst": "concept:docker",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:linux_fundamentals",
+   "dst": "concept:docker",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:docker",
+   "dst": "concept:kubernetes",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:cloud_fundamentals",
+   "dst": "concept:aws",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:cloud_fundamentals",
+   "dst": "concept:azure",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:cloud_fundamentals",
+   "dst": "concept:gcp",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:message_queues",
+   "dst": "concept:kafka",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:test_automation",
+   "dst": "concept:selenium",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:aggregation_and_grouping",
+   "dst": "concept:sql_for_analytics",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:joins",
+   "dst": "concept:sql_for_analytics",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:data_visualisation",
+   "dst": "concept:bi_dashboards",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:data_warehousing",
+   "dst": "concept:sap_platform",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:python_language",
+   "dst": "concept:pandas_numpy",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:distributed_data_processing",
+   "dst": "concept:apache_spark",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:data_pipelines",
+   "dst": "concept:airflow",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:pandas_numpy",
+   "dst": "concept:scikit_learn",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:cross_validation",
+   "dst": "concept:scikit_learn",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:backpropagation",
+   "dst": "concept:pytorch",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:python_language",
+   "dst": "concept:pytorch",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:neural_network_basics",
+   "dst": "concept:tensorflow",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:python_language",
+   "dst": "concept:tensorflow",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:linear_algebra_for_ml",
+   "dst": "concept:opencv",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:retrieval_augmented_generation",
+   "dst": "concept:llm_frameworks",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:descriptive_statistics",
+   "dst": "concept:hypothesis_testing",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:probability_for_ml",
+   "dst": "concept:hypothesis_testing",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:hypothesis_testing",
+   "dst": "concept:ab_testing",
+   "kind": "prerequisite_of",
+   "strength": 0.85
+  },
+  {
+   "src": "concept:descriptive_statistics",
+   "dst": "concept:exploratory_data_analysis",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:descriptive_statistics",
+   "dst": "concept:data_visualisation",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:linear_regression",
+   "dst": "concept:time_series_forecasting",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:train_test_split",
+   "dst": "concept:time_series_forecasting",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:embeddings",
+   "dst": "concept:recommender_systems",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:classification_metrics",
+   "dst": "concept:recommender_systems",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:embeddings",
+   "dst": "concept:nlp_fundamentals",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:convolutional_networks",
+   "dst": "concept:computer_vision",
+   "kind": "prerequisite_of",
+   "strength": 0.8
+  },
+  {
+   "src": "concept:embeddings",
+   "dst": "concept:retrieval_augmented_generation",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:large_language_models",
+   "dst": "concept:retrieval_augmented_generation",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:large_language_models",
+   "dst": "concept:prompt_engineering",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:transfer_learning",
+   "dst": "concept:llm_fine_tuning",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:large_language_models",
+   "dst": "concept:llm_fine_tuning",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:prompt_engineering",
+   "dst": "concept:ai_agents",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:retrieval_augmented_generation",
+   "dst": "concept:ai_agents",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:large_language_models",
+   "dst": "concept:llm_evaluation",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:classification_metrics",
+   "dst": "concept:llm_evaluation",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:training_deep_networks",
+   "dst": "concept:model_optimisation",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:computer_architecture_basics",
+   "dst": "concept:model_optimisation",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:ml_deployment_and_monitoring",
+   "dst": "concept:ml_pipelines",
+   "kind": "prerequisite_of",
+   "strength": 0.7
+  },
+  {
+   "src": "concept:quantitative_aptitude",
+   "dst": "concept:data_interpretation",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:quantitative_aptitude",
+   "dst": "concept:guesstimates",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:logical_reasoning",
+   "dst": "concept:business_case_analysis",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:data_interpretation",
+   "dst": "concept:business_case_analysis",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:descriptive_statistics",
+   "dst": "concept:product_metrics",
+   "kind": "prerequisite_of",
+   "strength": 0.4
+  },
+  {
+   "src": "concept:product_sense",
+   "dst": "concept:prioritisation_frameworks",
+   "kind": "prerequisite_of",
+   "strength": 0.6
+  },
+  {
+   "src": "concept:requirements_elicitation",
+   "dst": "concept:process_modelling",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  },
+  {
+   "src": "concept:teamwork_and_collaboration",
+   "dst": "concept:conflict_resolution",
+   "kind": "prerequisite_of",
+   "strength": 0.5
+  }
+ ]
+}

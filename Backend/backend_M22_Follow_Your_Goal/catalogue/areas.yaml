@@ -1,0 +1,388 @@
+# =============================================================================
+#  COMPETENCY AREAS — the middle layer of every goal's graph
+#
+#  role ──weights──▶ area ──holds──▶ concept (M04's ontology) ──facets──▶ questions
+#
+#  An area is a domain an interviewer would name ("the backend part", "system
+#  design"). It is also the unit of an interview's mix: a Full Stack interview
+#  is 20% frontend, 25% backend… where each percentage is one of these.
+#
+#  `core` concepts are what the area means; `supporting` ones round it out and
+#  count half as much toward readiness and priority. Concepts come from M04 —
+#  this file adds none, and `catalogue.py` refuses to load a concept id M04
+#  does not know (the same rule M05 applies to its bank).
+#
+#  `track` is the question track (M05 round type) an interview on this area is
+#  asked under. A concept may sit in several areas; its questions are found
+#  wherever the bank holds them (M05's /v1/bank/tracks lists each track's
+#  concepts), so an area never depends on one track holding everything.
+#
+#  `slots` name the stack choices whose technologies join this area: choosing
+#  Angular adds Angular's concepts to Frontend, and only there.
+# =============================================================================
+
+areas:
+  dsa:
+    name: Data structures and algorithms
+    short: DSA
+    track: dsa_verbal
+    core: [concept:time_complexity, concept:space_complexity, concept:arrays, concept:strings, concept:hashing,
+           concept:two_pointers, concept:sliding_window, concept:linked_lists, concept:stacks, concept:queues,
+           concept:heaps, concept:sorting, concept:binary_search, concept:recursion, concept:trees,
+           concept:tree_traversals, concept:binary_search_trees, concept:graphs_representation,
+           concept:graph_traversal_bfs, concept:graph_traversal_dfs, concept:dynamic_programming, concept:greedy]
+    supporting: [concept:prefix_sums, concept:backtracking, concept:topological_sort, concept:shortest_paths,
+                 concept:union_find, concept:tries, concept:bit_manipulation, concept:amortized_analysis]
+
+  competitive_programming:
+    name: Advanced algorithms
+    short: Advanced DSA
+    track: dsa_verbal
+    core: [concept:dp_on_grids, concept:knapsack, concept:longest_increasing_subsequence, concept:edit_distance,
+           concept:dp_on_trees, concept:segment_trees, concept:fenwick_trees, concept:binary_search_on_answer,
+           concept:monotonic_stack, concept:string_matching, concept:minimum_spanning_tree,
+           concept:strongly_connected_components]
+    supporting: [concept:number_theory, concept:modular_arithmetic, concept:combinatorics,
+                 concept:divide_and_conquer, concept:interval_scheduling, concept:recurrence_relations]
+
+  oop:
+    name: Object-oriented design
+    short: OOP
+    track: oop_verbal
+    core: [concept:classes_and_objects, concept:encapsulation, concept:inheritance, concept:polymorphism,
+           concept:abstraction_and_interfaces, concept:exception_handling, concept:solid_principles,
+           concept:design_patterns]
+    supporting: [concept:memory_model_gc]
+
+  operating_systems:
+    name: Operating systems
+    short: OS
+    track: os_verbal
+    core: [concept:process_vs_thread, concept:process_scheduling, concept:concurrency_synchronisation,
+           concept:deadlocks, concept:memory_management, concept:virtual_memory, concept:paging_and_segmentation]
+    supporting: [concept:context_switching, concept:page_replacement, concept:file_systems, concept:system_calls,
+                 concept:inter_process_communication]
+
+  networking:
+    name: Computer networks
+    short: Networks
+    track: cn_verbal
+    core: [concept:osi_and_tcp_ip_model, concept:tcp_vs_udp, concept:http_and_rest, concept:dns,
+           concept:https_and_tls, concept:ip_addressing]
+    supporting: [concept:tcp_reliability, concept:sockets, concept:routing, concept:congestion_control,
+                 concept:subnetting]
+
+  databases:
+    name: Databases and SQL
+    short: Databases
+    track: dbms_verbal
+    core: [concept:relational_model, concept:sql_queries, concept:joins, concept:aggregation_and_grouping,
+           concept:normalisation, concept:indexing, concept:transactions_acid, concept:data_modelling]
+    supporting: [concept:query_optimisation, concept:isolation_levels, concept:concurrency_control,
+                 concept:nosql_vs_relational, concept:functional_dependencies]
+    slots: [database]
+
+  engineering_practice:
+    name: Engineering practice
+    short: Practice
+    track: systems_verbal
+    core: [concept:git, concept:testing_and_debugging, concept:code_quality_and_review, concept:sdlc_and_agile]
+    supporting: [concept:troubleshooting, concept:compilation_and_interpretation]
+
+  language:
+    name: Your programming language
+    short: Language
+    track: languages_verbal
+    core: []
+    slots: [language]
+
+  frontend:
+    name: Frontend engineering
+    short: Frontend
+    track: frontend_verbal
+    core: [concept:html_semantics, concept:css_layout, concept:javascript, concept:dom_and_events,
+           concept:component_architecture, concept:state_management, concept:browser_rendering,
+           concept:web_performance]
+    supporting: [concept:typescript, concept:web_storage_and_cookies, concept:web_accessibility,
+                 concept:rendering_strategies, concept:frontend_testing]
+    slots: [frontend_framework]
+
+  backend:
+    name: Backend engineering
+    short: Backend
+    track: backend_verbal
+    core: [concept:api_design, concept:authentication, concept:authorization, concept:caching_strategies,
+           concept:message_queues, concept:microservices]
+    supporting: [concept:rate_limiting, concept:graphql, concept:event_driven_architecture,
+                 concept:web_application_security]
+    slots: [backend_stack]
+
+  system_design:
+    name: System design
+    short: System design
+    track: system_design_verbal
+    core: [concept:high_level_design, concept:low_level_design, concept:scalability, concept:load_balancing,
+           concept:consistency_models, concept:availability_and_reliability, concept:database_sharding,
+           concept:database_replication]
+    supporting: [concept:distributed_systems_fundamentals, concept:fault_tolerance,
+                 concept:event_driven_architecture, concept:caching_strategies, concept:rate_limiting]
+
+  devops:
+    name: DevOps and cloud
+    short: DevOps
+    track: devops_verbal
+    core: [concept:linux_fundamentals, concept:docker, concept:ci_cd, concept:cloud_fundamentals,
+           concept:observability]
+    supporting: [concept:virtualisation_and_containers, concept:kubernetes, concept:deployment_strategies,
+                 concept:infrastructure_as_code]
+    slots: [cloud]
+
+  platform_operations:
+    name: Running systems in production
+    short: Operations
+    track: devops_verbal
+    core: [concept:kubernetes, concept:deployment_strategies, concept:infrastructure_as_code,
+           concept:observability, concept:availability_and_reliability, concept:fault_tolerance]
+    supporting: [concept:troubleshooting, concept:load_balancing, concept:cloud_security]
+
+  mobile:
+    name: Mobile development
+    short: Mobile
+    track: mobile_verbal
+    core: [concept:mobile_app_architecture, concept:api_design, concept:authentication]
+    supporting: [concept:web_storage_and_cookies, concept:frontend_testing, concept:web_performance]
+    slots: [mobile_platform]
+
+  testing:
+    name: Testing and quality
+    short: Testing
+    track: testing_verbal
+    core: [concept:test_design, concept:test_automation, concept:api_testing, concept:testing_and_debugging]
+    supporting: [concept:performance_testing, concept:selenium, concept:frontend_testing, concept:ci_cd]
+
+  security:
+    name: Security engineering
+    short: Security
+    track: security_verbal
+    core: [concept:security_fundamentals, concept:applied_cryptography, concept:web_application_security,
+           concept:secure_coding, concept:network_security_basics, concept:https_and_tls]
+    supporting: [concept:authentication, concept:authorization, concept:identity_and_access_management]
+
+  security_operations:
+    name: Security operations and offence
+    short: SecOps
+    track: security_verbal
+    core: [concept:incident_response, concept:vulnerability_assessment, concept:identity_and_access_management,
+           concept:cloud_security]
+    supporting: [concept:memory_corruption_and_exploitation, concept:linux_fundamentals,
+                 concept:observability]
+
+  offensive_security:
+    name: Offensive security
+    short: Offence
+    track: security_verbal
+    core: [concept:vulnerability_assessment, concept:memory_corruption_and_exploitation,
+           concept:web_application_security, concept:network_security_basics]
+    supporting: [concept:linux_fundamentals, concept:c_language, concept:applied_cryptography]
+
+  data_engineering:
+    name: Data engineering
+    short: Data eng.
+    track: data_eng_verbal
+    core: [concept:data_pipelines, concept:data_warehousing, concept:distributed_data_processing,
+           concept:data_quality_and_governance, concept:data_modelling]
+    supporting: [concept:stream_processing, concept:airflow, concept:kafka]
+    slots: [data_processing]
+
+  analytics:
+    name: Analytics and statistics
+    short: Analytics
+    track: analytics_verbal
+    core: [concept:descriptive_statistics, concept:exploratory_data_analysis, concept:sql_for_analytics,
+           concept:data_visualisation, concept:hypothesis_testing]
+    supporting: [concept:ab_testing, concept:product_metrics, concept:excel_analytics]
+    slots: [bi_tool]
+
+  ml:
+    name: Machine learning
+    short: ML
+    track: ml_verbal
+    core: [concept:ml_problem_framing, concept:probability_for_ml, concept:loss_functions, concept:gradient_descent,
+           concept:train_test_split, concept:overfitting, concept:bias_variance_tradeoff, concept:regularisation,
+           concept:cross_validation, concept:feature_engineering, concept:classification_metrics,
+           concept:linear_regression, concept:logistic_regression, concept:decision_trees,
+           concept:ensemble_methods]
+    supporting: [concept:linear_algebra_for_ml, concept:data_leakage, concept:regression_metrics,
+                 concept:class_imbalance, concept:hyperparameter_tuning, concept:clustering,
+                 concept:dimensionality_reduction, concept:pandas_numpy, concept:scikit_learn]
+
+  deep_learning:
+    name: Deep learning
+    short: Deep learning
+    track: dl_verbal
+    core: [concept:neural_network_basics, concept:backpropagation, concept:optimisers,
+           concept:training_deep_networks, concept:convolutional_networks, concept:embeddings,
+           concept:attention_and_transformers, concept:transfer_learning]
+    supporting: [concept:sequence_models]
+    slots: [ml_framework]
+
+  generative_ai:
+    name: LLMs and generative AI
+    short: GenAI
+    track: ai_apps_verbal
+    core: [concept:large_language_models, concept:prompt_engineering, concept:retrieval_augmented_generation,
+           concept:ai_agents, concept:llm_evaluation]
+    supporting: [concept:llm_fine_tuning, concept:llm_frameworks, concept:embeddings,
+                 concept:attention_and_transformers]
+
+  mlops:
+    name: ML in production
+    short: MLOps
+    track: ai_apps_verbal
+    core: [concept:ml_deployment_and_monitoring, concept:ml_pipelines, concept:model_optimisation,
+           concept:docker]
+    supporting: [concept:ci_cd, concept:kubernetes, concept:data_quality_and_governance,
+                 concept:observability]
+
+  computer_vision:
+    name: Computer vision
+    short: Vision
+    track: ai_apps_verbal
+    core: [concept:computer_vision, concept:opencv, concept:convolutional_networks, concept:model_optimisation]
+    supporting: [concept:transfer_learning, concept:linear_algebra_for_ml]
+
+  nlp:
+    name: Natural language processing
+    short: NLP
+    track: ai_apps_verbal
+    core: [concept:nlp_fundamentals, concept:embeddings, concept:attention_and_transformers,
+           concept:large_language_models]
+    supporting: [concept:sequence_models, concept:retrieval_augmented_generation, concept:llm_fine_tuning]
+
+  applied_ml:
+    name: Forecasting and recommendation
+    short: Applied ML
+    track: ml_verbal
+    core: [concept:time_series_forecasting, concept:recommender_systems, concept:ab_testing]
+    supporting: [concept:hypothesis_testing, concept:product_metrics]
+
+  reinforcement_learning:
+    name: Reinforcement learning
+    short: RL
+    track: ml_verbal
+    core: [concept:rl_foundations, concept:multi_armed_bandits, concept:markov_decision_processes,
+           concept:policy_and_value_iteration, concept:temporal_difference_learning, concept:q_learning_and_sarsa]
+    supporting: [concept:monte_carlo_methods, concept:n_step_bootstrapping, concept:planning_with_models]
+
+  embedded:
+    name: Embedded systems
+    short: Embedded
+    track: embedded_verbal
+    core: [concept:c_language, concept:microcontrollers, concept:rtos, concept:embedded_protocols,
+           concept:digital_electronics, concept:computer_architecture_basics]
+    supporting: [concept:memory_management, concept:concurrency_synchronisation, concept:linux_fundamentals]
+
+  hardware:
+    name: Hardware and signals
+    short: Hardware
+    track: embedded_verbal
+    core: [concept:digital_electronics, concept:fpga_and_hdl, concept:signal_processing,
+           concept:computer_architecture_basics]
+    supporting: [concept:c_language, concept:embedded_protocols]
+
+  robotics:
+    name: Robotics and control
+    short: Robotics
+    track: embedded_verbal
+    core: [concept:robotics_fundamentals, concept:control_systems, concept:linear_algebra_for_ml,
+           concept:computer_vision]
+    supporting: [concept:cpp_language, concept:python_language, concept:rtos]
+
+  systems_programming:
+    name: Systems programming and performance
+    short: Systems
+    track: systems_verbal
+    core: [concept:cpp_language, concept:memory_management, concept:caching_and_locality,
+           concept:computer_architecture_basics, concept:concurrency_synchronisation]
+    supporting: [concept:c_language, concept:compilation_and_interpretation, concept:virtual_memory,
+                 concept:sockets]
+
+  network_engineering:
+    name: Network engineering
+    short: Networking
+    track: cn_verbal
+    core: [concept:routing, concept:switching_and_vlans, concept:subnetting, concept:ip_addressing,
+           concept:tcp_reliability, concept:network_security_basics]
+    supporting: [concept:dns, concept:linux_fundamentals, concept:troubleshooting]
+
+  product:
+    name: Product thinking
+    short: Product
+    track: product_verbal
+    core: [concept:product_sense, concept:product_metrics, concept:prioritisation_frameworks,
+           concept:usability_research]
+    supporting: [concept:ux_design_fundamentals, concept:ab_testing, concept:stakeholder_communication]
+
+  business_analysis:
+    name: Business analysis
+    short: Analysis
+    track: product_verbal
+    core: [concept:requirements_elicitation, concept:process_modelling, concept:stakeholder_communication,
+           concept:project_management_basics]
+    supporting: [concept:sdlc_and_agile, concept:excel_analytics, concept:sql_for_analytics]
+
+  ux_design:
+    name: UX and interface design
+    short: UX
+    track: product_verbal
+    core: [concept:ux_design_fundamentals, concept:wireframing_and_prototyping, concept:usability_research,
+           concept:web_accessibility]
+    supporting: [concept:html_semantics, concept:css_layout, concept:component_architecture]
+
+  consulting:
+    name: Case solving and consulting
+    short: Cases
+    track: product_verbal
+    core: [concept:business_case_analysis, concept:guesstimates, concept:data_interpretation,
+           concept:stakeholder_communication]
+    supporting: [concept:product_metrics, concept:excel_analytics]
+
+  sales:
+    name: Selling and client work
+    short: Sales
+    track: product_verbal
+    core: [concept:negotiation_and_persuasion, concept:stakeholder_communication, concept:product_sense]
+    supporting: [concept:product_metrics]
+
+  writing:
+    name: Writing and content
+    short: Writing
+    track: product_verbal
+    core: [concept:writing_for_an_audience, concept:stakeholder_communication]
+    supporting: [concept:product_metrics, concept:usability_research]
+
+  support:
+    name: Support and troubleshooting
+    short: Support
+    track: systems_verbal
+    core: [concept:troubleshooting, concept:linux_fundamentals, concept:sql_queries, concept:http_and_rest,
+           concept:dns]
+    supporting: [concept:observability, concept:network_security_basics]
+
+  aptitude:
+    name: Aptitude and reasoning
+    short: Aptitude
+    track: aptitude_verbal
+    core: [concept:quantitative_aptitude, concept:logical_reasoning, concept:data_interpretation]
+    supporting: [concept:guesstimates]
+
+  behavioural:
+    name: Behavioural and HR
+    short: Behavioural
+    track: behavioural
+    core: [concept:motivation_and_role_fit, concept:ownership_and_accountability,
+           concept:teamwork_and_collaboration, concept:conflict_resolution, concept:learning_from_failure,
+           concept:project_storytelling, concept:answer_structuring]
+    supporting: [concept:leadership_and_initiative, concept:adaptability_and_learning,
+                 concept:prioritisation_under_pressure, concept:customer_focus, concept:integrity_and_ethics,
+                 concept:quantifying_impact]
