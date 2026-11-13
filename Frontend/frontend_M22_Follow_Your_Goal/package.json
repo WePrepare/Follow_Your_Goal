@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "vite --port 5222",
     "build": "vite build",
-    "preview": "vite preview --port 5222"
+    "preview": "vite preview --port 5222",
+    "test": "node --experimental-strip-types --no-warnings tests/roleSearch.test.ts"
   },
   "dependencies": {
     "@ai/core": "github:MNEMOS-PREP/Platform_Core#v0.43.1"

@@ -400,6 +400,9 @@ def summary(catalogue: Catalogue) -> dict:
                 "postings": int(evidence.get("count") or 0),
                 "companies": list(evidence.get("companies") or [])[:6],
                 "names_in_postings": list(evidence.get("names") or [])[:6],
+                # The phrases the goal reader matches postings with ("sde",
+                # "software developer"): the first-goal box suggests by them too.
+                "phrases": list(role.haveloc),
             }
         )
     return {

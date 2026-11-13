@@ -123,6 +123,9 @@ def test_the_catalogue_route_counts_stack_demand(client):
     assert len(body["roles"]) >= 60 and body["haveloc"]["postings"] == 80
     python = next(o for o in body["slots"]["language"]["options"] if o["id"] == "python")
     assert python["postings"] > 10
+    # The first-goal box suggests by the same phrases the goal reader matches.
+    sde = next(r for r in body["roles"] if r["id"] == "software_engineer")
+    assert "sde" in sde["phrases"]
     role = client.get(
         "/v1/goals/catalogue/roles/full_stack_developer?stack=frontend_framework:angular", headers=student()
     ).json()

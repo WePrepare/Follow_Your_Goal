@@ -9,8 +9,9 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { ErrorNote, Icon, PageHeader, SkeletonCards } from "@ai/core";
 
-import { stackParam, useFit, useOverview, useUnderstand } from "../lib/api";
+import { stackParam, useCatalogue, useFit, useOverview, useUnderstand } from "../lib/api";
 import type { Overview } from "../lib/types";
+import { RolePicker } from "./RolePicker";
 import { Chip, GhostButton, Panel, PrimaryButton, Ring, STATUS, when } from "./ui";
 
 const FEASIBILITY: Record<string, string> = {
@@ -61,14 +62,17 @@ export function GoalsHome() {
 function FirstGoal({ profileRole }: { profileRole?: string | null }) {
   const [text, setText] = useState(profileRole ? `I want to be a ${profileRole}` : "");
   const understand = useUnderstand();
+  const catalogue = useCatalogue();
   const navigate = useNavigate();
   const examples = ["I want to be a backend developer working with Python", "Data analyst at a product company in 4 months", "Full stack with React, 10 hours a week"];
   return (
-    <div className="mt-8 overflow-hidden rounded-3xl border border-line bg-surface">
+    // Not overflow-hidden: the role list opens below the box and must not be
+    // clipped by the card. The grid layer carries the rounding instead.
+    <div className="mt-8 rounded-3xl border border-line bg-surface">
       <div className="relative p-8 md:p-10">
         {/* The grid is a backdrop: the shell's bg-grid fades (and in dark
             mode hides) the element it is on, so it never holds content. */}
-        <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
+        <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 rounded-3xl" />
         <div className="relative">
         <p className="text-sm font-medium text-brand">Tell me in a sentence</p>
         <h2 className="mt-2 max-w-2xl text-2xl font-semibold tracking-tight text-ink md:text-3xl">What do you want to become?</h2>
@@ -84,11 +88,13 @@ function FirstGoal({ profileRole }: { profileRole?: string | null }) {
             if (text.trim()) understand.mutate(text.trim());
           }}
         >
-          <input
+          <RolePicker
+            catalogue={catalogue.data}
             value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="e.g. a backend developer using FastAPI, by March"
-            className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink outline-none focus:border-brand"
+            onChange={setText}
+            onPick={(roleId) => navigate(`/goals/new?role=${roleId}`)}
+            onSubmit={() => text.trim() && understand.mutate(text.trim())}
+            placeholder="Type a role, or press Browse to see them all"
           />
           <PrimaryButton type="submit" disabled={!text.trim() || understand.isPending}>
             {understand.isPending ? "Reading…" : "Find my role"}
