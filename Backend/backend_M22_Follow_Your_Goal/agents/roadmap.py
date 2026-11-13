@@ -317,12 +317,17 @@ def _milestones(order, by_item, graph, hours_per_week, deadline, today):  # noqa
             by_item[c].milestone = index
         current, hours = [], 0.0
 
+    # A milestone closes once it holds a chunk's worth, never before: every
+    # closed one is at least `chunk`, so there are at most planned / chunk
+    # of them — MAX_MILESTONES. Closing BEFORE an item that would overflow
+    # left milestones short and made 11 out of a 10-chunk plan (live run,
+    # 2026-11-13).
     for cid in order:
         item = by_item[cid]
-        if hours and hours + item.effort_hours > chunk:
-            close()
         current.append(cid)
         hours += item.effort_hours
         total += item.effort_hours
+        if hours >= chunk:
+            close()
     close()
     return milestones, total

@@ -160,6 +160,8 @@ export interface Overview {
   shared: { concept_id: string; name: string; goals: string[]; status: Status }[];
   shared_hours_saved: number;
   week: { hours: number; plan: { concept_id: string; name: string; hours: number; goals: string[]; status: Status; band: Band }[] };
+  /** The role named at the welcome step, while there is no active goal. */
+  profile_role?: string | null;
 }
 
 export interface Gap {
@@ -359,7 +361,11 @@ export interface Attempt {
   series: string;
   version: number;
   status: string;
-  result: { areas?: Record<string, { asked: number; held: number; partly: number; missed: number }> };
+  result: {
+    areas?: Record<string, { asked: number; held: number; partly: number; missed: number }>;
+    /** The session was left part-way; what was answered still counts. */
+    ended_early?: boolean;
+  };
   started_at: string;
   scored_at: string | null;
 }

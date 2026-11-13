@@ -18,11 +18,14 @@
   background-image: linear-gradient(135deg, var(--color-brand), color-mix(in oklch, var(--color-brand) 70%, #22c55e));
 }
 
+/* As the shell defines it (Platform_Shell theme.css): a faded backdrop. The
+   mask fades the element's content too, so it goes on an empty layer. */
 @utility bg-grid {
-  background-image: linear-gradient(var(--color-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-  background-size: 28px 28px;
-  background-position: -1px -1px;
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--color-line) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--color-line) 70%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
 }
 
 .skeleton {

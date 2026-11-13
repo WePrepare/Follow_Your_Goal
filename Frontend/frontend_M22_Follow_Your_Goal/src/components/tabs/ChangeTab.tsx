@@ -166,7 +166,7 @@ function RoleForm({ goalId, d }: { goalId: string; d: Dashboard }) {
         {roles.map((r) => (
           <button key={r.id} type="button" onClick={() => setRole(r.id)} className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-sm ${role === r.id ? "border-brand bg-brand-soft/50" : "border-line hover:border-line-strong"}`}>
             <span className="text-ink">{r.name}</span>
-            <span className="text-xs text-ink-faint">{r.postings} postings</span>
+            <span className="text-xs text-ink-faint">{r.postings} posting{r.postings === 1 ? "" : "s"}</span>
           </button>
         ))}
       </div>

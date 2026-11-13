@@ -66,14 +66,16 @@ def mastery_row(
     }
 
 
-def report(session_id: str, answers: list[tuple[str, str]], status: str = "ended") -> dict:
-    """M06 `SessionReport`, trimmed to the fields M22 reads."""
+def report(session_id: str, answers: list[tuple[str, str]], status: str = "ended", scoring: str = "scored") -> dict:
+    """M06 `SessionReport`, trimmed to the fields M22 reads. `status` per
+    question is M06's `report.STATUSES`; `scoring_status` is M13's queue
+    (`not_scored` · `queued` · `scored`), which M22 does not wait for."""
     return {
         "session_id": session_id,
         "kind": "mock",
         "mode": "mock",
         "status": status,
-        "end_reason": "complete",
+        "end_reason": "complete" if status == "ended" else "left",
         "started_at": "2026-11-10T10:00:00",
         "ended_at": "2026-11-10T10:30:00",
         "minutes_used": 28.0,
@@ -87,11 +89,48 @@ def report(session_id: str, answers: list[tuple[str, str]], status: str = "ended
                 "scored": True,
                 "concept_id": cid,
                 "status": st,
-                "scoring_status": "complete",
+                "scoring_status": scoring,
             }
             for cid, st in answers
         ],
     }
+
+
+def session_summary(session_id: str, *, goal_config_id: str | None = None, status: str = "ended") -> dict:
+    """M06 `SessionSummary`, as `/v1/interviews/by-candidate/{id}` lists it."""
+    return {
+        "id": session_id,
+        "kind": "mock",
+        "mode": "mock",
+        "status": status,
+        "requested_minutes": 30,
+        "created_at": "2026-11-10T10:00:00",
+        "started_at": "2026-11-10T10:00:05",
+        "ended_at": "2026-11-10T10:30:00" if status in ("ended", "aborted") else None,
+        "end_reason": "complete" if status == "ended" else None,
+        "goal_config_id": goal_config_id,
+    }
+
+
+#: Rovix's `NotifyIn` (M21 router.py), field for field: what it refuses with 422.
+ROVIX_REACTIONS = ("happy", "wave", "wink", "surprised", "thinking", "sad", "celebrate", "encourage")
+
+
+def rovix_refuses(body: dict) -> str | None:
+    limits = {"subject": 80, "title": 120, "body": 400, "link": 300, "key": 120, "source": 40}
+    for field in ("subject", "title"):
+        if not body.get(field):
+            return f"{field} is required"
+    for field, limit in limits.items():
+        if body.get(field) is not None and len(str(body[field])) > limit:
+            return f"{field} longer than {limit}"
+    if body.get("link") is not None and not str(body["link"]).startswith("/"):
+        return "link must start with /"
+    if body.get("level", "info") not in ("info", "success", "warning", "error"):
+        return "unknown level"
+    if body.get("reaction") is not None and body["reaction"] not in ROVIX_REACTIONS:
+        return f"unknown reaction {body['reaction']}"
+    return None
 
 
 class FakeReader:
@@ -108,6 +147,7 @@ class FakeReader:
         self.coverage: dict[str, dict] | None = None
         self.jds: dict[str, dict] = {}
         self.notified: list[dict] = []
+        self.refused: list[tuple[str, dict]] = []
         self.m04_up = True
 
     def get(self, module: str, path: str, who: Principal | None) -> Any | None:
@@ -156,7 +196,11 @@ class FakeReader:
                     index.setdefault(normalise_alias(key), c.id)
             index.update({"react": "concept:react", "dynamic programming": "concept:dynamic_programming"})
             return {"resolved": {label: index.get(normalise_alias(label)) for label in body["labels"]}}
-        if module == "M21":
+        if module == "M21" and path == "/v1/rovix/notify":
+            refused = rovix_refuses(body)
+            if refused:  # what the real Rovix answers: a 422, so the student hears nothing
+                self.refused.append((refused, body))
+                return None
             self.notified.append(body)
             return {"ok": True}
         return None
@@ -191,3 +235,5 @@ def client(reader: FakeReader):
         yield c
     router.get_reader = original
     app.dependency_overrides.clear()
+    # Every notification M22 sent must be one Rovix would take.
+    assert not reader.refused, reader.refused

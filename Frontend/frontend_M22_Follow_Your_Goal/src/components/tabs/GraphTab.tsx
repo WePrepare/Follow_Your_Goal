@@ -231,7 +231,7 @@ function NodePanel({ node: n, names, areaName }: { node: GraphNode; names: Recor
       <dl className="mt-4 space-y-2 text-xs">
         {n.because && <Row k="Why it's here" v={n.because} />}
         {n.asked_in > 0 && <Row k="In postings" v={`${n.asked_in} for this role`} />}
-        <Row k="Questions" v={n.questions ? `${n.questions} in the bank` : "none yet — the gap list asks M05 for some"} />
+        <Row k="Questions" v={n.questions ? `${n.questions} in the bank` : "none yet — it is on the list of topics that need questions written"} />
         {n.facets.length > 0 && <Row k="Asked about" v={n.facets.join(", ")} />}
         {n.prerequisites.length > 0 && <Row k="Stands on" v={n.prerequisites.map((c) => names[c] ?? c).join(", ")} />}
         {n.dependents.length > 0 && <Row k="Unlocks" v={n.dependents.map((c) => names[c] ?? c).join(", ")} />}
