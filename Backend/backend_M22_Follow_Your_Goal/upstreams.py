@@ -143,8 +143,27 @@ def resolve_labels(reader: Reader, labels: list[str]) -> dict[str, str | None]:
     return dict(resolved) if isinstance(resolved, dict) else {}
 
 
+#: Rovix's `NotifyIn` (M21 router.py): its reactions, and its field limits.
+#: Anything else is a 422 and the student never hears about the change.
+ROVIX_REACTIONS = ("happy", "wave", "wink", "surprised", "thinking", "sad", "celebrate", "encourage")
+ROVIX_LIMITS = {"title": 120, "body": 400, "link": 300, "key": 120}
+
+
+def _clip(text: str, limit: int) -> str:
+    text = " ".join(str(text).split())
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+
 def notify(
-    reader: Reader, who_id: str, *, title: str, body: str, link: str, key: str, reaction: str = "neutral"
+    reader: Reader,
+    who_id: str,
+    *,
+    title: str,
+    body: str,
+    link: str,
+    key: str,
+    reaction: str | None = None,
+    level: str = "info",
 ) -> None:
     """Tell the student through Rovix. Best effort: the plan does not wait."""
     if not config.NOTIFY_ROVIX:
@@ -152,6 +171,15 @@ def notify(
     reader.post(
         "M21",
         "/v1/rovix/notify",
-        {"subject": who_id, "title": title, "body": body, "link": link, "reaction": reaction, "key": key},
+        {
+            "subject": who_id,
+            "title": _clip(title, ROVIX_LIMITS["title"]),
+            "body": _clip(body, ROVIX_LIMITS["body"]),
+            "link": link[: ROVIX_LIMITS["link"]] if link.startswith("/") else None,
+            "reaction": reaction if reaction in ROVIX_REACTIONS else None,
+            "key": key[: ROVIX_LIMITS["key"]],
+            "level": level,
+            "source": "M22",
+        },
         None,
     )

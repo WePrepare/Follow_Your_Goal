@@ -49,7 +49,7 @@ export function GoalsHome() {
           </>
         }
       />
-      {active.length === 0 ? <FirstGoal /> : <Goals data={data} />}
+      {active.length === 0 ? <FirstGoal profileRole={data.profile_role} /> : <Goals data={data} />}
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <JobFit hasGoals={active.length > 0} />
         {data.goals.some((g) => g.status !== "active") && <Archived data={data} />}
@@ -58,16 +58,25 @@ export function GoalsHome() {
   );
 }
 
-function FirstGoal() {
-  const [text, setText] = useState("");
+function FirstGoal({ profileRole }: { profileRole?: string | null }) {
+  const [text, setText] = useState(profileRole ? `I want to be a ${profileRole}` : "");
   const understand = useUnderstand();
   const navigate = useNavigate();
   const examples = ["I want to be a backend developer working with Python", "Data analyst at a product company in 4 months", "Full stack with React, 10 hours a week"];
   return (
     <div className="mt-8 overflow-hidden rounded-3xl border border-line bg-surface">
-      <div className="bg-grid relative p-8 md:p-10">
+      <div className="relative p-8 md:p-10">
+        {/* The grid is a backdrop: the shell's bg-grid fades (and in dark
+            mode hides) the element it is on, so it never holds content. */}
+        <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
+        <div className="relative">
         <p className="text-sm font-medium text-brand">Tell me in a sentence</p>
         <h2 className="mt-2 max-w-2xl text-2xl font-semibold tracking-tight text-ink md:text-3xl">What do you want to become?</h2>
+        {profileRole && (
+          <p className="mt-2 text-sm text-ink-soft">
+            You said <span className="font-medium text-ink">{profileRole}</span> when you joined. Add a stack, a deadline or your hours, or change it.
+          </p>
+        )}
         <form
           className="mt-6 flex max-w-2xl flex-col gap-3 sm:flex-row"
           onSubmit={(e) => {
@@ -120,6 +129,7 @@ function FirstGoal() {
         <p className="mt-6 text-sm text-ink-soft">
           Or <Link to="/goals/explore" className="font-medium text-brand underline-offset-4 hover:underline">browse every role</Link> the placement portal has posted.
         </p>
+        </div>
       </div>
     </div>
   );

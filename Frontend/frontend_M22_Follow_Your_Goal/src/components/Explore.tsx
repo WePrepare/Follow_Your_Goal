@@ -70,7 +70,7 @@ export function Explore() {
         }
       >
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
-          <label className="relative block md:w-80">
+          <label className="relative block shrink-0 md:w-80">
             <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-faint"><Icon name="search" size={15} /></span>
             <input
               value={query}
@@ -147,8 +147,9 @@ function RolePanel({ roleId, mine }: { roleId: string; mine: boolean }) {
   const total = r.areas.reduce((n, a) => n + a.competencies.length, 0);
   return (
     <div className="space-y-4">
-      <section className="overflow-hidden rounded-2xl border border-line bg-surface">
-        <div className="bg-grid p-6">
+      <section className="relative overflow-hidden rounded-2xl border border-line bg-surface">
+        <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
+        <div className="relative p-6">
           <div className="text-xs font-medium text-ink-faint">{catalogue.data?.categories.find((c) => c.id === r.category)?.name ?? r.category.replace(/_/g, " ")}</div>
           <h2 className="mt-1 text-2xl font-semibold tracking-tight text-ink">{r.name}</h2>
           <p className="mt-2 max-w-2xl text-sm text-ink-soft">{r.summary}</p>

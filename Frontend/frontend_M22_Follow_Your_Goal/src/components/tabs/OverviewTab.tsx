@@ -293,7 +293,7 @@ function Sources({ d }: { d: Dashboard }) {
         ))}
       </ul>
       <p className="mt-3 text-[11px] text-ink-faint">
-        Ontology {d.graph_summary.ontology.version} ({d.graph_summary.ontology.source}) · {d.graph_summary.nodes} competencies · {d.graph_summary.postings} postings
+        Skill graph {d.graph_summary.ontology.version}{d.graph_summary.ontology.source.includes("snapshot") ? " (saved copy: the skill graph service is not answering)" : ""} · {d.graph_summary.nodes} competencies · {d.graph_summary.postings} posting{d.graph_summary.postings === 1 ? "" : "s"} for this role
       </p>
     </Panel>
   );

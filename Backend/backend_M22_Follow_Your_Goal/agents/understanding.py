@@ -18,6 +18,7 @@ is not something to interpret.
 
 from __future__ import annotations
 
+import calendar
 import json
 import logging
 import re
@@ -41,7 +42,10 @@ _MONTHS = {
 }
 _IN = re.compile(r"\bin\s+(\d{1,2})\s*(day|week|month)s?\b")
 _BY_DATE = re.compile(r"\bby\s+(20\d\d)-(\d\d)-(\d\d)\b")
-_BY_MONTH = re.compile(r"\bby\s+(" + "|".join(_MONTHS) + r")\b(?:\s+(20\d\d))?")
+#: "by March" is the first of March: a deadline read early is a plan that
+#: finishes in time, one read late is a month short. "by the end of March"
+#: (or "end of March") is its last day.
+_BY_MONTH = re.compile(r"\b(by\s+(?:the\s+)?end\s+of|end\s+of|by)\s+(" + "|".join(_MONTHS) + r")\b(?:\s+(20\d\d))?")
 _HOURS_WEEK = re.compile(r"(\d{1,2})\s*(?:hours?|hrs?|h)\s*(?:a|per|/|each)\s*week")
 _HOURS_DAY = re.compile(r"(\d{1,2})\s*(?:hours?|hrs?|h)\s*(?:a|per|/|each)\s*day")
 _LEVEL_WORDS = {
@@ -91,9 +95,9 @@ def rules(catalogue: Catalogue, text: str, today: date) -> GoalUnderstanding:
     elif m := _BY_DATE.search(lowered):
         deadline = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
     elif m := _BY_MONTH.search(lowered):
-        month = _MONTHS[m.group(1)]
-        year = int(m.group(2)) if m.group(2) else today.year + (1 if month <= today.month else 0)
-        deadline = date(year, month, 28)
+        month = _MONTHS[m.group(2)]
+        year = int(m.group(3)) if m.group(3) else today.year + (1 if month <= today.month else 0)
+        deadline = date(year, month, calendar.monthrange(year, month)[1] if "end" in m.group(1) else 1)
 
     hours = 6.0
     if m := _HOURS_WEEK.search(lowered):

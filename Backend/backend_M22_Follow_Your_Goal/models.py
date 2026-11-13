@@ -187,7 +187,7 @@ class InterviewAttempt(SQLModel, table=True):
     series: uuid.UUID = Field(index=True)
     config_version: int = 1
     session_id: str = Field(index=True, unique=True)
-    #: started · ended · scored
+    #: started · scored (answers counted) · abandoned (left before any answer)
     status: str = "started"
     #: Per area: asked / held up / partly / missed, and per concept.
     result: dict = Field(default_factory=dict, sa_column=Column(JSON))

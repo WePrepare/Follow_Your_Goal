@@ -92,6 +92,21 @@ def test_words_become_a_goal_by_rules(cat):
     assert out.read_by == "rules"
 
 
+@pytest.mark.parametrize(
+    ("words", "deadline"),
+    [
+        ("a backend developer by March", date(2027, 3, 1)),
+        ("a backend developer by the end of March", date(2027, 3, 31)),
+        ("a backend developer, end of February 2028", date(2028, 2, 29)),
+        ("a backend developer by December", date(2026, 12, 1)),
+        ("a backend developer by November", date(2027, 11, 1)),
+    ],
+)
+def test_a_month_deadline_is_read_early_unless_it_says_end(cat, words, deadline):
+    out = understanding.understand(cat, GoalRequest(text=words), today=date(2026, 11, 12))
+    assert out.deadline == deadline
+
+
 def test_an_unreadable_goal_says_so(cat):
     with pytest.raises(catalogue_module.CatalogueError, match="couldn't match"):
         understanding.understand(cat, GoalRequest(text="something with computers"), today=date(2026, 11, 12))

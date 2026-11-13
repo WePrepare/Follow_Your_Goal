@@ -326,12 +326,15 @@ def config_blueprint(
     db: SessionDep,
     reader: ReaderDep,
     request: Request,
-    minutes: int | None = Query(default=None, ge=10, le=90),
+    # M06's own bounds for a session's length (router.py MIN/MAX_MINUTES): a
+    # stricter rule here would turn a short goal interview into a 422, and
+    # M06 into planning an ordinary mixed interview instead.
+    minutes: int | None = Query(default=None, ge=2, le=90),
 ) -> dict:
     config = db.get(InterviewConfig, config_id)
-    if config is None:
+    goal = db.get(Goal, config.goal_id) if config else None
+    if config is None or goal is None:
         raise HTTPException(status_code=404, detail="No such interview configuration.")
-    goal = db.get(Goal, config.goal_id)
     who = Principal(subject=goal.candidate_id, role=Role.student, candidate_id=goal.candidate_id)
     engine = Engine(db, reader, who)
     analysis = engine.analyse(engine.spec_of(goal), goal_id=goal.id)
@@ -363,7 +366,9 @@ def job_fit(body: FitIn, engine: EngineDep, reader: ReaderDep, who: Student) -> 
             "M02", "/v1/jds/parse", {"company_name": "A company", "role_title": "The role", "raw_text": body.text}, who
         )
         if jd is None:
-            raise HTTPException(status_code=503, detail="The job-description reader (M02) isn't answering.")
+            raise HTTPException(
+                status_code=503, detail="The job-description reader isn't answering right now. Try again in a minute."
+            )
     if isinstance(jd, dict):
         for req in jd.get("requirements") or []:
             concepts.extend(req.get("concept_ids") or [])

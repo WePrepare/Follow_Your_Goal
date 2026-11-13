@@ -18,6 +18,20 @@ import { GhostButton, MixBar, Panel, PrimaryButton, areaColor, when } from "../u
 
 const TO_M06: Record<string, string> = { easier: "practice", standard: "mock", harder: "final_boss" };
 const DIFFICULTY: Record<string, string> = { easier: "Easier (hints on)", standard: "Standard", harder: "Harder" };
+/** How the mock-interview page names its modes, so the two pages agree. */
+const MODE_WORDS: Record<string, string> = {
+  practice: "a practice interview, with hints",
+  mock: "a mock interview, at the real round's pace",
+  final_boss: "a final boss interview: harder follow-ups, no hints",
+};
+
+function attemptWords(status: string, held: number, asked: number, endedEarly: boolean): string {
+  if (status === "abandoned") return "Left before any answer: nothing counted";
+  if (status !== "scored") return "Not finished yet";
+  if (asked === 0) return "Finished, but no answer was judged";
+  const early = endedEarly ? " (ended early)" : "";
+  return `${Math.round((100 * held) / asked)}% held across ${asked} question${asked === 1 ? "" : "s"}${early}`;
+}
 
 export function InterviewsTab({ goalId, start }: { goalId: string; start: string | null }) {
   const interviews = useInterviews(goalId);
@@ -98,7 +112,7 @@ function ConfigCard({ goalId, config: c, data, autoStart }: { goalId: string; co
           ) : blueprint.data ? (
             <>
               <div className="mb-2 text-xs text-ink-soft">
-                About <span className="font-semibold text-ink">{blueprint.data.questions}</span> questions in {blueprint.data.minutes} minutes, asked as M06's {blueprint.data.m06_mode.replace("_", " ")}.
+                About <span className="font-semibold text-ink">{blueprint.data.questions}</span> questions in {blueprint.data.minutes} minutes, as {MODE_WORDS[blueprint.data.m06_mode] ?? "a mock interview"}.
               </div>
               <ul className="space-y-1.5">
                 {blueprint.data.segments.map((s, i) => (
@@ -138,7 +152,7 @@ function ConfigCard({ goalId, config: c, data, autoStart }: { goalId: string; co
                 <li key={a.id} className="flex items-center gap-2">
                   <span className="text-ink-faint">v{a.version}</span>
                   <span className="text-ink">{when(a.started_at)}</span>
-                  <span className="flex-1 text-ink-soft">{a.status === "scored" ? `${Math.round((100 * held) / Math.max(1, asked))}% held across ${asked} questions` : a.status}</span>
+                  <span className="flex-1 text-ink-soft">{attemptWords(a.status, held, asked, Boolean(a.result.ended_early))}</span>
                   <Link to={`/mock/${a.session_id}/report`} className="text-brand">report</Link>
                 </li>
               );

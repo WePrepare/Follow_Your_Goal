@@ -845,17 +845,23 @@ class Engine:
 
     def _score_attempt(self, attempt: InterviewAttempt, graph: GoalGraph) -> bool:
         """Read the attempt's M06 report into per-area and per-concept counts.
-        True when it newly became scored."""
+        True when it newly became scored.
+
+        Counted from each question's `status` — the interview's own judgement,
+        which M06 fixes the moment the session ends. M13's queued scoring is
+        not waited for: M22 never reads its numbers, and a day M13 runs out of
+        model quota must not leave every goal interview uncounted.
+
+        A session that was left (`aborted` — the student closed the tab, or
+        started another before this one began) counts what was answered; one
+        with no answer at all is `abandoned` and moves nothing."""
         report = self.reader.get("M06", f"/v1/interviews/{q(attempt.session_id)}/report", self.who)
-        if not isinstance(report, dict) or report.get("status") != "ended":
+        if not isinstance(report, dict) or report.get("status") not in ("ended", "aborted"):
             return False
         areas: dict[str, dict] = {}
         concepts: dict[str, dict] = {}
-        pending = 0
         for question in report.get("questions") or []:
             status = question.get("status")
-            if question.get("scoring_status") in ("pending", "queued"):
-                pending += 1
             cid = question.get("concept_id")
             node = graph.node(cid) if cid else None
             if node is None or status is None:
@@ -869,19 +875,46 @@ class Engine:
                 row = target.setdefault(key, {"asked": 0, "held": 0, "partly": 0, "missed": 0})
                 row["asked"] += 1
                 row[bucket] += 1
-        newly = attempt.status != "scored" and not pending
+        answered = sum(r["asked"] for r in areas.values())
+        left = report.get("status") == "aborted"
+        status = "abandoned" if left and not answered else "scored"
+        newly = attempt.status != status and status == "scored"
         attempt.result = {
             "areas": areas,
             "concepts": concepts,
             "minutes_used": report.get("minutes_used"),
-            "pending": pending,
+            "ended_early": left,
+            "end_reason": report.get("end_reason"),
         }
-        attempt.status = "scored" if not pending else "ended"
+        attempt.status = status
         if newly:
             attempt.scored_at = utcnow()
         self.db.add(attempt)
         self.db.commit()
         return newly
+
+    def _adopt_sessions(self, goal: Goal) -> int:
+        """Record goal interviews M22 was not told about.
+
+        The goal page records an attempt right after M06 creates the session;
+        a session started any other way, or one whose record was lost to a
+        failed second call, would otherwise never count. M06 lists each
+        session's `goal_config_id`, so the list is the source of truth."""
+        configs = {str(c.id): c for c in self.configs(goal.id, current_only=False)}
+        if not configs:
+            return 0
+        sessions = self.reader.get("M06", f"/v1/interviews/by-candidate/{q(self.candidate)}?limit=30", self.who)
+        if not isinstance(sessions, list):
+            return 0
+        known = {a.session_id for a in self.attempts(goal.id)}
+        adopted = 0
+        for s in sessions:
+            config = configs.get(str((s or {}).get("goal_config_id") or ""))
+            if config is None or str(s.get("id")) in known or s.get("status") == "planned":
+                continue
+            self.record_attempt(goal, config, str(s["id"]))
+            adopted += 1
+        return adopted
 
     def sync(self, goal: Goal, *, force: bool = False) -> dict:
         if (
@@ -892,7 +925,8 @@ class Engine:
             return {"synced": False}
         spec = self.spec_of(goal)
         graph = kg_agent.build(self.catalogue, self.graph, profile_role(self.catalogue, spec.role_id, spec.stack))
-        scored = [a for a in self.attempts(goal.id) if a.status != "scored" and self._score_attempt(a, graph)]
+        self._adopt_sessions(goal)
+        scored = [a for a in self.attempts(goal.id) if a.status == "started" and self._score_attempt(a, graph)]
         for a in scored:
             emit(
                 self.db,
@@ -1118,7 +1152,16 @@ class Engine:
             "shared": shared[:40],
             "shared_hours_saved": round(max(0.0, saved), 1),
             "week": {"hours": weekly, "plan": sorted(planned.values(), key=lambda p: -len(p["goals"]))[:12]},
+            # The role the student named at the welcome step (M04's profile),
+            # so the first question here starts from their own answer rather
+            # than asking it again. Read only while there is no active goal.
+            "profile_role": None if active else self._profile_role(),
         }
+
+    def _profile_role(self) -> str | None:
+        body = self.reader.get("M04", f"/v1/candidates/{q(self.candidate)}/profile", self.who)
+        role = (body or {}).get("target_role") if isinstance(body, dict) else None
+        return str(role).strip() or None if role else None
 
     def context(self) -> dict:
         """The Goal Context: what every other module reads to be goal-aware."""
@@ -1332,6 +1375,13 @@ def workflow_runs(db: Session, goal_id: uuid.UUID, limit: int = 20) -> list[Work
 
 
 def notify_student(
-    reader: Reader, candidate: str, event: GoalEvent, title: str, body: str, link: str, reaction: str = "neutral"
+    reader: Reader,
+    candidate: str,
+    event: GoalEvent,
+    title: str,
+    body: str,
+    link: str,
+    reaction: str | None = None,
+    level: str = "info",
 ) -> None:
-    notify(reader, candidate, title=title, body=body, link=link, key=f"m22:{event.id}", reaction=reaction)
+    notify(reader, candidate, title=title, body=body, link=link, key=f"m22:{event.id}", reaction=reaction, level=level)
