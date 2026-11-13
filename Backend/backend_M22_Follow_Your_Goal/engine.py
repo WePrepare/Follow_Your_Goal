@@ -1203,6 +1203,7 @@ class Engine:
                     ],
                     "interview_mix": a.mix,
                     "tracks": sorted({a.graph.areas[k]["track"] for k in a.mix if k in a.graph.areas}),
+                    **self._track_view(a, open_items),
                     "default_config_id": str(default.id) if default else None,
                 }
             )
@@ -1218,6 +1219,30 @@ class Engine:
             "primary_goal_id": primary,
             "goals": out_goals,
             "focus_concepts": focus[:12],
+        }
+
+    @staticmethod
+    def _track_view(a: Analysis, open_items: list) -> dict:
+        """The goal in M05's terms (2026-11-13), for a module that plans by
+        track and does not know M22's areas — M06's mixed mock interview:
+
+        * `track_shares` — each track's share of the goal's interview (the
+          areas' shares, summed per track), largest first;
+        * `track_concepts` — per track, the goal's open competencies in it,
+          highest priority (gaps first) first, at most eight (M05's limit)."""
+        shares: dict[str, float] = {}
+        for area, share in a.mix.items():
+            track = (a.graph.areas.get(area) or {}).get("track")
+            if track:
+                shares[track] = shares.get(track, 0) + share
+        concepts: dict[str, list[str]] = {}
+        for item in open_items:
+            track = (a.graph.areas.get(item.area) or {}).get("track")
+            if track in shares and len(concepts.setdefault(track, [])) < 8:
+                concepts[track].append(item.concept_id)
+        return {
+            "track_shares": dict(sorted(shares.items(), key=lambda kv: (-kv[1], kv[0]))),
+            "track_concepts": concepts,
         }
 
     def fit(self, concept_ids: list[str], *, archetype: str | None = None, title: str = "") -> dict:
