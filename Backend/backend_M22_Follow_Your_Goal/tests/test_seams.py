@@ -8,7 +8,7 @@ about, and M06 asking for a blueprint shorter than M22's own configurations.
 
 from __future__ import annotations
 
-from .conftest import OTHER, report, session_summary, student
+from .conftest import OTHER, STUDENT, report, session_summary, student
 
 
 def _goal_and_config(client) -> tuple[str, dict]:
@@ -99,3 +99,18 @@ def test_a_student_with_no_goal_starts_from_their_welcome_answer(client, reader)
     assert first["profile_role"] == "backend developer"  # FakeReader's M04 profile
     _goal_and_config(client)
     assert client.get("/v1/goals", headers=student()).json()["profile_role"] is None
+
+
+def test_the_goal_context_speaks_in_tracks_for_m06(client):
+    """M06 plans a mixed mock interview by track and does not know M22's
+    areas: the context gives each track's share of the goal's interview and
+    the open competencies in it, gaps first, at most eight."""
+    _goal_and_config(client)
+    goal = client.get(f"/v1/goals/context/{STUDENT}", headers=student()).json()["goals"][0]
+    shares = goal["track_shares"]
+    assert sum(shares.values()) == 100
+    assert list(shares) == sorted(shares, key=lambda t: -shares[t])
+    assert set(shares) == set(goal["tracks"])
+    assert shares["backend_verbal"] == max(shares.values())  # a backend goal is mostly backend
+    for track, concepts in goal["track_concepts"].items():
+        assert track in shares and 0 < len(concepts) <= 8
