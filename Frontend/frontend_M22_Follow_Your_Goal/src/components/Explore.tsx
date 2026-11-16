@@ -12,6 +12,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { EmptyState, ErrorNote, Icon, PageHeader, SkeletonRows } from "@ai/core";
 
 import { useCatalogue, useOverview, useRole } from "../lib/api";
+import { searchRoles } from "../lib/roleSearch";
 import type { RoleSummary } from "../lib/types";
 import { Chip, MixBar, Panel, areaColor } from "./ui";
 
@@ -26,19 +27,13 @@ export function Explore() {
   const mine = useMemo(() => new Set((overview.data?.goals ?? []).filter((g) => g.status === "active").map((g) => g.role_id)), [overview.data]);
 
   const roles = useMemo(() => {
-    const all = catalogue.data?.roles ?? [];
-    const q = query.trim().toLowerCase();
-    return all
-      .filter((r) => category === "all" || r.category === category)
-      .filter(
-        (r) =>
-          !q ||
-          r.name.toLowerCase().includes(q) ||
-          r.summary.toLowerCase().includes(q) ||
-          r.names_in_postings.some((n) => n.toLowerCase().includes(q)) ||
-          r.areas.some((a) => a.name.toLowerCase().includes(q)),
-      )
-      .sort((a, b) => b.postings - a.postings || a.name.localeCompare(b.name));
+    const all = (catalogue.data?.roles ?? []).filter((r) => category === "all" || r.category === category);
+    if (!query.trim()) return [...all].sort((a, b) => b.postings - a.postings || a.name.localeCompare(b.name));
+    // The same matcher as the first-goal box: aliases, a typo, closest first.
+    const names = Object.fromEntries((catalogue.data?.categories ?? []).map((c) => [c.id, c.name]));
+    const ranked = searchRoles(query, all, names, all.length);
+    const byId = new Map(all.map((r) => [r.id, r]));
+    return ranked.map((m) => byId.get(m.role.id)!).filter(Boolean);
   }, [catalogue.data, category, query]);
 
   const set = (key: string, value: string | null) => {

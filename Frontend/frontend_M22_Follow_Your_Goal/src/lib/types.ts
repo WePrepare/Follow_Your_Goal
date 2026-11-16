@@ -32,6 +32,8 @@ export interface RoleSummary {
   postings: number;
   companies: string[];
   names_in_postings: string[];
+  /** The phrases the goal reader matches postings with ("sde", "software developer"). */
+  phrases?: string[];
 }
 
 export interface Catalogue {
