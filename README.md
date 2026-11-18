@@ -41,6 +41,33 @@ A resume claim counts 15% until an interview checks it; a "studied" mark counts
 nothing — not zero skill, just no evidence. The breakdown bar and the
 explanation lines under it always say which is which.
 
+### The roadmap answers what a student asks next (2026-11-19)
+
+From the AIE Head's review of the roadmap: *"where they stand and what more to
+be done"* — problem solving by category and level, topics weak / average /
+strong for the goal, project gaps from the GitHub analyser, a personalised
+timetable, and what first and next with times that follow the student's pace.
+The Roadmap tab now opens on a pace banner over six views
+(`GET /v1/goals/{id}/plan`, `agents/plan.py`):
+
+| View | Shows | From |
+|---|---|---|
+| What first, what next | The open competencies in prerequisite order, each with its hours and dates. The dates are drawn at the student's measured pace. | The roadmap, plus pace: the drop in the plan's remaining hours since the goal was set (`GoalVersion` snapshots), trusted more each week, the planned hours until week one ends |
+| Topics | Every competency by area: strong, average, weak, or **not yet assessed**, which is never shown as weak. Each label says what it rests on and names the student's own course that teaches it. | M04 mastery from marked answers; goal-interview held/missed; M04 coursework |
+| Problem solving | The goal's DSA patterns, ordered by what they build on, with Easy / Medium / Hard done and the next step. | M03 Codeforces solved per topic *and* difficulty (`tag_levels`, new). LeetCode gives a topic total only, so it's shown, never guessed into a level. The student's own log is labelled as theirs and never moves readiness. |
+| Projects | The goal's stack and tool technologies against what the student's analysed repositories use, and up to three-technology project ideas with what to show. | M03 `GET /v1/repos` (new). The last answer is kept (`m22_project_evidence`), because M03 holds analyses in memory. |
+| Timetable | The next two weeks on the student's days, time and session length: learning, practice, one project session, one review and a goal interview at the end of the week. Exportable as `.ics`. | The path, the patterns, the project ideas, and the goal's DSA interview share |
+| All competencies | The milestone list, as before. | The roadmap |
+
+Designed from how proven products present the same things:
+
+| Finding | Source | Decision |
+|---|---|---|
+| Patterns are learnt in an order (Arrays & Hashing → Two Pointers → Sliding Window…), tracked per topic by difficulty | [NeetCode roadmap, as described by Educative](https://www.educative.io/blog/neetcode-roadmap); [NeetCode 150 topic counts](https://github.com/aridepai17/NEETCODE-ROADMAP) | Patterns in prerequisite order from M04's graph, not a copied list. Easy/Medium/Hard per pattern. A level is done at 3 / 3 / 2 solved. |
+| Mastery levels move both ways and count only what was shown; "attempted" is not "proficient" | [Khan Academy mastery levels](https://support.khanacademy.org/hc/en-us/articles/115002552631) | Strong / average / weak come only from marked answers. A resume line, practice or a "studied" mark is "not yet assessed", with the reason. |
+| Falling behind resets the schedule for unfinished work, never completed work | [Coursera: reset deadlines](https://blog.coursera.org/improvements-to-sessions-experience-for-learners/) | Pace re-draws the dates of the work left and says what the deadline would need. Done hours stay done. |
+| Spaced and interleaved practice beat massed practice; mixing within one subject area works best | [Interleaving (BCIT)](https://libguides.bcit.ca/studyskills/interleaving); [Weinstein et al. 2018, *Cognitive Research*](https://link.springer.com/article/10.1186/s41235-017-0087-y) | The timetable alternates two prerequisite-free topics and mixes in practice evenly, so no topic takes a whole evening. A review mid-week; the goal interview last. |
+
 ### Changes are shown before they happen
 
 Changing the role, the stack or the target runs an impact analysis first:
@@ -118,6 +145,9 @@ the index so they can be added as roles).
 | GET / POST / PUT / DELETE | `/{goal_id}/interviews[/{series}]` | configurations (every edit is a new version) |
 | GET | `/{goal_id}/interviews/{config_id}/blueprint` · `/configs/{config_id}/blueprint` | what M06 plans from |
 | POST | `/{goal_id}/attempts` · `/{goal_id}/sync` | record an attempt · read new evidence now |
+| GET | `/{goal_id}/plan` | pace, what first and next, topics, problem solving, projects, timetable |
+| PUT | `/{goal_id}/schedule` · GET `/{goal_id}/schedule.ics` | the student's study days, time and session length · the timetable for a calendar |
+| POST · DELETE | `/practice` · `/practice/{id}` | the student's own problem log (easy / medium / hard, per topic) |
 | GET | `/context/{candidate_id}` | **the Goal Context** for other modules |
 | POST | `/fit` | a job description against the student's goals |
 | GET | `/question-gaps` | competencies with too few questions, for M05 |
@@ -169,6 +199,11 @@ every version and agent run. The fake upstreams copy the producers' real
 response shapes.
 
 ## Related changes in other repos
+
+- **GitHub_Analyzer (M03)**, 2026-11-19: Codeforces stats carry `tag_levels`
+  (solved per topic by Easy / Medium / Hard, from problem ratings), and
+  `GET /v1/repos` lists a student's analysed repositories with what each
+  shows (languages, frameworks, tests, CI, Dockerfile).
 
 - **Memory (M04)** — the ontology grew to 323 concepts (the goal graph);
   concepts gained `facets`, `list_aliases` and `related` edges;

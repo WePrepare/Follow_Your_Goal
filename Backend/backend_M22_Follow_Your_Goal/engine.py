@@ -20,7 +20,7 @@ from __future__ import annotations
 import time
 import uuid
 from dataclasses import dataclass, field, replace
-from datetime import date
+from datetime import date, datetime
 
 from ai_core.identity import Principal
 from ai_core.timeutil import as_utc, utcnow
@@ -33,6 +33,7 @@ from .agents import impact as impact_agent
 from .agents import interview as interview_agent
 from .agents import knowledge_graph as kg_agent
 from .agents import monitor, profiling
+from .agents import plan as plan_agent
 from .agents import roadmap as roadmap_agent
 from .agents.role_intel import RoleProfile, profile_role
 from .agents.understanding import understand
@@ -44,7 +45,10 @@ from .models import (
     GoalVersion,
     InterviewAttempt,
     InterviewConfig,
+    PracticeLog,
+    ProjectEvidence,
     RoadmapMark,
+    StudySchedule,
     WorkflowRun,
 )
 from .orchestrator import Refused, Step, Workflow, run
@@ -58,7 +62,7 @@ from .schemas import (
     Readiness,
     Roadmap,
 )
-from .upstreams import Reader, notify, q
+from .upstreams import Reader, notify, q, resolve_labels
 
 PRIORITY_WEIGHT = {1: 3.0, 2: 2.0, 3: 1.0}
 HELD = {"correct"}
@@ -105,6 +109,10 @@ class Engine:
         self.who = who
         self.candidate = who.candidate_id or who.subject
         self.today = today or utcnow().date()
+        #: The student's calendar day, for the timetable: at 01:00 in India
+        #: it is still yesterday in UTC, and tonight's sessions would be
+        #: drawn as past (2026-11-19).
+        self.local_today = today or datetime.now().astimezone().date()
         self.catalogue = catalogue_module.load()
         self.graph = ontology.load()
 
@@ -1059,6 +1067,132 @@ class Engine:
             },
             "pending_change": _pending(self.db, goal.id),
         }
+
+    # ── the plan beside the roadmap (2026-11-19, `agents/plan.py`) ──────
+
+    def schedule_of(self, goal: Goal) -> StudySchedule:
+        return self.db.get(StudySchedule, goal.id) or StudySchedule(goal_id=goal.id, candidate_id=self.candidate)
+
+    def set_schedule(self, goal: Goal, *, days: list[int], start: str, session_minutes: int) -> StudySchedule:
+        row = self.schedule_of(goal)
+        row.days, row.start, row.session_minutes = sorted(set(days)), start, session_minutes
+        row.updated_at = utcnow()
+        self.db.add(row)
+        self.db.commit()
+        return row
+
+    def practice_log(self) -> list[PracticeLog]:
+        return list(
+            self.db.exec(
+                select(PracticeLog)
+                .where(PracticeLog.candidate_id == self.candidate)
+                .order_by(col(PracticeLog.logged_at).desc())
+            ).all()
+        )
+
+    def log_practice(self, concept_id: str, difficulty: str, count: int, note: str = "") -> PracticeLog:
+        if self.graph.get(concept_id) is None:
+            raise HTTPException(status_code=404, detail="No such topic.")
+        row = PracticeLog(
+            candidate_id=self.candidate, concept_id=concept_id, difficulty=difficulty, count=count, note=note[:200]
+        )
+        self.db.add(row)
+        self.db.commit()
+        self.db.refresh(row)  # a committed row is expired: model_dump would be {}
+        return row
+
+    def remove_practice(self, entry_id: uuid.UUID) -> bool:
+        row = self.db.get(PracticeLog, entry_id)
+        if row is None or row.candidate_id != self.candidate:
+            return False
+        self.db.delete(row)
+        self.db.commit()
+        return True
+
+    def _repo_concepts(self, profile: CandidateProfile) -> list[tuple[str, set[str]]] | None:
+        """What each analysed repository shows, as concepts. M03 keeps its
+        analyses in memory, so what it said last is kept here: a restart of
+        M03 must not make a student's React project vanish."""
+        stored = self.db.get(ProjectEvidence, self.candidate)
+        repos = profile.repos
+        if repos:
+            stored = stored or ProjectEvidence(candidate_id=self.candidate)
+            stored.repos, stored.read_at = repos, utcnow()
+            self.db.add(stored)
+            self.db.commit()
+        elif stored is not None and stored.repos:
+            repos = stored.repos
+        if repos is None:
+            return None
+        labels = {r.get("repo") or r.get("id"): plan_agent.repo_labels(r) for r in repos}
+        resolved = resolve_labels(self.reader, sorted({lab for ls in labels.values() for lab in ls}))
+        return [
+            (str(repo), {c for c in (resolved.get(lab) for lab in ls) if c})
+            for repo, ls in labels.items()
+        ]
+
+    def _first_effort(self, goal: Goal) -> dict[str, float]:
+        first = self.db.exec(
+            select(GoalVersion).where(GoalVersion.goal_id == goal.id).order_by(col(GoalVersion.number))
+        ).first()
+        items = (first.roadmap or {}).get("items") or [] if first else []
+        return {i["concept_id"]: float(i.get("effort_hours") or 0) for i in items}
+
+    def plan(self, goal: Goal) -> dict:
+        """Pace, what first and next, topics, problem solving, projects and a
+        timetable — every part from the same analysis as the roadmap."""
+        self.sync(goal)
+        a = self.analyse(self.spec_of(goal), goal_id=goal.id)
+        p = plan_agent.pace(
+            a.roadmap,
+            created=goal.created_at,
+            first_effort=self._first_effort(goal),
+            hours_per_week=goal.hours_per_week,
+            deadline=goal.deadline,
+            today=self.local_today,
+        )
+        coursework = self.reader.get("M04", f"/v1/candidates/{q(self.candidate)}/coursework", self.who)
+        log = [r.model_dump(mode="json") for r in self.practice_log()]
+        problems = plan_agent.problem_solving(a.graph, a.roadmap, a.profile, log)
+        projects = plan_agent.projects(
+            a.graph, a.roadmap, a.profile, self._repo_concepts(a.profile), role_name=a.role.name
+        )
+        sched = self.schedule_of(goal)
+        timetable = plan_agent.timetable(
+            goal_id=str(goal.id),
+            steps=plan_agent.order(a.graph, a.roadmap),
+            problems=problems,
+            ideas=projects.ideas,
+            days=list(sched.days or []),
+            start=sched.start,
+            session_minutes=sched.session_minutes,
+            hours_per_week=goal.hours_per_week,
+            dsa_share=plan_agent.dsa_share(a.mix),
+            pace_note=p.note,
+            today=self.local_today,
+        )
+        names = {n.concept_id: n.name for n in a.graph.nodes}
+        return {
+            "goal_id": str(goal.id),
+            "role": a.role.name,
+            "pace": p.model_dump(mode="json"),
+            "path": [
+                s.model_dump(mode="json") for s in plan_agent.path(a.graph, a.roadmap, p, today=self.local_today)
+            ],
+            "path_total": sum(1 for i in a.roadmap.items if i.status != "demonstrated" and i.effort_hours > 0),
+            "topics": [t.model_dump(mode="json") for t in plan_agent.topics(a.graph, a.roadmap, a.profile, coursework)],
+            "courses_read": isinstance(coursework, dict) and bool(coursework.get("courses")),
+            "problem_solving": problems.model_dump(mode="json"),
+            "practice_log": [{**row, "name": names.get(row["concept_id"], row["concept_id"])} for row in log[:30]],
+            "projects": projects.model_dump(mode="json"),
+            "timetable": timetable.model_dump(mode="json"),
+            "sources": [s.model_dump(mode="json") for s in a.profile.sources],
+        }
+
+    def plan_ics(self, goal: Goal) -> str:
+        view = self.plan(goal)
+        timetable = plan_agent.Timetable.model_validate(view["timetable"])
+        return plan_agent.ics(timetable, title=goal.title, stamp=utcnow())
 
     def overview(self) -> dict:
         goals = self.goals()

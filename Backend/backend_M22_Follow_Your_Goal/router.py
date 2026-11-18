@@ -35,7 +35,7 @@ from ai_core.guard import candidate_guard, require_candidate
 from ai_core.identity import Principal, Role, principal_from_headers
 from ai_core.service import is_service, require_service
 from ai_core.timeutil import utcnow
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 from sqlmodel import Session, col, select
 
@@ -462,6 +462,34 @@ def question_gaps(request: Request, reader: ReaderDep, min_per_concept: int = Qu
 # ── one goal ───────────────────────────────────────────────────────────────
 
 
+# ── 2026-11-19: the student's practice log (problem solving) ─────────────────
+# Declared before `/{goal_id}`, which would take "practice" for a goal id. A
+# log is the student's, not a goal's: one Two Pointers problem counts for
+# every goal that needs it.
+
+
+class PracticeIn(BaseModel):
+    concept_id: str = Field(min_length=3, max_length=120)
+    difficulty: str = Field(pattern="^(easy|medium|hard)$")
+    count: int = Field(default=1, ge=1, le=50)
+    note: str = Field(default="", max_length=200)
+
+
+@router.post("/practice", status_code=201)
+def log_practice(body: PracticeIn, engine: EngineDep) -> dict:
+    """Problems solved on a topic, at a difficulty — self-reported, and
+    shown as "your log" beside what a coding profile proves."""
+    row = engine.log_practice(body.concept_id, body.difficulty, body.count, body.note)
+    return row.model_dump(mode="json")
+
+
+@router.delete("/practice/{entry_id}", status_code=204)
+def remove_practice(entry_id: uuid.UUID, engine: EngineDep) -> Response:
+    if not engine.remove_practice(entry_id):
+        raise HTTPException(status_code=404, detail="No such entry in your log.")
+    return Response(status_code=204)
+
+
 def _goal(engine: Engine, goal_id: uuid.UUID) -> Goal:
     return engine.goal(goal_id)
 
@@ -590,6 +618,45 @@ def mark_item(goal_id: uuid.UUID, concept_id: str, body: MarkIn, engine: EngineD
     engine.db.add(row)
     engine.db.commit()
     return {"concept_id": concept_id, "status": row.status, "reassess_due": row.reassess_due}
+
+
+# ── 2026-11-19: the plan beside the roadmap, and its timetable ───────────────
+
+
+@router.get("/{goal_id}/plan")
+def goal_plan(goal_id: uuid.UUID, engine: EngineDep) -> dict:
+    """Pace, what first and next, topics by strength, problem solving,
+    projects and a two-week timetable (`agents/plan.py`)."""
+    return engine.plan(_goal(engine, goal_id))
+
+
+class ScheduleIn(BaseModel):
+    #: Weekdays, 0 = Monday.
+    days: list[int] = Field(min_length=1, max_length=7)
+    start: str = Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
+    session_minutes: int = Field(ge=20, le=180)
+
+
+@router.put("/{goal_id}/schedule")
+def set_schedule(goal_id: uuid.UUID, body: ScheduleIn, engine: EngineDep) -> dict:
+    if any(d < 0 or d > 6 for d in body.days):
+        raise HTTPException(status_code=422, detail="Days are 0 (Monday) to 6 (Sunday).")
+    row = engine.set_schedule(
+        _goal(engine, goal_id), days=body.days, start=body.start, session_minutes=body.session_minutes
+    )
+    return {"days": row.days, "start": row.start, "session_minutes": row.session_minutes}
+
+
+@router.get("/{goal_id}/schedule.ics", response_class=Response)
+def schedule_ics(goal_id: uuid.UUID, engine: EngineDep) -> Response:
+    """The next two weeks of the timetable, for any calendar app. Importing
+    it again updates the events rather than doubling them."""
+    goal = _goal(engine, goal_id)
+    return Response(
+        content=engine.plan_ics(goal),
+        media_type="text/calendar",
+        headers={"Content-Disposition": 'attachment; filename="study-timetable.ics"', "Cache-Control": "no-store"},
+    )
 
 
 class ChangeIn(BaseModel):

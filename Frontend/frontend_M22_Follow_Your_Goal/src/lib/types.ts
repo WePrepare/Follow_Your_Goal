@@ -427,3 +427,153 @@ export interface Fit {
   goals: { goal_id: string; title: string; coverage: number | null; ready: number | null; same_role: boolean; to_work_on: { concept_id: string; name: string; status: string }[]; outside_goal: { concept_id: string; name: string }[] }[];
   looks_like: { role_id: string; name: string; matched: number; score: number }[];
 }
+
+/* ── 2026-11-19: the plan beside the roadmap (`GET /v1/goals/{id}/plan`) ── */
+
+export type PaceStatus = "measuring" | "ahead" | "on_pace" | "behind" | "open";
+
+export interface Pace {
+  planned_hours_per_week: number;
+  measured_hours_per_week: number | null;
+  hours_per_week: number;
+  weeks_measured: number;
+  done_hours: number;
+  remaining_hours: number;
+  projected_finish: string | null;
+  deadline: string | null;
+  weeks_late: number | null;
+  status: PaceStatus;
+  note: string;
+  needed_hours_per_week: number | null;
+}
+
+export interface PathStep {
+  concept_id: string;
+  name: string;
+  area: string;
+  area_name: string;
+  status: Status;
+  hours: number;
+  starts: string;
+  ends: string;
+  after: string[];
+  why: string;
+}
+
+export type Strength = "strong" | "average" | "weak" | "unassessed";
+
+export interface Topic {
+  concept_id: string;
+  name: string;
+  strength: Strength;
+  basis: string;
+  courses: string[];
+  current: number | null;
+  target: number;
+}
+
+export interface TopicArea {
+  area: string;
+  name: string;
+  weight: number;
+  counts: Record<Strength, number>;
+  topics: Topic[];
+}
+
+export type Difficulty = "easy" | "medium" | "hard";
+
+export interface Pattern {
+  concept_id: string;
+  name: string;
+  depth: number;
+  solved: Record<Difficulty, number>;
+  unrated: number;
+  sources: string[];
+  level: "none" | Difficulty;
+  done: Record<Difficulty, boolean>;
+  next_step: string;
+  interview: Strength;
+  after: string[];
+}
+
+export interface ProblemSolving {
+  patterns: Pattern[];
+  reached: Record<Difficulty, number>;
+  linked: boolean;
+  focus: string | null;
+  needs: Record<Difficulty, number>;
+}
+
+export interface Technology {
+  concept_id: string;
+  name: string;
+  area: string;
+  repos: string[];
+  on_resume: boolean;
+}
+
+export interface ProjectIdea {
+  title: string;
+  uses: string[];
+  concept_ids: string[];
+  build: string;
+  show: string[];
+  hours: number;
+}
+
+export interface Projects {
+  state: "ok" | "none_analysed" | "unavailable";
+  repos: string[];
+  shown: Technology[];
+  missing: Technology[];
+  ideas: ProjectIdea[];
+}
+
+export type SessionKind = "learn" | "practise" | "project" | "interview" | "review";
+
+export interface StudySession {
+  day: string;
+  start: string;
+  end: string;
+  kind: SessionKind;
+  title: string;
+  detail: string;
+  concept_id: string | null;
+  link: string | null;
+}
+
+export interface Timetable {
+  days: number[];
+  start: string;
+  session_minutes: number;
+  sessions_per_week: number;
+  hours_per_week: number;
+  plan: { day: string; weekday: string; sessions: StudySession[] }[];
+  mix: Partial<Record<SessionKind, number>>;
+  note: string;
+}
+
+export interface PracticeEntry {
+  id: string;
+  concept_id: string;
+  name: string;
+  difficulty: Difficulty;
+  count: number;
+  note: string;
+  logged_at: string;
+}
+
+export interface Plan {
+  goal_id: string;
+  role: string;
+  pace: Pace;
+  path: PathStep[];
+  path_total: number;
+  topics: TopicArea[];
+  courses_read: boolean;
+  problem_solving: ProblemSolving;
+  practice_log: PracticeEntry[];
+  projects: Projects;
+  timetable: Timetable;
+  sources: { module: string; name: string; ok: boolean; note: string }[];
+}

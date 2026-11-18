@@ -15,6 +15,7 @@ import type {
   History,
   Interviews,
   Overview,
+  Plan,
   Preview,
   Proposal,
   RoleDetail,
@@ -95,6 +96,43 @@ export function useDashboard(id: string) {
 
 export function useRoadmap(id: string) {
   return useQuery({ queryKey: goalKeys.part(id, "roadmap"), queryFn: () => api.get<Roadmap>(`${G}/${id}/roadmap`), staleTime: 15_000 });
+}
+
+/** The plan beside the roadmap (2026-11-19): pace, what first and next,
+ *  topics, problem solving, projects and the timetable. */
+export function usePlan(id: string) {
+  return useQuery({ queryKey: goalKeys.part(id, "plan"), queryFn: () => api.get<Plan>(`${G}/${id}/plan`), staleTime: 15_000 });
+}
+
+export function useSaveSchedule(id: string) {
+  return useGoalMutation(id, (body: { days: number[]; start: string; session_minutes: number }) =>
+    api.put<unknown>(`${G}/${id}/schedule`, body),
+  );
+}
+
+/** A practice log entry is the student's, not the goal's; the goal's plan is
+ *  what shows it, so that is what refreshes. */
+export function useLogPractice(id: string) {
+  return useGoalMutation(id, (body: { concept_id: string; difficulty: string; count: number }) =>
+    api.post<unknown>(`${G}/practice`, body),
+  );
+}
+
+export function useRemovePractice(id: string) {
+  return useGoalMutation(id, (entry: string) => api.del<unknown>(`${G}/practice/${entry}`));
+}
+
+/** The timetable as a calendar file — fetched with identity, saved by name. */
+export async function downloadTimetable(id: string): Promise<void> {
+  const blob = await api.getBlob(`${G}/${id}/schedule.ics`);
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "study-timetable.ics";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
 export function useGraph(id: string) {
