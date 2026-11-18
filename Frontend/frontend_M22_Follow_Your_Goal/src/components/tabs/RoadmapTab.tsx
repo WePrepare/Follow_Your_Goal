@@ -1,19 +1,87 @@
 /**
- * The roadmap: milestones in order, each competency with where it stands, why
- * it is here, what it waits on, and what changed since the last version.
+ * The roadmap. Since 2026-11-19 (the AIE Head's review) it opens on the plan:
+ * a pace banner over six views — what first and next, topics by strength,
+ * problem solving by pattern and difficulty, projects against the goal's
+ * stack, a timetable, and every competency (below, as it was). The view is
+ * in the URL (`?view=`), so a timetable session links to its own.
+ *
+ * All competencies: milestones in order, each competency with where it stands,
+ * why it is here, what it waits on, and what changed since the last version.
  *
  * A student can mark one as being studied or studied; that never counts as
  * shown. A "studied" mark asks for a short recheck in an interview after
  * three days, which is what turns it into evidence.
  */
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
-import { ErrorNote, Icon, SkeletonRows } from "@ai/core";
+import { ErrorNote, Icon, SkeletonRows, type IconName } from "@ai/core";
 
-import { useMark, useRoadmap } from "../../lib/api";
+import { useMark, usePlan, useRoadmap } from "../../lib/api";
 import type { RoadmapItem, Status } from "../../lib/types";
 import { BandPill, Chip, Meter, Panel, STATUS, StatusPill, areaColor, when } from "../ui";
+import { PaceBanner, PathView, ProblemsView, ProjectsView, TimetableView, TopicsView } from "./PlanViews";
+
+const VIEWS: { id: string; label: string; icon: IconName }[] = [
+  { id: "path", label: "What first, what next", icon: "compass" },
+  { id: "topics", label: "Topics", icon: "layers" },
+  { id: "problems", label: "Problem solving", icon: "code" },
+  { id: "projects", label: "Projects", icon: "gitBranch" },
+  { id: "timetable", label: "Timetable", icon: "calendar" },
+  { id: "all", label: "All competencies", icon: "listChecks" },
+];
+
+export function RoadmapTab({ goalId }: { goalId: string }) {
+  const [params, setParams] = useSearchParams();
+  const raw = params.get("view") ?? "path";
+  const view = VIEWS.some((v) => v.id === raw) ? raw : "path";
+  const plan = usePlan(goalId);
+  const roadmap = useRoadmap(goalId);
+  const areaIds = Object.keys(roadmap.data?.areas ?? {});
+  const areaIndex = (area: string) => areaIds.indexOf(area);
+  const show = (id: string) => {
+    const next = new URLSearchParams(params);
+    next.set("view", id);
+    setParams(next);
+  };
+
+  return (
+    <div className="space-y-5">
+      {plan.data && <PaceBanner pace={plan.data.pace} />}
+      <div className="flex flex-wrap gap-1 rounded-xl border border-line bg-surface-sunken p-1" role="tablist" aria-label="Roadmap views">
+        {VIEWS.map((v) => (
+          <button
+            key={v.id}
+            type="button"
+            role="tab"
+            aria-selected={view === v.id}
+            onClick={() => show(v.id)}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition ${
+              view === v.id ? "bg-surface font-semibold text-ink shadow-sm" : "text-ink-soft hover:text-ink"
+            }`}
+          >
+            <Icon name={v.icon} size={14} /> {v.label}
+          </button>
+        ))}
+      </div>
+      {view === "all" ? (
+        <AllCompetencies goalId={goalId} />
+      ) : plan.isLoading ? (
+        <SkeletonRows label="Working out your plan" rows={6} />
+      ) : plan.error ? (
+        <ErrorNote message={(plan.error as Error).message} onRetry={() => plan.refetch()} />
+      ) : (
+        <>
+          {view === "path" && <PathView plan={plan.data!} areaIndex={areaIndex} onAll={() => show("all")} />}
+          {view === "topics" && <TopicsView plan={plan.data!} areaIndex={areaIndex} />}
+          {view === "problems" && <ProblemsView goalId={goalId} plan={plan.data!} />}
+          {view === "projects" && <ProjectsView plan={plan.data!} />}
+          {view === "timetable" && <TimetableView goalId={goalId} plan={plan.data!} />}
+        </>
+      )}
+    </div>
+  );
+}
 
 const FILTERS: { id: "open" | "all" | Status; label: string }[] = [
   { id: "open", label: "Open" },
@@ -25,7 +93,7 @@ const FILTERS: { id: "open" | "all" | Status; label: string }[] = [
   { id: "all", label: "All" },
 ];
 
-export function RoadmapTab({ goalId }: { goalId: string }) {
+function AllCompetencies({ goalId }: { goalId: string }) {
   const roadmap = useRoadmap(goalId);
   const mark = useMark(goalId);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("open");

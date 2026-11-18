@@ -208,3 +208,52 @@ class RoadmapMark(SQLModel, table=True):
     note: str = ""
     updated_at: datetime = Field(default_factory=utcnow)
     reassess_due: date | None = None
+
+
+# ── 2026-11-19: the plan beside the roadmap (`agents/plan.py`) ───────────────
+
+
+class PracticeLog(SQLModel, table=True):
+    """Problems the STUDENT says they solved on a topic, at a difficulty.
+
+    Self-reported, and shown as such — "your log" — beside what a coding
+    profile proves (M03). It moves the problem-solving ladder, never mastery:
+    proficiency is still only what marked answers show (M04)."""
+
+    __tablename__ = "m22_practice_log"
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    candidate_id: str = Field(index=True)
+    concept_id: str = Field(index=True)
+    #: easy · medium · hard
+    difficulty: str = "medium"
+    count: int = 1
+    note: str = ""
+    logged_at: datetime = Field(default_factory=utcnow)
+
+
+class StudySchedule(SQLModel, table=True):
+    """When the student can study for a goal: the timetable is built into it."""
+
+    __tablename__ = "m22_study_schedules"
+
+    goal_id: uuid.UUID = Field(primary_key=True)
+    candidate_id: str = Field(index=True)
+    #: Weekdays, 0 = Monday.
+    days: list = Field(default_factory=lambda: [0, 1, 2, 3, 4, 5], sa_column=Column(JSON))
+    #: "HH:MM", local time.
+    start: str = "19:00"
+    session_minutes: int = 60
+    updated_at: datetime = Field(default_factory=utcnow)
+
+
+class ProjectEvidence(SQLModel, table=True):
+    """The student's analysed repositories as M03 last described them. M03
+    keeps its analyses in memory; this is so a project gap does not reappear
+    every time it restarts."""
+
+    __tablename__ = "m22_project_evidence"
+
+    candidate_id: str = Field(primary_key=True)
+    repos: list = Field(default_factory=list, sa_column=Column(JSON))
+    read_at: datetime = Field(default_factory=utcnow)

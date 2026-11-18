@@ -137,6 +137,10 @@ class Evidence(BaseModel):
     #: From this goal's interviews: answers that held up / fell short.
     held: int = 0
     missed: int = 0
+    #: Problems solved on this topic, per platform: `{"codeforces": {"solved",
+    #: "easy", "medium", "hard"}, "leetcode": {"solved"}}` — difficulty only
+    #: where the platform gives it per topic (2026-11-19).
+    solved: dict[str, dict[str, int]] = Field(default_factory=dict)
     #: theta, oldest and newest, when M04's trajectory has 3+ points.
     trend: float | None = None
 
@@ -155,6 +159,9 @@ class CandidateProfile(BaseModel):
     #: Answers recorded in the last 28 days, per concept (alignment, time).
     recent_answers: dict[str, int] = Field(default_factory=dict)
     sessions: list[dict] = Field(default_factory=list)
+    #: The student's analysed repositories and what each shows (M03), or None
+    #: when M03 did not answer — not "no repositories" (2026-11-19).
+    repos: list[dict] | None = None
     gathered_at: datetime | None = None
 
 

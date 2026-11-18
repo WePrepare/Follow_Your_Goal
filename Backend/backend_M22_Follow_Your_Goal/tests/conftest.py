@@ -141,6 +141,10 @@ class FakeReader:
         self.trajectory: list[dict] = []
         self.resumes: list[dict] | None = []
         self.coding: dict | None = {"profiles": []}
+        #: M03 `GET /v1/repos` (2026-11-19): `{"repos": [...]}`, unwrapped as M03 sends it.
+        self.repos: list[dict] | None = []
+        #: M04 `GET /v1/candidates/{id}/coursework`: `curricula.coursework`'s shape.
+        self.coursework: dict | None = None
         self.sessions: list[dict] = []
         self.reports: dict[str, dict] = {}
         self.tracks: dict[str, list[str]] | None = None
@@ -165,10 +169,14 @@ class FakeReader:
                 return {"candidate_id": STUDENT, "ontology_version": "1.0", "series": self.trajectory}
             if path.endswith("/profile"):
                 return {"target_role": "backend developer"}
+            if path.endswith("/coursework"):
+                return self.coursework
         if module == "M01" and path.startswith("/v1/resumes/candidate/"):
             return self.resumes
         if module == "M03" and path == "/v1/coding-profiles":
             return None if self.coding is None else {"ok": True, "data": self.coding}
+        if module == "M03" and path == "/v1/repos":
+            return None if self.repos is None else {"repos": self.repos}
         if module == "M06":
             if "/by-candidate/" in path:
                 return self.sessions

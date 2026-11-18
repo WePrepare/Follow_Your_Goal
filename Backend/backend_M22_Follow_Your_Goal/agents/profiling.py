@@ -156,8 +156,17 @@ def gather(
     profiles = unwrap(reader.get("M03", "/v1/coding-profiles", who))
     if isinstance(profiles, dict):
         tag_counts: dict[str, list[tuple[str, int]]] = {}
+        # 2026-11-19: per topic AND difficulty where the platform says it
+        # (Codeforces, by problem rating — M03 `tag_levels`); LeetCode gives a
+        # topic's count but not its difficulty, and is kept as a total only.
+        tag_levels: dict[str, list[tuple[str, dict[str, int]]]] = {}
         for p in profiles.get("profiles") or []:
             stats = p.get("stats") or {}
+            platform = str(p.get("platform"))
+            for row in stats.get("tag_levels") or []:
+                if isinstance(row, dict) and row.get("tag"):
+                    levels = {k: int(row.get(k) or 0) for k in ("solved", "easy", "medium", "hard")}
+                    tag_levels.setdefault(str(row["tag"]), []).append((platform, levels))
             for key in ("topic_counts", "tag_counts"):
                 raw = stats.get(key) or {}
                 pairs = (
@@ -167,11 +176,22 @@ def gather(
                 )
                 for tag, count in pairs:
                     if tag and count:
-                        tag_counts.setdefault(str(tag), []).append((str(p.get("platform")), int(count)))
-        for tag, concept in resolve_labels(reader, list(tag_counts)).items():
+                        tag_counts.setdefault(str(tag), []).append((platform, int(count)))
+        resolved = resolve_labels(reader, sorted(set(tag_counts) | set(tag_levels)))
+        for tag, concept in resolved.items():
             if concept in evidence:
                 for platform, count in tag_counts.get(tag, []):
                     evidence[concept].practice.append(f"{count} problems tagged “{tag}” on {platform.title()}")
+                solved = evidence[concept].solved
+                levelled = {platform for platform, _ in tag_levels.get(tag, [])}
+                for platform, levels in tag_levels.get(tag, []):
+                    row = solved.setdefault(platform, {"solved": 0, "easy": 0, "medium": 0, "hard": 0})
+                    for k, v in levels.items():
+                        row[k] += v
+                for platform, count in tag_counts.get(tag, []):
+                    if platform not in levelled:
+                        row = solved.setdefault(platform, {"solved": 0})
+                        row["solved"] += count
         sources.append(
             SourceStatus(
                 module="M03",
@@ -186,6 +206,17 @@ def gather(
                 module="M03", name="Coding profiles", ok=False, note="Coding-profile practice can't be read right now."
             )
         )
+
+    # ── projects: M03 repository analysis (2026-11-19) ──────────────────
+    # What each analysed repository SHOWS — languages, frameworks, tests, CI,
+    # a Dockerfile — for the goal's project gaps. None when M03 did not
+    # answer, so the plan can fall back to what it read last time.
+    body = unwrap(reader.get("M03", "/v1/repos", who))
+    repos = (
+        [r for r in body.get("repos") or [] if isinstance(r, dict) and r.get("status") == "ready"]
+        if isinstance(body, dict)
+        else None
+    )
 
     # ── assessments: M06 ─────────────────────────────────────────────────
     sessions = reader.get("M06", f"/v1/interviews/by-candidate/{cid}?limit=80", who)
@@ -209,5 +240,6 @@ def gather(
         sources=sources,
         recent_answers=recent,
         sessions=sessions if isinstance(sessions, list) else [],
+        repos=repos,
         gathered_at=now,
     )
