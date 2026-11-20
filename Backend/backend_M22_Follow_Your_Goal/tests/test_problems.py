@@ -170,3 +170,33 @@ def test_a_practise_session_names_the_first_suggested_problem(has_problem):
     details = [s.detail for d in tt.plan for s in d.sessions if s.kind == "practise"]
     assert details
     assert all(("Two Sum" in d) is has_problem for d in details)
+
+
+# ── the re-check job ─────────────────────────────────────────────────────────
+
+from backend_M22_Follow_Your_Goal.jobs import verify_problems  # noqa: E402
+
+
+def _entry(pid: str, title: str, difficulty: str) -> problems.ProblemEntry:
+    return problems.ProblemEntry(
+        id=pid, title=title, url=f"https://leetcode.com/problems/{pid}/", pattern="concept:hashing", difficulty=difficulty
+    )
+
+
+def test_verify_reports_a_wrong_difficulty_and_a_missing_slug():
+    found = verify_problems.verify(
+        [_entry("two-sum", "Two Sum", "easy"), _entry("nope", "Nope", "easy")],
+        {"two-sum": ("Two Sum", "medium")},
+    )
+    assert len(found) == 2
+    assert any("two-sum" in m and "difficulty" in m for m in found)
+    assert any("nope" in m and "not found" in m for m in found)
+
+
+def test_verify_reports_a_wrong_title():
+    found = verify_problems.verify([_entry("two-sum", "Sum of Two", "easy")], {"two-sum": ("Two Sum", "easy")})
+    assert len(found) == 1 and "title" in found[0]
+
+
+def test_verify_is_quiet_when_everything_matches():
+    assert verify_problems.verify([_entry("two-sum", "Two Sum", "easy")], {"two-sum": ("Two Sum", "easy")}) == []
