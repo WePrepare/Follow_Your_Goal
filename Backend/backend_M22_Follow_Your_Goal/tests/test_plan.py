@@ -261,11 +261,21 @@ def test_the_timetable_uses_the_students_days_time_and_length(client):
 
 
 def test_the_week_is_interleaved_with_a_goal_interview_last():
-    kinds = plan_agent._week_kinds(10, problems=0.3, project=True, practise=True)
+    kinds = plan_agent._week_kinds(10, problems=0.3, practise=True)
     assert len(kinds) == 10 and kinds[-1] == "interview"
-    assert kinds.count("project") == 1 and kinds.count("review") == 1
+    assert "project" not in kinds and kinds.count("review") == 1
     assert "practise" in kinds
     assert all(not (a == b == "practise") for a, b in zip(kinds, kinds[1:], strict=False)), "spread, not bunched"
+
+
+def test_the_week_has_no_slot_reserved_for_projects():
+    assert plan_agent._week_kinds(4, problems=0.0, practise=False) == ["learn", "learn", "learn", "interview"]
+
+
+def test_the_timetable_never_schedules_a_project_session(client):
+    gid = create(client, hours_per_week=8)
+    tt = plan(client, gid)["timetable"]
+    assert "project" not in {s["kind"] for d in tt["plan"] for s in d["sessions"]}
 
 
 def test_the_calendar_file_is_stable_so_a_second_import_updates(client):

@@ -1162,7 +1162,6 @@ class Engine:
             goal_id=str(goal.id),
             steps=plan_agent.order(a.graph, a.roadmap),
             problems=problems,
-            ideas=projects.ideas,
             days=list(sched.days or []),
             start=sched.start,
             session_minutes=sched.session_minutes,
