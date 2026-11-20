@@ -419,6 +419,16 @@ function PracticeLog({ goalId, entries }: { goalId: string; entries: PracticeEnt
 
 /* ── projects: the GitHub analyser against the goal ──────────────────────── */
 
+/** What a missing technology needs, in the student's words. */
+const LEARN_STATUS: Record<string, string> = {
+  not_started: "not started",
+  in_progress: "in progress",
+  studied: "studied, not yet checked",
+  gap: "a gap",
+  claimed: "on your resume, not checked",
+  demonstrated: "demonstrated",
+};
+
 export function ProjectsView({ plan }: { plan: Plan }) {
   const pr = plan.projects;
   return (
@@ -435,29 +445,30 @@ export function ProjectsView({ plan }: { plan: Plan }) {
             <Link to="/github" className="font-semibold">GitHub projects →</Link>
           </div>
         )}
-        {pr.ideas.length > 0 && (
-          <Panel title="Projects that would close the gap">
-            <div className="grid gap-3 lg:grid-cols-2">
-              {pr.ideas.map((idea) => (
-                <article key={idea.title} className="flex flex-col rounded-xl border border-line p-4">
-                  <h3 className="text-sm font-semibold text-ink">{idea.title}</h3>
-                  <div className="mt-2 flex flex-wrap gap-1">
-                    {idea.uses.map((u) => (
-                      <span key={u} className="rounded-md border border-brand-line bg-brand-soft px-1.5 py-0.5 text-[11px] font-medium text-brand">{u}</span>
-                    ))}
-                  </div>
-                  <p className="mt-2 text-xs text-ink-soft">{idea.build}</p>
-                  <ul className="mt-2 space-y-1 text-xs text-ink-soft">
-                    {idea.show.map((s) => (
-                      <li key={s} className="flex gap-1.5">
-                        <Icon name="check" size={12} className="mt-0.5 shrink-0 text-confirmed" /> {s}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-auto pt-3 text-[11px] text-ink-faint">about {idea.hours} h of the plan's work</div>
-                </article>
-              ))}
-            </div>
+        {pr.state === "ok" && (
+          <Panel title="What to learn">
+            <p className="text-sm text-ink">
+              Your analysed repositories show {pr.summary.shown} of {pr.summary.total} technologies this {plan.role} goal needs.
+              {pr.summary.missing.length > 0 && (
+                <span className="text-ink-soft">
+                  {" "}Not shown yet: {pr.summary.missing.join(", ")}. About {pr.summary.hours} h of learning.
+                </span>
+              )}
+            </p>
+            {pr.missing.length > 0 && (
+              <ul className="mt-3 divide-y divide-line text-sm">
+                {pr.missing.map((t) => (
+                  <li key={t.concept_id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+                    <span className="min-w-0 flex-1 font-medium text-ink">{t.name}</span>
+                    <span className="text-xs text-ink-soft">{LEARN_STATUS[t.status] ?? "not started"}</span>
+                    <span className="text-xs tabular-nums text-ink-faint">about {t.hours} h</span>
+                    <Link to={`/goals/${plan.goal_id}?tab=roadmap&view=path`} className="text-xs font-semibold">
+                      In the roadmap →
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </Panel>
         )}
       </div>
@@ -483,7 +494,7 @@ export function ProjectsView({ plan }: { plan: Plan }) {
               )}
             </div>
             <div>
-              <div className="text-xs font-medium text-ink-faint">Not in any project yet</div>
+              <div className="text-xs font-medium text-ink-faint">Not shown in your analysed repositories</div>
               <ul className="mt-1 space-y-1">
                 {pr.missing.map((t) => (
                   <li key={t.concept_id} className="flex items-start gap-2">
@@ -508,11 +519,10 @@ export function ProjectsView({ plan }: { plan: Plan }) {
 const KIND: Record<SessionKind, { label: string; hue: number }> = {
   learn: { label: "Learn", hue: 160 },
   practise: { label: "Practise", hue: 250 },
-  project: { label: "Project", hue: 40 },
   interview: { label: "Goal interview", hue: 310 },
   review: { label: "Review", hue: 200 },
 };
-const kindColour = (k: SessionKind, alpha = 1) => `oklch(0.62 0.13 ${KIND[k].hue} / ${alpha})`;
+const kindColour = (k: SessionKind, alpha = 1) => `oklch(0.62 0.13 ${(KIND[k] ?? KIND.learn).hue} / ${alpha})`;
 const DAY_LETTERS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 export function TimetableView({ goalId, plan }: { goalId: string; plan: Plan }) {
@@ -647,7 +657,7 @@ function SessionCard({ s }: { s: StudySession }) {
         <span>
           {s.start}–{s.end}
         </span>
-        <span>{KIND[s.kind].label}</span>
+        <span>{(KIND[s.kind] ?? KIND.learn).label}</span>
       </div>
       <div className="text-sm font-medium text-ink">{s.title}</div>
       {s.detail && <div className="text-[11px] leading-snug text-ink-soft">{s.detail}</div>}

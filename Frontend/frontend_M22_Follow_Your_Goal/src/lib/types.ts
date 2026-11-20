@@ -510,14 +510,16 @@ export interface Technology {
   area: string;
   repos: string[];
   on_resume: boolean;
+  /** The roadmap item's status: demonstrated · in_progress · gap · claimed · studied · not_started. */
+  status: string;
+  /** The roadmap item's effort in hours. */
+  hours: number;
 }
 
-export interface ProjectIdea {
-  title: string;
-  uses: string[];
-  concept_ids: string[];
-  build: string;
-  show: string[];
+export interface GapSummary {
+  shown: number;
+  total: number;
+  missing: string[];
   hours: number;
 }
 
@@ -526,10 +528,10 @@ export interface Projects {
   repos: string[];
   shown: Technology[];
   missing: Technology[];
-  ideas: ProjectIdea[];
+  summary: GapSummary;
 }
 
-export type SessionKind = "learn" | "practise" | "project" | "interview" | "review";
+export type SessionKind = "learn" | "practise" | "interview" | "review";
 
 export interface StudySession {
   day: string;
