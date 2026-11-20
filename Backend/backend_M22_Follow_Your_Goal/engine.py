@@ -1182,7 +1182,9 @@ class Engine:
         )
         coursework = self.reader.get("M04", f"/v1/candidates/{q(self.candidate)}/coursework", self.who)
         log = [r.model_dump(mode="json") for r in self.practice_log()]
-        problems = plan_agent.problem_solving(a.graph, a.roadmap, a.profile, log)
+        solving = plan_agent.problem_solving(
+            a.graph, a.roadmap, a.profile, log, bank=problems.load(), ticked=frozenset(self.ticked_problems())
+        )
         repo_concepts, readable = self._repo_concepts(a.profile)
         projects = plan_agent.projects(
             a.graph, a.roadmap, a.profile, repo_concepts, role_name=a.role.name, readable=readable
@@ -1191,7 +1193,7 @@ class Engine:
         timetable = plan_agent.timetable(
             goal_id=str(goal.id),
             steps=plan_agent.order(a.graph, a.roadmap),
-            problems=problems,
+            problems=solving,
             days=list(sched.days or []),
             start=sched.start,
             session_minutes=sched.session_minutes,
@@ -1211,7 +1213,7 @@ class Engine:
             "path_total": sum(1 for i in a.roadmap.items if i.status != "demonstrated" and i.effort_hours > 0),
             "topics": [t.model_dump(mode="json") for t in plan_agent.topics(a.graph, a.roadmap, a.profile, coursework)],
             "courses_read": isinstance(coursework, dict) and bool(coursework.get("courses")),
-            "problem_solving": problems.model_dump(mode="json"),
+            "problem_solving": solving.model_dump(mode="json"),
             "practice_log": [{**row, "name": names.get(row["concept_id"], row["concept_id"])} for row in log[:30]],
             "projects": projects.model_dump(mode="json"),
             "timetable": timetable.model_dump(mode="json"),

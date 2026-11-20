@@ -32,11 +32,13 @@ from __future__ import annotations
 
 import hashlib
 import math
+from collections.abc import Sequence
 from datetime import date, datetime, timedelta
 from typing import Any
 
 from pydantic import BaseModel, Field
 
+from ..problems import ProblemEntry
 from ..schemas import CandidateProfile, Evidence, GoalGraph, Roadmap, RoadmapItem
 from .roadmap import WEAK_P, _topo
 
@@ -308,6 +310,16 @@ LEVELS = ("easy", "medium", "hard")
 LEVEL_NEEDS = {"easy": 3, "medium": 3, "hard": 2}
 
 
+class ProblemRef(BaseModel):
+    """A problem from the curated list (catalogue/problems.yaml): title and link."""
+
+    id: str
+    title: str
+    url: str
+    difficulty: str
+    pattern: str
+
+
 class Pattern(BaseModel):
     concept_id: str
     name: str
@@ -326,6 +338,9 @@ class Pattern(BaseModel):
     #: The interview label for the same topic (strong · average · weak · unassessed).
     interview: str
     after: list[str] = Field(default_factory=list)
+    #: Up to three unticked problems at the first level not yet done; empty when
+    #: the list has none left, and `next_step` then says what to do in words.
+    next_problems: list[ProblemRef] = Field(default_factory=list)
 
 
 class ProblemSolving(BaseModel):
@@ -336,6 +351,18 @@ class ProblemSolving(BaseModel):
     #: The first pattern not yet done, in prerequisite order.
     focus: str | None
     needs: dict[str, int] = Field(default_factory=lambda: dict(LEVEL_NEEDS))
+    #: Every problem from the curated list the student ticked, in list order.
+    ticked: list[ProblemRef] = Field(default_factory=list)
+
+
+#: How many problems to name at a time.
+NEXT_PROBLEMS = 3
+
+
+def _ref(entry: ProblemEntry) -> ProblemRef:
+    return ProblemRef(
+        id=entry.id, title=entry.title, url=entry.url, difficulty=entry.difficulty, pattern=entry.pattern
+    )
 
 
 def problem_solving(
@@ -343,6 +370,9 @@ def problem_solving(
     roadmap: Roadmap,
     profile: CandidateProfile,
     log: list[dict] | None = None,
+    *,
+    bank: Sequence[ProblemEntry] = (),
+    ticked: frozenset[str] = frozenset(),
 ) -> ProblemSolving:
     # Foundations (control flow, functions) are what patterns build on, not
     # patterns: "solve three Easy Control Flow problems" asks nothing.
@@ -355,6 +385,10 @@ def problem_solving(
         if row.get("concept_id") in ids and row.get("difficulty") in LEVELS:
             bucket = logged.setdefault(row["concept_id"], dict.fromkeys(LEVELS, 0))
             bucket[row["difficulty"]] += int(row.get("count") or 0)
+    by_pattern: dict[str, list[ProblemEntry]] = {}
+    for entry in bank:
+        if entry.pattern in ids:  # a problem for a pattern this goal does not have is ignored
+            by_pattern.setdefault(entry.pattern, []).append(entry)
     sequence = _topo(graph, ids, key=lambda c: (by_id[c].depth, by_id[c].name))
     patterns: list[Pattern] = []
     linked = False
@@ -379,6 +413,12 @@ def problem_solving(
             for k in LEVELS:
                 solved[k] += logged[cid][k]
             sources.append(f"Your log: {sum(logged[cid].values())}")
+        listed = by_pattern.get(cid, [])
+        mine = [entry for entry in listed if entry.id in ticked]
+        for entry in mine:
+            solved[entry.difficulty] += 1
+        if mine:
+            sources.append(f"Your ticks: {len(mine)}")
         done = {k: solved[k] >= LEVEL_NEEDS[k] for k in LEVELS}
         level = next((k for k in reversed(LEVELS) if done[k]), "none")
         missing = next((k for k in LEVELS if not done[k]), None)
@@ -387,6 +427,11 @@ def problem_solving(
         else:
             left = LEVEL_NEEDS[missing] - solved[missing]
             step = f"Solve {left} more {missing.title()} {n.name} problem{'' if left == 1 else 's'}"
+        suggest = (
+            []
+            if missing is None
+            else [_ref(x) for x in listed if x.difficulty == missing and x.id not in ticked][:NEXT_PROBLEMS]
+        )
         item = by_item.get(cid)
         label = strength_of(item, e)[0] if item is not None else "unassessed"
         patterns.append(
@@ -402,12 +447,15 @@ def problem_solving(
                 next_step=step,
                 interview=label,
                 after=[by_id[q].name for q in n.prerequisites if q in seen],
+                next_problems=suggest,
             )
         )
         seen.add(cid)
     reached = {k: sum(1 for p in patterns if p.done[k]) for k in LEVELS}
     focus = next((p.name for p in patterns if not all(p.done.values())), None)
-    return ProblemSolving(patterns=patterns, reached=reached, linked=linked, focus=focus)
+    return ProblemSolving(
+        patterns=patterns, reached=reached, linked=linked, focus=focus, ticked=[_ref(x) for x in bank if x.id in ticked]
+    )
 
 
 # ── projects: technologies against repositories ──────────────────────────────
@@ -687,7 +735,8 @@ def timetable(
                     kind=kind,
                     concept_id=pattern.concept_id,
                     title=f"Practise: {pattern.name}",
-                    detail=pattern.next_step,
+                    detail=pattern.next_step
+                    + (f" — start with {pattern.next_problems[0].title}" if pattern.next_problems else ""),
                     link=f"/goals/{goal_id}?tab=roadmap&view=problems",
                 )
             elif kind == "interview":
@@ -770,6 +819,7 @@ __all__ = [
     "Pattern",
     "ProblemSolving",
     "GapSummary",
+    "ProblemRef",
     "Projects",
     "Session",
     "Step",
