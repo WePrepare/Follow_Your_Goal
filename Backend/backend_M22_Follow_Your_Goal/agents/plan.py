@@ -16,11 +16,11 @@ a student asks next, five ways, each from evidence another module holds:
     problem_solving  the goal's DSA patterns in prerequisite order, Easy /
                      Medium / Hard reached in each, and the next step
     projects         the goal's technologies against what the student's
-                     analysed repositories use (M03), and projects to close
-                     the gap
+                     analysed repositories use (M03), and what to learn for
+                     each one they do not show
     timetable        the next two weeks on the days and at the time the
-                     student chose: learning, practice, a project, a goal
-                     interview and a review, interleaved
+                     student chose: learning, practice, a goal interview
+                     and a review, interleaved
 
 Labels follow the products that taught people to read them: Khan Academy's
 mastery levels move both ways and count only what was shown; NeetCode's
@@ -415,8 +415,6 @@ def problem_solving(
 #: The goal's technologies a project shows: its stack choices and its tools.
 PROJECT_TIERS = ("stack",)
 PROJECT_DOMAINS = ("tooling",)
-#: Technologies one suggested project takes on: more and it is a course.
-PER_PROJECT = 3
 
 
 class Technology(BaseModel):
@@ -426,24 +424,28 @@ class Technology(BaseModel):
     #: Repositories that use it.
     repos: list[str] = Field(default_factory=list)
     on_resume: bool = False
+    #: The roadmap item's status (what to learn): demonstrated · in_progress · gap · claimed · studied · not_started.
+    status: str = "not_started"
+    #: The roadmap item's effort in hours; 0 when the technology has no roadmap item.
+    hours: float = 0.0
 
 
-class ProjectIdea(BaseModel):
-    title: str
-    uses: list[str]
-    concept_ids: list[str]
-    build: str
-    show: list[str]
+class GapSummary(BaseModel):
+    shown: int
+    total: int
+    #: Names of the technologies not shown, in roadmap priority order.
+    missing: list[str]
+    #: Hours of learning the missing technologies need.
     hours: float
 
 
 class Projects(BaseModel):
-    #: ok · none_analysed · unavailable
+    #: ok · none_analysed · unavailable · unresolved
     state: str
     repos: list[str]
     shown: list[Technology]
     missing: list[Technology]
-    ideas: list[ProjectIdea]
+    summary: GapSummary
 
 
 def project_technologies(graph: GoalGraph) -> list:
@@ -457,9 +459,12 @@ def projects(
     repo_concepts: list[tuple[str, set[str]]] | None,
     *,
     role_name: str,
+    readable: bool = True,
 ) -> Projects:
     """`repo_concepts`: each analysed repository and the concepts it shows,
-    resolved by the caller; None when M03 has never been read."""
+    resolved by the caller; None when M03 has never been read. `readable` is
+    False when the skill graph could not resolve any of them, which says
+    nothing about the student."""
     techs = project_technologies(graph)
     by_item = {i.concept_id: i for i in roadmap.items}
     shown: list[Technology] = []
@@ -467,46 +472,42 @@ def projects(
     for n in techs:
         repos = [repo for repo, concepts in repo_concepts or [] if n.concept_id in concepts]
         e = profile.evidence.get(n.concept_id) or Evidence(concept_id=n.concept_id)
-        t = Technology(concept_id=n.concept_id, name=n.name, area=n.area, repos=repos, on_resume=bool(e.claimed))
+        item = by_item.get(n.concept_id)
+        t = Technology(
+            concept_id=n.concept_id,
+            name=n.name,
+            area=n.area,
+            repos=repos,
+            on_resume=bool(e.claimed),
+            status=item.status if item else "not_started",
+            hours=item.effort_hours if item else 0.0,
+        )
         (shown if repos else missing).append(t)
     missing.sort(key=lambda t: -(by_item[t.concept_id].priority if t.concept_id in by_item else 0))
-    ideas: list[ProjectIdea] = []
-    for start in range(0, len(missing), PER_PROJECT):
-        group = missing[start : start + PER_PROJECT]
-        names = [t.name for t in group]
-        uses = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
-        areas = {graph.areas.get(t.area, {}).get("short", t.area) for t in group}
-        show = ["A README that says what it does and how to run it", "Tests for the main paths"]
-        if any("docker" in t.concept_id for t in group):
-            show.append("A Dockerfile that builds and runs it")
-        if any(d in t.concept_id for t in group for d in ("continuous_integration", "ci_cd", "github_actions")):
-            show.append("A CI pipeline that runs the tests on every push")
-        show.append("Analyse it in GitHub projects so the analyser can see it")
-        ideas.append(
-            ProjectIdea(
-                title=f"A {role_name} project with {uses}",
-                uses=names,
-                concept_ids=[t.concept_id for t in group],
-                build=(
-                    f"Build something small and real that needs {uses} — "
-                    f"{' and '.join(sorted(areas))} work an interviewer can ask you to walk through."
-                ),
-                show=show,
-                hours=round(sum(by_item[t.concept_id].effort_hours for t in group if t.concept_id in by_item), 1),
-            )
-        )
     if repo_concepts is None:
         state = "unavailable"
     elif not repo_concepts:
         state = "none_analysed"
+    elif not readable:
+        state = "unresolved"
     else:
         state = "ok"
+    if state != "ok":
+        # Repositories we cannot see are not a gap: say so, never list it.
+        total, shown, missing = len(shown) + len(missing), [], []
+    else:
+        total = len(shown) + len(missing)
     return Projects(
         state=state,
         repos=[repo for repo, _ in repo_concepts or []],
         shown=shown,
         missing=missing,
-        ideas=ideas,
+        summary=GapSummary(
+            shown=len(shown),
+            total=total,
+            missing=[t.name for t in missing],
+            hours=round(sum(t.hours for t in missing), 1),
+        ),
     )
 
 
@@ -538,7 +539,7 @@ class Session(BaseModel):
     day: date
     start: str
     end: str
-    #: learn · practise · project · interview · review
+    #: learn · practise · interview · review
     kind: str
     title: str
     detail: str = ""
@@ -569,15 +570,14 @@ def _clock(start: str, minutes: int) -> str:
     return f"{total // 60:02d}:{total % 60:02d}"
 
 
-def _week_kinds(n: int, *, problems: float, project: bool, practise: bool) -> list[str]:
+def _week_kinds(n: int, *, problems: float, practise: bool) -> list[str]:
     """The week's sessions by kind, interleaved: a goal interview last, after
-    the week's learning; one project session; problem practice in proportion
+    the week's learning; problem practice in proportion
     to the goal's DSA share; one review; learning for the rest. Spaced and
     mixed, never five of one kind in a row (interleaving, spacing)."""
     interview = n >= 3
-    with_project = project and n >= 4
     review = n >= 5
-    rest = n - interview - with_project - review
+    rest = n - interview - review
     n_practice = 0
     if practise and rest >= 2:
         n_practice = min(rest - 1, max(1, round(problems * n)))
@@ -588,8 +588,6 @@ def _week_kinds(n: int, *, problems: float, project: bool, practise: bool) -> li
         body.append("practise" if due else "learn")
     if review:
         body.insert(len(body) // 2, "review")
-    if with_project:
-        body.insert(max(0, len(body) - 1), "project")
     return body + (["interview"] if interview else [])
 
 
@@ -632,7 +630,6 @@ def timetable(
     goal_id: str,
     steps: list[RoadmapItem],
     problems: ProblemSolving,
-    ideas: list[ProjectIdea],
     days: list[int],
     start: str,
     session_minutes: int,
@@ -650,12 +647,12 @@ def timetable(
     sessions: list[Session] = []
     plan: list[TimetableDay] = []
     mix: dict[str, int] = {}
-    learn_i = practice_i = idea_i = 0
+    learn_i = practice_i = 0
     first_monday = today - timedelta(days=today.weekday())
     for week in range(math.ceil(DAYS_AHEAD / 7) + 1):
         monday = first_monday + timedelta(days=7 * week)
         week_days = [monday + timedelta(days=d) for d in days]
-        kinds = _week_kinds(per_week, problems=dsa_share, project=bool(ideas), practise=bool(problems.patterns))
+        kinds = _week_kinds(per_week, problems=dsa_share, practise=bool(problems.patterns))
         slots: list[tuple[date, int]] = []
         per_day = math.ceil(per_week / len(week_days))
         for k in range(per_day):
@@ -692,18 +689,6 @@ def timetable(
                     title=f"Practise: {pattern.name}",
                     detail=pattern.next_step,
                     link=f"/goals/{goal_id}?tab=roadmap&view=problems",
-                )
-            elif kind == "project" and ideas:
-                idea = ideas[idea_i % len(ideas)]
-                idea_i += 1
-                s = Session(
-                    day=day,
-                    start=begin,
-                    end=end,
-                    kind=kind,
-                    title=f"Project: {', '.join(idea.uses)}",
-                    detail=idea.build,
-                    link=f"/goals/{goal_id}?tab=roadmap&view=projects",
                 )
             elif kind == "interview":
                 s = Session(
@@ -784,7 +769,7 @@ __all__ = [
     "Pace",
     "Pattern",
     "ProblemSolving",
-    "ProjectIdea",
+    "GapSummary",
     "Projects",
     "Session",
     "Step",

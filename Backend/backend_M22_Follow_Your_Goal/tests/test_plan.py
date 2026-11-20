@@ -221,12 +221,48 @@ def test_project_gaps_are_the_goals_technologies_no_repository_uses(client, read
     assert projects["state"] == "ok" and shown.get("FastAPI") == ["varun/todo-api"]
     missing = [t["name"] for t in projects["missing"]]
     assert "Docker" in missing and "FastAPI" not in missing
-    idea = next(i for i in projects["ideas"] if "Docker" in i["uses"])
-    assert any("Dockerfile" in line for line in idea["show"])
+    assert "ideas" not in projects
+    docker = next(t for t in projects["missing"] if t["name"] == "Docker")
+    assert docker["status"] in {"gap", "not_started", "claimed", "studied", "in_progress"} and docker["hours"] >= 0
+    summary = projects["summary"]
+    assert summary["shown"] == len(projects["shown"])
+    assert summary["total"] == len(projects["shown"]) + len(projects["missing"])
+    assert summary["missing"] == [t["name"] for t in projects["missing"]]
 
     reader.repos = []  # M03 restarted and forgot its analyses
     again = plan(client, gid)["projects"]
     assert "FastAPI" in {t["name"] for t in again["shown"]}, "what M03 said last is kept"
+
+
+def test_an_ml_repository_shows_the_ml_technologies(client, reader):
+    reader.repos = [{**REPO, "frameworks": ["scikit-learn", "pandas"], "languages": {"Python": 900}}]
+    gid = create(client, role_id="ml_engineer")
+    projects = plan(client, gid)["projects"]
+    shown = {t["name"] for t in projects["shown"]}
+    missing = {t["name"] for t in projects["missing"]}
+    assert "scikit-learn" in shown and "scikit-learn" not in missing
+
+    reader.repos = [REPO]
+    other = plan(client, gid)["projects"]
+    assert "scikit-learn" in {t["name"] for t in other["missing"]}
+
+
+def test_repositories_we_cannot_see_give_no_gap(client, reader):
+    gid = create(client)
+    for repos, state in ((None, "unavailable"), ([], "none_analysed")):
+        reader.repos = repos
+        projects = plan(client, gid)["projects"]
+        assert projects["state"] == state
+        assert projects["shown"] == [] and projects["missing"] == []
+        assert projects["summary"]["missing"] == [] and projects["summary"]["total"] > 0
+
+
+def test_repositories_the_graph_cannot_read_give_no_gap(client, reader):
+    reader.repos = [REPO]
+    reader.m04_up = False  # nothing can be resolved to a concept: that is not the student's gap
+    projects = plan(client, create(client))["projects"]
+    assert projects["state"] == "unresolved"
+    assert projects["shown"] == [] and projects["missing"] == [] and projects["summary"]["missing"] == []
 
 
 def test_no_analysed_repository_is_said_plainly(client, reader):
@@ -261,11 +297,21 @@ def test_the_timetable_uses_the_students_days_time_and_length(client):
 
 
 def test_the_week_is_interleaved_with_a_goal_interview_last():
-    kinds = plan_agent._week_kinds(10, problems=0.3, project=True, practise=True)
+    kinds = plan_agent._week_kinds(10, problems=0.3, practise=True)
     assert len(kinds) == 10 and kinds[-1] == "interview"
-    assert kinds.count("project") == 1 and kinds.count("review") == 1
+    assert "project" not in kinds and kinds.count("review") == 1
     assert "practise" in kinds
     assert all(not (a == b == "practise") for a, b in zip(kinds, kinds[1:], strict=False)), "spread, not bunched"
+
+
+def test_the_week_has_no_slot_reserved_for_projects():
+    assert plan_agent._week_kinds(4, problems=0.0, practise=False) == ["learn", "learn", "learn", "interview"]
+
+
+def test_the_timetable_never_schedules_a_project_session(client):
+    gid = create(client, hours_per_week=8)
+    tt = plan(client, gid)["timetable"]
+    assert "project" not in {s["kind"] for d in tt["plan"] for s in d["sessions"]}
 
 
 def test_the_calendar_file_is_stable_so_a_second_import_updates(client):

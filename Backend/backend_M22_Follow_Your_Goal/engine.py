@@ -1109,10 +1109,11 @@ class Engine:
         self.db.commit()
         return True
 
-    def _repo_concepts(self, profile: CandidateProfile) -> list[tuple[str, set[str]]] | None:
-        """What each analysed repository shows, as concepts. M03 keeps its
-        analyses in memory, so what it said last is kept here: a restart of
-        M03 must not make a student's React project vanish."""
+    def _repo_concepts(self, profile: CandidateProfile) -> tuple[list[tuple[str, set[str]]] | None, bool]:
+        """What each analysed repository shows, as concepts, and whether the
+        skill graph could read them at all. M03 keeps its analyses in memory,
+        so what it said last is kept here: a restart of M03 must not make a
+        student's React project vanish."""
         stored = self.db.get(ProjectEvidence, self.candidate)
         repos = profile.repos
         if repos:
@@ -1123,13 +1124,15 @@ class Engine:
         elif stored is not None and stored.repos:
             repos = stored.repos
         if repos is None:
-            return None
+            return None, True
         labels = {r.get("repo") or r.get("id"): plan_agent.repo_labels(r) for r in repos}
         resolved = resolve_labels(self.reader, sorted({lab for ls in labels.values() for lab in ls}))
-        return [
+        concepts = [
             (str(repo), {c for c in (resolved.get(lab) for lab in ls) if c})
             for repo, ls in labels.items()
         ]
+        # Nothing resolved at all means M04 could not be read, not that the repositories show nothing.
+        return concepts, not concepts or any(resolved.values())
 
     def _first_effort(self, goal: Goal) -> dict[str, float]:
         first = self.db.exec(
@@ -1154,15 +1157,15 @@ class Engine:
         coursework = self.reader.get("M04", f"/v1/candidates/{q(self.candidate)}/coursework", self.who)
         log = [r.model_dump(mode="json") for r in self.practice_log()]
         problems = plan_agent.problem_solving(a.graph, a.roadmap, a.profile, log)
+        repo_concepts, readable = self._repo_concepts(a.profile)
         projects = plan_agent.projects(
-            a.graph, a.roadmap, a.profile, self._repo_concepts(a.profile), role_name=a.role.name
+            a.graph, a.roadmap, a.profile, repo_concepts, role_name=a.role.name, readable=readable
         )
         sched = self.schedule_of(goal)
         timetable = plan_agent.timetable(
             goal_id=str(goal.id),
             steps=plan_agent.order(a.graph, a.roadmap),
             problems=problems,
-            ideas=projects.ideas,
             days=list(sched.days or []),
             start=sched.start,
             session_minutes=sched.session_minutes,

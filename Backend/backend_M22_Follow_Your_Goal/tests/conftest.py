@@ -192,6 +192,8 @@ class FakeReader:
         return None
 
     def post(self, module: str, path: str, body: dict, who: Principal | None) -> Any | None:
+        if module == "M04" and not self.m04_up:
+            return None
         if module == "M04" and path == "/v1/concepts/resolve":
             from ai_core.concepts import normalise_alias
 
