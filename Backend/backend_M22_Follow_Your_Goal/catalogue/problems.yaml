@@ -1,0 +1,19 @@
+# Practice problems the plan suggests, by DSA pattern (a concept id from M04's graph) and difficulty.
+#
+# Title and link only; the link is built from `id`, the LeetCode slug. Within a pattern keep the easiest first:
+# file order is suggestion order. `difficulty` is LeetCode's own label. Re-check the whole list against LeetCode with
+#     python -m backend_M22_Follow_Your_Goal.jobs.verify_problems
+problems:
+  # ── Hashing ────────────────────────────────────────────────────────────────
+  - {id: two-sum, title: Two Sum, pattern: "concept:hashing", difficulty: easy}
+  - {id: valid-anagram, title: Valid Anagram, pattern: "concept:hashing", difficulty: easy}
+  - {id: contains-duplicate, title: Contains Duplicate, pattern: "concept:hashing", difficulty: easy}
+  - {id: group-anagrams, title: Group Anagrams, pattern: "concept:hashing", difficulty: medium}
+  - {id: top-k-frequent-elements, title: Top K Frequent Elements, pattern: "concept:hashing", difficulty: medium}
+  - {id: longest-consecutive-sequence, title: Longest Consecutive Sequence, pattern: "concept:hashing", difficulty: medium}
+  # ── Two pointers ───────────────────────────────────────────────────────────
+  - {id: valid-palindrome, title: Valid Palindrome, pattern: "concept:two_pointers", difficulty: easy}
+  - {id: two-sum-ii-input-array-is-sorted, title: Two Sum II - Input Array Is Sorted, pattern: "concept:two_pointers", difficulty: medium}
+  - {id: 3sum, title: 3Sum, pattern: "concept:two_pointers", difficulty: medium}
+  - {id: container-with-most-water, title: Container With Most Water, pattern: "concept:two_pointers", difficulty: medium}
+  - {id: trapping-rain-water, title: Trapping Rain Water, pattern: "concept:two_pointers", difficulty: hard}
