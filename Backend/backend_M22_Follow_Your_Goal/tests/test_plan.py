@@ -221,12 +221,40 @@ def test_project_gaps_are_the_goals_technologies_no_repository_uses(client, read
     assert projects["state"] == "ok" and shown.get("FastAPI") == ["varun/todo-api"]
     missing = [t["name"] for t in projects["missing"]]
     assert "Docker" in missing and "FastAPI" not in missing
-    idea = next(i for i in projects["ideas"] if "Docker" in i["uses"])
-    assert any("Dockerfile" in line for line in idea["show"])
+    assert "ideas" not in projects
+    docker = next(t for t in projects["missing"] if t["name"] == "Docker")
+    assert docker["status"] in {"gap", "not_started", "claimed", "studied", "in_progress"} and docker["hours"] >= 0
+    summary = projects["summary"]
+    assert summary["shown"] == len(projects["shown"])
+    assert summary["total"] == len(projects["shown"]) + len(projects["missing"])
+    assert summary["missing"] == [t["name"] for t in projects["missing"]]
 
     reader.repos = []  # M03 restarted and forgot its analyses
     again = plan(client, gid)["projects"]
     assert "FastAPI" in {t["name"] for t in again["shown"]}, "what M03 said last is kept"
+
+
+def test_an_ml_repository_shows_the_ml_technologies(client, reader):
+    reader.repos = [{**REPO, "frameworks": ["scikit-learn", "pandas"], "languages": {"Python": 900}}]
+    gid = create(client, role_id="ml_engineer")
+    projects = plan(client, gid)["projects"]
+    shown = {t["name"] for t in projects["shown"]}
+    missing = {t["name"] for t in projects["missing"]}
+    assert "scikit-learn" in shown and "scikit-learn" not in missing
+
+    reader.repos = [REPO]
+    other = plan(client, gid)["projects"]
+    assert "scikit-learn" in {t["name"] for t in other["missing"]}
+
+
+def test_repositories_we_cannot_see_give_no_gap(client, reader):
+    gid = create(client)
+    for repos, state in ((None, "unavailable"), ([], "none_analysed")):
+        reader.repos = repos
+        projects = plan(client, gid)["projects"]
+        assert projects["state"] == state
+        assert projects["shown"] == [] and projects["missing"] == []
+        assert projects["summary"]["missing"] == [] and projects["summary"]["total"] > 0
 
 
 def test_no_analysed_repository_is_said_plainly(client, reader):

@@ -16,8 +16,8 @@ a student asks next, five ways, each from evidence another module holds:
     problem_solving  the goal's DSA patterns in prerequisite order, Easy /
                      Medium / Hard reached in each, and the next step
     projects         the goal's technologies against what the student's
-                     analysed repositories use (M03), and projects to close
-                     the gap
+                     analysed repositories use (M03), and what to learn for
+                     each one they do not show
     timetable        the next two weeks on the days and at the time the
                      student chose: learning, practice, a goal interview
                      and a review, interleaved
@@ -415,8 +415,6 @@ def problem_solving(
 #: The goal's technologies a project shows: its stack choices and its tools.
 PROJECT_TIERS = ("stack",)
 PROJECT_DOMAINS = ("tooling",)
-#: Technologies one suggested project takes on: more and it is a course.
-PER_PROJECT = 3
 
 
 class Technology(BaseModel):
@@ -426,14 +424,18 @@ class Technology(BaseModel):
     #: Repositories that use it.
     repos: list[str] = Field(default_factory=list)
     on_resume: bool = False
+    #: The roadmap item's status (what to learn): demonstrated · in_progress · gap · claimed · studied · not_started.
+    status: str = "not_started"
+    #: The roadmap item's effort in hours; 0 when the technology has no roadmap item.
+    hours: float = 0.0
 
 
-class ProjectIdea(BaseModel):
-    title: str
-    uses: list[str]
-    concept_ids: list[str]
-    build: str
-    show: list[str]
+class GapSummary(BaseModel):
+    shown: int
+    total: int
+    #: Names of the technologies not shown, in roadmap priority order.
+    missing: list[str]
+    #: Hours of learning the missing technologies need.
     hours: float
 
 
@@ -443,7 +445,7 @@ class Projects(BaseModel):
     repos: list[str]
     shown: list[Technology]
     missing: list[Technology]
-    ideas: list[ProjectIdea]
+    summary: GapSummary
 
 
 def project_technologies(graph: GoalGraph) -> list:
@@ -467,46 +469,40 @@ def projects(
     for n in techs:
         repos = [repo for repo, concepts in repo_concepts or [] if n.concept_id in concepts]
         e = profile.evidence.get(n.concept_id) or Evidence(concept_id=n.concept_id)
-        t = Technology(concept_id=n.concept_id, name=n.name, area=n.area, repos=repos, on_resume=bool(e.claimed))
+        item = by_item.get(n.concept_id)
+        t = Technology(
+            concept_id=n.concept_id,
+            name=n.name,
+            area=n.area,
+            repos=repos,
+            on_resume=bool(e.claimed),
+            status=item.status if item else "not_started",
+            hours=item.effort_hours if item else 0.0,
+        )
         (shown if repos else missing).append(t)
     missing.sort(key=lambda t: -(by_item[t.concept_id].priority if t.concept_id in by_item else 0))
-    ideas: list[ProjectIdea] = []
-    for start in range(0, len(missing), PER_PROJECT):
-        group = missing[start : start + PER_PROJECT]
-        names = [t.name for t in group]
-        uses = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
-        areas = {graph.areas.get(t.area, {}).get("short", t.area) for t in group}
-        show = ["A README that says what it does and how to run it", "Tests for the main paths"]
-        if any("docker" in t.concept_id for t in group):
-            show.append("A Dockerfile that builds and runs it")
-        if any(d in t.concept_id for t in group for d in ("continuous_integration", "ci_cd", "github_actions")):
-            show.append("A CI pipeline that runs the tests on every push")
-        show.append("Analyse it in GitHub projects so the analyser can see it")
-        ideas.append(
-            ProjectIdea(
-                title=f"A {role_name} project with {uses}",
-                uses=names,
-                concept_ids=[t.concept_id for t in group],
-                build=(
-                    f"Build something small and real that needs {uses} — "
-                    f"{' and '.join(sorted(areas))} work an interviewer can ask you to walk through."
-                ),
-                show=show,
-                hours=round(sum(by_item[t.concept_id].effort_hours for t in group if t.concept_id in by_item), 1),
-            )
-        )
     if repo_concepts is None:
         state = "unavailable"
     elif not repo_concepts:
         state = "none_analysed"
     else:
         state = "ok"
+    if state != "ok":
+        # Repositories we cannot see are not a gap: say so, never list it.
+        total, shown, missing = len(shown) + len(missing), [], []
+    else:
+        total = len(shown) + len(missing)
     return Projects(
         state=state,
         repos=[repo for repo, _ in repo_concepts or []],
         shown=shown,
         missing=missing,
-        ideas=ideas,
+        summary=GapSummary(
+            shown=len(shown),
+            total=total,
+            missing=[t.name for t in missing],
+            hours=round(sum(t.hours for t in missing), 1),
+        ),
     )
 
 
@@ -768,7 +764,7 @@ __all__ = [
     "Pace",
     "Pattern",
     "ProblemSolving",
-    "ProjectIdea",
+    "GapSummary",
     "Projects",
     "Session",
     "Step",
