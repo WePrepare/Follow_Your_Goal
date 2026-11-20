@@ -28,7 +28,7 @@ from fastapi import HTTPException
 from sqlmodel import Session, col, select
 
 from . import catalogue as catalogue_module
-from . import ontology
+from . import ontology, problems
 from .agents import impact as impact_agent
 from .agents import interview as interview_agent
 from .agents import knowledge_graph as kg_agent
@@ -45,6 +45,7 @@ from .models import (
     GoalVersion,
     InterviewAttempt,
     InterviewConfig,
+    PracticeDone,
     PracticeLog,
     ProjectEvidence,
     RoadmapMark,
@@ -1081,6 +1082,31 @@ class Engine:
         self.db.commit()
         return row
 
+    def tick_problem(self, problem_id: str) -> PracticeDone:
+        """Mark a problem from the curated list as solved. Idempotent."""
+        if problem_id not in problems.by_id():
+            raise HTTPException(status_code=404, detail="No such problem.")
+        row = self.db.get(PracticeDone, (self.candidate, problem_id))
+        if row is None:
+            row = PracticeDone(candidate_id=self.candidate, problem_id=problem_id)
+            self.db.add(row)
+            self.db.commit()
+            self.db.refresh(row)
+        return row
+
+    def untick_problem(self, problem_id: str) -> bool:
+        row = self.db.get(PracticeDone, (self.candidate, problem_id))
+        if row is None:
+            return False
+        self.db.delete(row)
+        self.db.commit()
+        return True
+
+    def ticked_problems(self) -> set[str]:
+        return {
+            r.problem_id for r in self.db.exec(select(PracticeDone).where(PracticeDone.candidate_id == self.candidate))
+        }
+
     def practice_log(self) -> list[PracticeLog]:
         return list(
             self.db.exec(
@@ -1156,7 +1182,9 @@ class Engine:
         )
         coursework = self.reader.get("M04", f"/v1/candidates/{q(self.candidate)}/coursework", self.who)
         log = [r.model_dump(mode="json") for r in self.practice_log()]
-        problems = plan_agent.problem_solving(a.graph, a.roadmap, a.profile, log)
+        solving = plan_agent.problem_solving(
+            a.graph, a.roadmap, a.profile, log, bank=problems.load(), ticked=frozenset(self.ticked_problems())
+        )
         repo_concepts, readable = self._repo_concepts(a.profile)
         projects = plan_agent.projects(
             a.graph, a.roadmap, a.profile, repo_concepts, role_name=a.role.name, readable=readable
@@ -1165,7 +1193,7 @@ class Engine:
         timetable = plan_agent.timetable(
             goal_id=str(goal.id),
             steps=plan_agent.order(a.graph, a.roadmap),
-            problems=problems,
+            problems=solving,
             days=list(sched.days or []),
             start=sched.start,
             session_minutes=sched.session_minutes,
@@ -1185,7 +1213,7 @@ class Engine:
             "path_total": sum(1 for i in a.roadmap.items if i.status != "demonstrated" and i.effort_hours > 0),
             "topics": [t.model_dump(mode="json") for t in plan_agent.topics(a.graph, a.roadmap, a.profile, coursework)],
             "courses_read": isinstance(coursework, dict) and bool(coursework.get("courses")),
-            "problem_solving": problems.model_dump(mode="json"),
+            "problem_solving": solving.model_dump(mode="json"),
             "practice_log": [{**row, "name": names.get(row["concept_id"], row["concept_id"])} for row in log[:30]],
             "projects": projects.model_dump(mode="json"),
             "timetable": timetable.model_dump(mode="json"),

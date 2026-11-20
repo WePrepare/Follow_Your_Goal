@@ -482,6 +482,15 @@ export interface TopicArea {
 
 export type Difficulty = "easy" | "medium" | "hard";
 
+/** A problem from the curated list: title and link only. */
+export interface ProblemRef {
+  id: string;
+  title: string;
+  url: string;
+  difficulty: Difficulty;
+  pattern: string;
+}
+
 export interface Pattern {
   concept_id: string;
   name: string;
@@ -494,6 +503,8 @@ export interface Pattern {
   next_step: string;
   interview: Strength;
   after: string[];
+  /** Up to three unticked problems at the first level not yet done. */
+  next_problems: ProblemRef[];
 }
 
 export interface ProblemSolving {
@@ -502,6 +513,8 @@ export interface ProblemSolving {
   linked: boolean;
   focus: string | null;
   needs: Record<Difficulty, number>;
+  /** Every problem from the list the student ticked. */
+  ticked: ProblemRef[];
 }
 
 export interface Technology {

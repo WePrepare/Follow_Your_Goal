@@ -118,6 +118,15 @@ export function useLogPractice(id: string) {
   );
 }
 
+/** Tick a problem from the curated list as solved; it counts once at its difficulty. */
+export function useTickProblem(id: string) {
+  return useGoalMutation(id, (problem: string) => api.put<unknown>(`${G}/practice/problems/${problem}`, {}));
+}
+
+export function useUntickProblem(id: string) {
+  return useGoalMutation(id, (problem: string) => api.del<unknown>(`${G}/practice/problems/${problem}`));
+}
+
 export function useRemovePractice(id: string) {
   return useGoalMutation(id, (entry: string) => api.del<unknown>(`${G}/practice/${entry}`));
 }
