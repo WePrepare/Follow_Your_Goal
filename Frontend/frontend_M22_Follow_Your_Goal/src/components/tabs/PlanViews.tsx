@@ -18,7 +18,14 @@ import { Link } from "react-router-dom";
 
 import { Icon } from "@ai/core";
 
-import { downloadTimetable, useLogPractice, useRemovePractice, useSaveSchedule } from "../../lib/api";
+import {
+  downloadTimetable,
+  useLogPractice,
+  useRemovePractice,
+  useSaveSchedule,
+  useTickProblem,
+  useUntickProblem,
+} from "../../lib/api";
 import type {
   Difficulty,
   Pace,
@@ -26,6 +33,7 @@ import type {
   Pattern,
   Plan,
   PracticeEntry,
+  ProblemRef,
   SessionKind,
   Strength,
   StudySession,
@@ -305,7 +313,7 @@ export function ProblemsView({ goalId, plan }: { goalId: string; plan: Plan }) {
             <li>Your log is yours: it moves this ladder, never your readiness. Readiness moves with what an interview shows.</li>
           </ul>
         </Panel>
-        <PracticeLog goalId={goalId} entries={plan.practice_log} />
+        <PracticeLog goalId={goalId} entries={plan.practice_log} ticked={ps.ticked} />
       </aside>
     </div>
   );
@@ -313,6 +321,7 @@ export function ProblemsView({ goalId, plan }: { goalId: string; plan: Plan }) {
 
 function PatternRow({ goalId, pattern: p, needs, focus }: { goalId: string; pattern: Pattern; needs: Record<Difficulty, number>; focus: boolean }) {
   const log = useLogPractice(goalId);
+  const tick = useTickProblem(goalId);
   const [open, setOpen] = useState(false);
   const [difficulty, setDifficulty] = useState<Difficulty>(p.done.easy ? (p.done.medium ? "hard" : "medium") : "easy");
   const [count, setCount] = useState(1);
@@ -360,6 +369,27 @@ function PatternRow({ goalId, pattern: p, needs, focus }: { goalId: string; patt
           {open ? "Close" : "Log solved"}
         </button>
       </div>
+      {p.next_problems.length > 0 && (
+        <ul className="mt-2 space-y-1 text-xs">
+          {p.next_problems.map((q) => (
+            <li key={q.id} className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: DIFF[q.difficulty].on }} />
+              <a href={q.url} target="_blank" rel="noreferrer" className="font-medium text-brand hover:underline">
+                {q.title} ↗
+              </a>
+              <span className="text-ink-faint">{DIFF[q.difficulty].label}</span>
+              <button
+                type="button"
+                disabled={tick.isPending}
+                onClick={() => tick.mutate(q.id)}
+                className="ml-auto text-ink-soft hover:text-ink"
+              >
+                Done
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       {open && (
         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
           <span className="text-ink-faint">I solved</span>
@@ -391,8 +421,9 @@ function PatternRow({ goalId, pattern: p, needs, focus }: { goalId: string; patt
   );
 }
 
-function PracticeLog({ goalId, entries }: { goalId: string; entries: PracticeEntry[] }) {
+function PracticeLog({ goalId, entries, ticked }: { goalId: string; entries: PracticeEntry[]; ticked: ProblemRef[] }) {
   const remove = useRemovePractice(goalId);
+  const untick = useUntickProblem(goalId);
   return (
     <Panel title="Your log">
       {entries.length === 0 ? (
@@ -412,6 +443,24 @@ function PracticeLog({ goalId, entries }: { goalId: string; entries: PracticeEnt
             </li>
           ))}
         </ul>
+      )}
+      {ticked.length > 0 && (
+        <div className="mt-3 border-t border-line pt-3">
+          <div className="text-xs font-medium text-ink-faint">Problems you ticked</div>
+          <ul className="mt-1.5 space-y-1.5 text-xs">
+            {ticked.map((q) => (
+              <li key={q.id} className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: DIFF[q.difficulty].on }} />
+                <a href={q.url} target="_blank" rel="noreferrer" className="flex-1 truncate text-ink hover:underline">
+                  {q.title} ↗
+                </a>
+                <button type="button" onClick={() => untick.mutate(q.id)} className="text-ink-faint hover:text-contested">
+                  Undo
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </Panel>
   );
