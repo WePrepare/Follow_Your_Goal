@@ -257,6 +257,14 @@ def test_repositories_we_cannot_see_give_no_gap(client, reader):
         assert projects["summary"]["missing"] == [] and projects["summary"]["total"] > 0
 
 
+def test_repositories_the_graph_cannot_read_give_no_gap(client, reader):
+    reader.repos = [REPO]
+    reader.m04_up = False  # nothing can be resolved to a concept: that is not the student's gap
+    projects = plan(client, create(client))["projects"]
+    assert projects["state"] == "unresolved"
+    assert projects["shown"] == [] and projects["missing"] == [] and projects["summary"]["missing"] == []
+
+
 def test_no_analysed_repository_is_said_plainly(client, reader):
     reader.repos = None
     gid = create(client)

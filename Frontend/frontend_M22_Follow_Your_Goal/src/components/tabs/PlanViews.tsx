@@ -440,6 +440,8 @@ export function ProjectsView({ plan }: { plan: Plan }) {
             <span className="flex-1">
               {pr.state === "unavailable"
                 ? "The GitHub analyser can't be reached, so no repository is counted yet."
+                : pr.state === "unresolved"
+                ? "Your repositories are analysed, but the skill graph can't be reached to tell which technologies they show. Nothing is counted against you."
                 : `No repository analysed yet. Analyse your projects and this shows which of the ${plan.role} stack they already use.`}
             </span>
             <Link to="/github" className="font-semibold">GitHub projects →</Link>
@@ -493,20 +495,22 @@ export function ProjectsView({ plan }: { plan: Plan }) {
                 </ul>
               )}
             </div>
-            <div>
-              <div className="text-xs font-medium text-ink-faint">Not shown in your analysed repositories</div>
-              <ul className="mt-1 space-y-1">
-                {pr.missing.map((t) => (
-                  <li key={t.concept_id} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-2 w-2 rounded-full border border-line-strong" />
-                    <span className="text-ink-soft">
-                      {t.name}
-                      {t.on_resume && <span className="block text-[11px] text-reported">on your resume — show it in a repository</span>}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {pr.missing.length > 0 && (
+              <div>
+                <div className="text-xs font-medium text-ink-faint">Not shown in your analysed repositories</div>
+                <ul className="mt-1 space-y-1">
+                  {pr.missing.map((t) => (
+                    <li key={t.concept_id} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-2 w-2 rounded-full border border-line-strong" />
+                      <span className="text-ink-soft">
+                        {t.name}
+                        {t.on_resume && <span className="block text-[11px] text-reported">on your resume — show it in a repository</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </Panel>
       </aside>

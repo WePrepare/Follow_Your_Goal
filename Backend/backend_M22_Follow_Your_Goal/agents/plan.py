@@ -440,7 +440,7 @@ class GapSummary(BaseModel):
 
 
 class Projects(BaseModel):
-    #: ok · none_analysed · unavailable
+    #: ok · none_analysed · unavailable · unresolved
     state: str
     repos: list[str]
     shown: list[Technology]
@@ -459,9 +459,12 @@ def projects(
     repo_concepts: list[tuple[str, set[str]]] | None,
     *,
     role_name: str,
+    readable: bool = True,
 ) -> Projects:
     """`repo_concepts`: each analysed repository and the concepts it shows,
-    resolved by the caller; None when M03 has never been read."""
+    resolved by the caller; None when M03 has never been read. `readable` is
+    False when the skill graph could not resolve any of them, which says
+    nothing about the student."""
     techs = project_technologies(graph)
     by_item = {i.concept_id: i for i in roadmap.items}
     shown: list[Technology] = []
@@ -485,6 +488,8 @@ def projects(
         state = "unavailable"
     elif not repo_concepts:
         state = "none_analysed"
+    elif not readable:
+        state = "unresolved"
     else:
         state = "ok"
     if state != "ok":

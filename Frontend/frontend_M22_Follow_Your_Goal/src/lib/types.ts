@@ -524,7 +524,7 @@ export interface GapSummary {
 }
 
 export interface Projects {
-  state: "ok" | "none_analysed" | "unavailable";
+  state: "ok" | "none_analysed" | "unavailable" | "unresolved";
   repos: string[];
   shown: Technology[];
   missing: Technology[];
