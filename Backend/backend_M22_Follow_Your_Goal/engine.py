@@ -28,7 +28,7 @@ from fastapi import HTTPException
 from sqlmodel import Session, col, select
 
 from . import catalogue as catalogue_module
-from . import ontology
+from . import ontology, problems
 from .agents import impact as impact_agent
 from .agents import interview as interview_agent
 from .agents import knowledge_graph as kg_agent
@@ -45,6 +45,7 @@ from .models import (
     GoalVersion,
     InterviewAttempt,
     InterviewConfig,
+    PracticeDone,
     PracticeLog,
     ProjectEvidence,
     RoadmapMark,
@@ -1080,6 +1081,31 @@ class Engine:
         self.db.add(row)
         self.db.commit()
         return row
+
+    def tick_problem(self, problem_id: str) -> PracticeDone:
+        """Mark a problem from the curated list as solved. Idempotent."""
+        if problem_id not in problems.by_id():
+            raise HTTPException(status_code=404, detail="No such problem.")
+        row = self.db.get(PracticeDone, (self.candidate, problem_id))
+        if row is None:
+            row = PracticeDone(candidate_id=self.candidate, problem_id=problem_id)
+            self.db.add(row)
+            self.db.commit()
+            self.db.refresh(row)
+        return row
+
+    def untick_problem(self, problem_id: str) -> bool:
+        row = self.db.get(PracticeDone, (self.candidate, problem_id))
+        if row is None:
+            return False
+        self.db.delete(row)
+        self.db.commit()
+        return True
+
+    def ticked_problems(self) -> set[str]:
+        return {
+            r.problem_id for r in self.db.exec(select(PracticeDone).where(PracticeDone.candidate_id == self.candidate))
+        }
 
     def practice_log(self) -> list[PracticeLog]:
         return list(

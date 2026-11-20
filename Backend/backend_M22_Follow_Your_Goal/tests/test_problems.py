@@ -25,3 +25,32 @@ def test_every_entry_is_well_formed():
 
 def test_by_id_finds_an_entry():
     assert problems.by_id()["two-sum"].pattern == "concept:hashing"
+
+
+# ── ticking a problem ────────────────────────────────────────────────────────
+
+from .conftest import OTHER, student  # noqa: E402
+
+TICK = "/v1/goals/practice/problems"
+
+
+def test_ticking_an_unknown_problem_is_a_404(client):
+    assert client.put(f"{TICK}/not-a-problem", headers=student()).status_code == 404
+
+
+def test_ticking_twice_is_one_tick(client):
+    assert client.put(f"{TICK}/two-sum", headers=student()).status_code == 200
+    again = client.put(f"{TICK}/two-sum", headers=student())
+    assert again.status_code == 200 and again.json() == {"problem_id": "two-sum", "done": True}
+    assert client.delete(f"{TICK}/two-sum", headers=student()).status_code == 204
+    assert client.delete(f"{TICK}/two-sum", headers=student()).status_code == 404
+
+
+def test_one_students_tick_is_not_anothers(client):
+    assert client.put(f"{TICK}/two-sum", headers=student()).status_code == 200
+    assert client.delete(f"{TICK}/two-sum", headers=student(OTHER)).status_code == 404
+    assert client.delete(f"{TICK}/two-sum", headers=student()).status_code == 204
+
+
+def test_ticking_needs_a_signed_in_student(client):
+    assert client.put(f"{TICK}/two-sum").status_code in (401, 403)

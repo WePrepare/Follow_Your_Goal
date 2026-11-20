@@ -490,6 +490,20 @@ def remove_practice(entry_id: uuid.UUID, engine: EngineDep) -> Response:
     return Response(status_code=204)
 
 
+@router.put("/practice/problems/{problem_id}")
+def tick_problem(problem_id: str, engine: EngineDep) -> dict:
+    """The student solved a problem from the curated list. Ticking twice counts once."""
+    row = engine.tick_problem(problem_id)
+    return {"problem_id": row.problem_id, "done": True}
+
+
+@router.delete("/practice/problems/{problem_id}", status_code=204)
+def untick_problem(problem_id: str, engine: EngineDep) -> Response:
+    if not engine.untick_problem(problem_id):
+        raise HTTPException(status_code=404, detail="Not ticked.")
+    return Response(status_code=204)
+
+
 def _goal(engine: Engine, goal_id: uuid.UUID) -> Goal:
     return engine.goal(goal_id)
 
