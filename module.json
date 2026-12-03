@@ -2,7 +2,7 @@
   "module": "M22",
   "name": "Follow Your Goal",
   "spec": "README.md",
-  "repo": "https://github.com/MNEMOS-PREP/Follow_Your_Goal",
+  "repo": "https://github.com/WePrepare/Follow_Your_Goal",
   "owner": "E3",
   "phase": "4",
   "ports": {
@@ -10,7 +10,7 @@
     "frontend": 5222
   },
   "core": {
-    "repo": "https://github.com/MNEMOS-PREP/Platform_Core",
+    "repo": "https://github.com/WePrepare/Platform_Core",
     "version": "v0.43.1"
   },
 
@@ -24,7 +24,7 @@
     {
       "module": "M04",
       "name": "Skill Graph & MNEMOS Memory",
-      "repo": "https://github.com/MNEMOS-PREP/Memory",
+      "repo": "https://github.com/WePrepare/Memory",
       "reason": "the concept graph every goal is built from, and the student's demonstrated mastery",
       "on_missing": "Goals are planned on the graph snapshot, and nothing counts as demonstrated until the skill graph is back.",
       "base_url": "http://127.0.0.1:8104",
@@ -34,7 +34,7 @@
     {
       "module": "M01",
       "name": "Resume Ingestion",
-      "repo": "https://github.com/MNEMOS-PREP/resume-ingestion",
+      "repo": "https://github.com/WePrepare/resume-ingestion",
       "reason": "skills the resume claims, to verify rather than re-learn",
       "on_missing": "Resume claims aren't shown on the roadmap.",
       "base_url": "http://127.0.0.1:8101",
@@ -44,7 +44,7 @@
     {
       "module": "M03",
       "name": "GitHub Analyzer",
-      "repo": "https://github.com/MNEMOS-PREP/GitHub_Analyzer",
+      "repo": "https://github.com/WePrepare/GitHub_Analyzer",
       "reason": "problems solved per topic on linked coding profiles",
       "on_missing": "Coding-profile practice isn't shown as evidence.",
       "base_url": "http://127.0.0.1:8103",
@@ -54,7 +54,7 @@
     {
       "module": "M06",
       "name": "Mock Interview Engine",
-      "repo": "https://github.com/MNEMOS-PREP/Mock_Interview_Engine",
+      "repo": "https://github.com/WePrepare/Mock_Interview_Engine",
       "reason": "goal interviews: it plans from M22's blueprint, and its reports feed the roadmap",
       "on_missing": "Goal interviews can't be started or scored until the interview engine is back.",
       "base_url": "http://127.0.0.1:8106",
@@ -64,7 +64,7 @@
     {
       "module": "M05",
       "name": "Question Intelligence",
-      "repo": "https://github.com/MNEMOS-PREP/Question_Intelligence",
+      "repo": "https://github.com/WePrepare/Question_Intelligence",
       "reason": "which question tracks hold which competencies, and question coverage per competency",
       "on_missing": "Question counts aren't shown, and blueprints use each area's own track.",
       "base_url": "http://127.0.0.1:8105",
@@ -74,7 +74,7 @@
     {
       "module": "M02",
       "name": "JD Parser & Coverage Planner",
-      "repo": "https://github.com/MNEMOS-PREP/jd-parser-coverage",
+      "repo": "https://github.com/WePrepare/jd-parser-coverage",
       "reason": "a job description's requirements, to check it against the goals",
       "on_missing": "Job descriptions can't be checked against your goals.",
       "base_url": "http://127.0.0.1:8102",
@@ -84,7 +84,7 @@
     {
       "module": "M21",
       "name": "Rovix",
-      "repo": "https://github.com/MNEMOS-PREP/Rovix",
+      "repo": "https://github.com/WePrepare/Rovix",
       "reason": "telling the student when the plan changes or a gap opens or closes",
       "on_missing": "Plan changes are shown on the goal page only.",
       "base_url": "http://127.0.0.1:8121",

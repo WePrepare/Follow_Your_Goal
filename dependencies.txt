@@ -1,6 +1,6 @@
 ===============================================================================
   M22 — FOLLOW YOUR GOAL · DEPENDENCIES
-  Repo: https://github.com/MNEMOS-PREP/Follow_Your_Goal
+  Repo: https://github.com/WePrepare/Follow_Your_Goal
   Spec: README.md
   Last updated: 2026-11-13
 ===============================================================================
