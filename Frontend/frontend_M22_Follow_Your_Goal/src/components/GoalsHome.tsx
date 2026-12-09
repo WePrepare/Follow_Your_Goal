@@ -210,7 +210,9 @@ function Goals({ data }: { data: Overview }) {
           </Link>
         ))}
       </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+      {/* With one goal and nothing shared, "Shared between goals" only repeated the invitation above;
+          the week takes the row. */}
+      <div className={`mt-6 grid gap-6 ${data.shared.length > 0 || active.length > 1 ? "lg:grid-cols-[minmax(0,1fr)_380px]" : ""}`}>
         <Panel title="This week" action={<span className="text-xs text-ink-faint">{data.week.hours} h across your goals</span>}>
           {data.week.plan.length === 0 ? (
             <p className="text-sm text-ink-soft">Nothing open — every competency is at target or waiting on its prerequisites.</p>
@@ -230,7 +232,7 @@ function Goals({ data }: { data: Overview }) {
             </ul>
           )}
         </Panel>
-        <Panel title="Shared between goals" action={data.shared_hours_saved > 0 ? <span className="text-xs text-confirmed">saves ~{Math.round(data.shared_hours_saved)} h</span> : undefined}>
+        {(data.shared.length > 0 || active.length > 1) && <Panel title="Shared between goals" action={data.shared_hours_saved > 0 ? <span className="text-xs text-confirmed">saves ~{Math.round(data.shared_hours_saved)} h</span> : undefined}>
           {data.shared.length === 0 ? (
             <p className="text-sm text-ink-soft">Add a second goal and the competencies they share show up here — learned once, counted for both.</p>
           ) : (
@@ -244,7 +246,7 @@ function Goals({ data }: { data: Overview }) {
               {data.shared.length > 18 && <span className="px-1 py-1 text-xs text-ink-faint">and {data.shared.length - 18} more</span>}
             </div>
           )}
-        </Panel>
+        </Panel>}
       </div>
     </>
   );
@@ -255,6 +257,11 @@ function JobFit({ hasGoals }: { hasGoals: boolean }) {
   const fit = useFit();
   return (
     <Panel title="Check a job against your goals">
+      {/* What Compare gives back, said before it is pressed (round 3). */}
+      <p className="-mt-1 mb-3 text-sm text-ink-soft">
+        Paste a posting and see how much of it each goal already covers, what you have shown of it, and what it
+        asks that none of your goals does.
+      </p>
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
@@ -262,7 +269,8 @@ function JobFit({ hasGoals }: { hasGoals: boolean }) {
         placeholder="Paste a job description from the placement portal…"
         className="w-full resize-y rounded-xl border border-line bg-surface p-3 text-sm text-ink outline-none focus:border-brand"
       />
-      <div className="mt-3 flex justify-end">
+      <div className="mt-3 flex items-center justify-end gap-3">
+        {text.trim().length > 0 && text.trim().length < 40 && <span className="text-xs text-ink-faint">A few more lines of the posting, please</span>}
         <GhostButton disabled={text.trim().length < 40 || fit.isPending} onClick={() => fit.mutate({ text })}>
           {fit.isPending ? "Reading the posting…" : "Compare"}
         </GhostButton>
