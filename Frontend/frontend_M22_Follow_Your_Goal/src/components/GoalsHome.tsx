@@ -141,11 +141,36 @@ function FirstGoal({ profileRole }: { profileRole?: string | null }) {
   );
 }
 
+/** "About 567 h of work left. 12 weeks to 1 Mar: about 47 h a week, against the 10 you planned." */
+function paceLine(hoursLeft: number | undefined, deadline: string | null, perWeek: number): string {
+  if (!hoursLeft) return "";
+  const left = `About ${Math.round(hoursLeft)} h of work left.`;
+  if (!deadline) return `${left} At ${perWeek} h a week, about ${Math.max(1, Math.ceil(hoursLeft / Math.max(perWeek, 1)))} weeks.`;
+  const weeks = Math.max(1, Math.round((new Date(deadline).getTime() - Date.now()) / (7 * 86_400_000)));
+  const need = Math.ceil(hoursLeft / weeks);
+  return `${left} ${weeks} week${weeks === 1 ? "" : "s"} to ${when(deadline)}: about ${need} h a week, against the ${perWeek} you planned.`;
+}
+
 function Goals({ data }: { data: Overview }) {
   const active = data.goals.filter((g) => g.status === "active");
   return (
     <>
       <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {active.length === 1 && (
+          <Link
+            to="/goals/explore"
+            className="order-last flex flex-col justify-center rounded-2xl border border-dashed border-line p-5 text-sm text-ink-soft transition hover:border-brand-line hover:text-ink md:col-span-1 xl:col-span-2"
+          >
+            <span className="font-medium text-ink">A second goal?</span>
+            <span className="mt-1 max-w-md leading-relaxed">
+              Many students aim at two roles. What they share is learned once and counted for both — browse the
+              roles the placement portal has posted.
+            </span>
+            <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-brand">
+              Explore roles <Icon name="arrowRight" size={13} />
+            </span>
+          </Link>
+        )}
         {active.map((g) => (
           <Link key={g.id} to={`/goals/${g.id}`} className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-glow">
             <div className="flex items-start gap-4">
@@ -168,12 +193,15 @@ function Goals({ data }: { data: Overview }) {
             </div>
             {g.next_action && (
               <div className="mt-4 rounded-xl bg-surface-sunken p-3">
-                <div className="text-[11px] font-medium uppercase tracking-wide text-ink-faint">Next</div>
+                <div className="text-xs font-medium text-ink-faint">Next</div>
                 <div className="mt-0.5 text-sm font-medium text-ink">{g.next_action.title}</div>
                 <p className="mt-0.5 line-clamp-2 text-xs text-ink-soft">{g.next_action.body}</p>
               </div>
             )}
-            <div className="mt-auto pt-4 text-xs text-ink-faint">{g.hours_left ? `about ${Math.round(g.hours_left)} h of work left` : ""}</div>
+            {/* 2026-12-10: why the badge says what it says — the sum behind it, on the card. */}
+            <p className={`mt-auto pt-4 text-xs leading-relaxed ${g.feasibility === "over" ? "text-ink-soft" : "text-ink-faint"}`}>
+              {paceLine(g.hours_left, g.deadline, g.hours_per_week)}
+            </p>
           </Link>
         ))}
       </div>
