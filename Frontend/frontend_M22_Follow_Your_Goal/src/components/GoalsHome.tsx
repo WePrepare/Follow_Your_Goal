@@ -146,8 +146,13 @@ function paceLine(hoursLeft: number | undefined, deadline: string | null, perWee
   if (!hoursLeft) return "";
   const left = `About ${Math.round(hoursLeft)} h of work left.`;
   if (!deadline) return `${left} At ${perWeek} h a week, about ${Math.max(1, Math.ceil(hoursLeft / Math.max(perWeek, 1)))} weeks.`;
-  const weeks = Math.max(1, Math.round((new Date(deadline).getTime() - Date.now()) / (7 * 86_400_000)));
-  const need = Math.ceil(hoursLeft / weeks);
+  // The backend's own sum (agents/roadmap.py): whole days to the deadline over 7, and hours left over
+  // that, rounded up, so the card and the goal's page give the same number.
+  const today = new Date(new Date().toDateString()).getTime();
+  const days = Math.max(0, Math.floor((new Date(deadline).getTime() - today) / 86_400_000));
+  const weeksLeft = days / 7;
+  const need = Math.ceil(hoursLeft / Math.max(weeksLeft, 0.1));
+  const weeks = Math.max(1, Math.round(weeksLeft));
   return `${left} ${weeks} week${weeks === 1 ? "" : "s"} to ${when(deadline)}: about ${need} h a week, against the ${perWeek} you planned.`;
 }
 
