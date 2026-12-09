@@ -232,6 +232,19 @@ class PracticeLog(SQLModel, table=True):
     logged_at: datetime = Field(default_factory=utcnow)
 
 
+class PracticeDone(SQLModel, table=True):
+    """A problem from the curated list (catalogue/problems.yaml) the student
+    ticked as solved. One row per student and problem, so ticking twice counts
+    once. Self-reported, like `PracticeLog`: it moves the problem-solving
+    ladder, never mastery."""
+
+    __tablename__ = "m22_practice_done"
+
+    candidate_id: str = Field(primary_key=True)
+    problem_id: str = Field(primary_key=True)
+    done_at: datetime = Field(default_factory=utcnow)
+
+
 class StudySchedule(SQLModel, table=True):
     """When the student can study for a goal: the timetable is built into it."""
 

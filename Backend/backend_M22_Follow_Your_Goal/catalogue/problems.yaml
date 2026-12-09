@@ -1,0 +1,256 @@
+# Practice problems the plan suggests, by DSA pattern (a concept id from M04's graph) and difficulty.
+#
+# Title and link only; the link is built from `id`, the LeetCode slug. Within a pattern keep the easiest first:
+# file order is suggestion order. `difficulty` is LeetCode's own label. Re-check the whole list against LeetCode with
+#     python -m backend_M22_Follow_Your_Goal.jobs.verify_problems
+problems:
+  # -- hashing -----------------------------------------------------
+  - {id: two-sum, title: "Two Sum", pattern: "concept:hashing", difficulty: easy}
+  - {id: valid-anagram, title: "Valid Anagram", pattern: "concept:hashing", difficulty: easy}
+  - {id: contains-duplicate, title: "Contains Duplicate", pattern: "concept:hashing", difficulty: easy}
+  - {id: group-anagrams, title: "Group Anagrams", pattern: "concept:hashing", difficulty: medium}
+  - {id: top-k-frequent-elements, title: "Top K Frequent Elements", pattern: "concept:hashing", difficulty: medium}
+  - {id: longest-consecutive-sequence, title: "Longest Consecutive Sequence", pattern: "concept:hashing", difficulty: medium}
+  - {id: substring-with-concatenation-of-all-words, title: "Substring with Concatenation of All Words", pattern: "concept:hashing", difficulty: hard}
+  - {id: max-points-on-a-line, title: "Max Points on a Line", pattern: "concept:hashing", difficulty: hard}
+  # -- arrays ------------------------------------------------------
+  - {id: best-time-to-buy-and-sell-stock, title: "Best Time to Buy and Sell Stock", pattern: "concept:arrays", difficulty: easy}
+  - {id: move-zeroes, title: "Move Zeroes", pattern: "concept:arrays", difficulty: easy}
+  - {id: remove-duplicates-from-sorted-array, title: "Remove Duplicates from Sorted Array", pattern: "concept:arrays", difficulty: easy}
+  - {id: product-of-array-except-self, title: "Product of Array Except Self", pattern: "concept:arrays", difficulty: medium}
+  - {id: maximum-subarray, title: "Maximum Subarray", pattern: "concept:arrays", difficulty: medium}
+  - {id: rotate-array, title: "Rotate Array", pattern: "concept:arrays", difficulty: medium}
+  - {id: first-missing-positive, title: "First Missing Positive", pattern: "concept:arrays", difficulty: hard}
+  # -- strings -----------------------------------------------------
+  - {id: reverse-string, title: "Reverse String", pattern: "concept:strings", difficulty: easy}
+  - {id: longest-common-prefix, title: "Longest Common Prefix", pattern: "concept:strings", difficulty: easy}
+  - {id: is-subsequence, title: "Is Subsequence", pattern: "concept:strings", difficulty: easy}
+  - {id: longest-palindromic-substring, title: "Longest Palindromic Substring", pattern: "concept:strings", difficulty: medium}
+  - {id: string-to-integer-atoi, title: "String to Integer (atoi)", pattern: "concept:strings", difficulty: medium}
+  - {id: zigzag-conversion, title: "Zigzag Conversion", pattern: "concept:strings", difficulty: medium}
+  - {id: text-justification, title: "Text Justification", pattern: "concept:strings", difficulty: hard}
+  - {id: shortest-palindrome, title: "Shortest Palindrome", pattern: "concept:strings", difficulty: hard}
+  # -- prefix sums -------------------------------------------------
+  - {id: range-sum-query-immutable, title: "Range Sum Query - Immutable", pattern: "concept:prefix_sums", difficulty: easy}
+  - {id: subarray-sum-equals-k, title: "Subarray Sum Equals K", pattern: "concept:prefix_sums", difficulty: medium}
+  - {id: contiguous-array, title: "Contiguous Array", pattern: "concept:prefix_sums", difficulty: medium}
+  - {id: continuous-subarray-sum, title: "Continuous Subarray Sum", pattern: "concept:prefix_sums", difficulty: medium}
+  - {id: shortest-subarray-with-sum-at-least-k, title: "Shortest Subarray with Sum at Least K", pattern: "concept:prefix_sums", difficulty: hard}
+  # -- two pointers ------------------------------------------------
+  - {id: valid-palindrome, title: "Valid Palindrome", pattern: "concept:two_pointers", difficulty: easy}
+  - {id: squares-of-a-sorted-array, title: "Squares of a Sorted Array", pattern: "concept:two_pointers", difficulty: easy}
+  - {id: two-sum-ii-input-array-is-sorted, title: "Two Sum II - Input Array Is Sorted", pattern: "concept:two_pointers", difficulty: medium}
+  - {id: 3sum, title: "3Sum", pattern: "concept:two_pointers", difficulty: medium}
+  - {id: container-with-most-water, title: "Container With Most Water", pattern: "concept:two_pointers", difficulty: medium}
+  - {id: trapping-rain-water, title: "Trapping Rain Water", pattern: "concept:two_pointers", difficulty: hard}
+  # -- sliding window ----------------------------------------------
+  - {id: maximum-average-subarray-i, title: "Maximum Average Subarray I", pattern: "concept:sliding_window", difficulty: easy}
+  - {id: longest-substring-without-repeating-characters, title: "Longest Substring Without Repeating Characters", pattern: "concept:sliding_window", difficulty: medium}
+  - {id: longest-repeating-character-replacement, title: "Longest Repeating Character Replacement", pattern: "concept:sliding_window", difficulty: medium}
+  - {id: permutation-in-string, title: "Permutation in String", pattern: "concept:sliding_window", difficulty: medium}
+  - {id: minimum-window-substring, title: "Minimum Window Substring", pattern: "concept:sliding_window", difficulty: hard}
+  - {id: sliding-window-maximum, title: "Sliding Window Maximum", pattern: "concept:sliding_window", difficulty: hard}
+  # -- linked lists ------------------------------------------------
+  - {id: reverse-linked-list, title: "Reverse Linked List", pattern: "concept:linked_lists", difficulty: easy}
+  - {id: merge-two-sorted-lists, title: "Merge Two Sorted Lists", pattern: "concept:linked_lists", difficulty: easy}
+  - {id: linked-list-cycle, title: "Linked List Cycle", pattern: "concept:linked_lists", difficulty: easy}
+  - {id: reorder-list, title: "Reorder List", pattern: "concept:linked_lists", difficulty: medium}
+  - {id: remove-nth-node-from-end-of-list, title: "Remove Nth Node From End of List", pattern: "concept:linked_lists", difficulty: medium}
+  - {id: add-two-numbers, title: "Add Two Numbers", pattern: "concept:linked_lists", difficulty: medium}
+  - {id: merge-k-sorted-lists, title: "Merge k Sorted Lists", pattern: "concept:linked_lists", difficulty: hard}
+  - {id: reverse-nodes-in-k-group, title: "Reverse Nodes in k-Group", pattern: "concept:linked_lists", difficulty: hard}
+  # -- stacks ------------------------------------------------------
+  - {id: valid-parentheses, title: "Valid Parentheses", pattern: "concept:stacks", difficulty: easy}
+  - {id: baseball-game, title: "Baseball Game", pattern: "concept:stacks", difficulty: easy}
+  - {id: min-stack, title: "Min Stack", pattern: "concept:stacks", difficulty: medium}
+  - {id: evaluate-reverse-polish-notation, title: "Evaluate Reverse Polish Notation", pattern: "concept:stacks", difficulty: medium}
+  - {id: decode-string, title: "Decode String", pattern: "concept:stacks", difficulty: medium}
+  - {id: basic-calculator, title: "Basic Calculator", pattern: "concept:stacks", difficulty: hard}
+  # -- queues ------------------------------------------------------
+  - {id: number-of-recent-calls, title: "Number of Recent Calls", pattern: "concept:queues", difficulty: easy}
+  - {id: implement-queue-using-stacks, title: "Implement Queue using Stacks", pattern: "concept:queues", difficulty: easy}
+  - {id: design-circular-queue, title: "Design Circular Queue", pattern: "concept:queues", difficulty: medium}
+  - {id: dota2-senate, title: "Dota2 Senate", pattern: "concept:queues", difficulty: medium}
+  - {id: design-circular-deque, title: "Design Circular Deque", pattern: "concept:queues", difficulty: medium}
+  # -- monotonic stack ---------------------------------------------
+  - {id: next-greater-element-i, title: "Next Greater Element I", pattern: "concept:monotonic_stack", difficulty: easy}
+  - {id: daily-temperatures, title: "Daily Temperatures", pattern: "concept:monotonic_stack", difficulty: medium}
+  - {id: next-greater-element-ii, title: "Next Greater Element II", pattern: "concept:monotonic_stack", difficulty: medium}
+  - {id: online-stock-span, title: "Online Stock Span", pattern: "concept:monotonic_stack", difficulty: medium}
+  - {id: largest-rectangle-in-histogram, title: "Largest Rectangle in Histogram", pattern: "concept:monotonic_stack", difficulty: hard}
+  - {id: maximal-rectangle, title: "Maximal Rectangle", pattern: "concept:monotonic_stack", difficulty: hard}
+  # -- heaps -------------------------------------------------------
+  - {id: kth-largest-element-in-a-stream, title: "Kth Largest Element in a Stream", pattern: "concept:heaps", difficulty: easy}
+  - {id: last-stone-weight, title: "Last Stone Weight", pattern: "concept:heaps", difficulty: easy}
+  - {id: kth-largest-element-in-an-array, title: "Kth Largest Element in an Array", pattern: "concept:heaps", difficulty: medium}
+  - {id: k-closest-points-to-origin, title: "K Closest Points to Origin", pattern: "concept:heaps", difficulty: medium}
+  - {id: task-scheduler, title: "Task Scheduler", pattern: "concept:heaps", difficulty: medium}
+  - {id: find-median-from-data-stream, title: "Find Median from Data Stream", pattern: "concept:heaps", difficulty: hard}
+  - {id: ipo, title: "IPO", pattern: "concept:heaps", difficulty: hard}
+  # -- sorting -----------------------------------------------------
+  - {id: relative-sort-array, title: "Relative Sort Array", pattern: "concept:sorting", difficulty: easy}
+  - {id: height-checker, title: "Height Checker", pattern: "concept:sorting", difficulty: easy}
+  - {id: sort-colors, title: "Sort Colors", pattern: "concept:sorting", difficulty: medium}
+  - {id: sort-an-array, title: "Sort an Array", pattern: "concept:sorting", difficulty: medium}
+  - {id: largest-number, title: "Largest Number", pattern: "concept:sorting", difficulty: medium}
+  - {id: maximum-gap, title: "Maximum Gap", pattern: "concept:sorting", difficulty: hard}
+  - {id: count-of-smaller-numbers-after-self, title: "Count of Smaller Numbers After Self", pattern: "concept:sorting", difficulty: hard}
+  # -- binary search -----------------------------------------------
+  - {id: binary-search, title: "Binary Search", pattern: "concept:binary_search", difficulty: easy}
+  - {id: search-insert-position, title: "Search Insert Position", pattern: "concept:binary_search", difficulty: easy}
+  - {id: sqrtx, title: "Sqrt(x)", pattern: "concept:binary_search", difficulty: easy}
+  - {id: search-in-rotated-sorted-array, title: "Search in Rotated Sorted Array", pattern: "concept:binary_search", difficulty: medium}
+  - {id: find-minimum-in-rotated-sorted-array, title: "Find Minimum in Rotated Sorted Array", pattern: "concept:binary_search", difficulty: medium}
+  - {id: search-a-2d-matrix, title: "Search a 2D Matrix", pattern: "concept:binary_search", difficulty: medium}
+  - {id: median-of-two-sorted-arrays, title: "Median of Two Sorted Arrays", pattern: "concept:binary_search", difficulty: hard}
+  # -- binary search on answer -------------------------------------
+  - {id: guess-number-higher-or-lower, title: "Guess Number Higher or Lower", pattern: "concept:binary_search_on_answer", difficulty: easy}
+  - {id: arranging-coins, title: "Arranging Coins", pattern: "concept:binary_search_on_answer", difficulty: easy}
+  - {id: koko-eating-bananas, title: "Koko Eating Bananas", pattern: "concept:binary_search_on_answer", difficulty: medium}
+  - {id: capacity-to-ship-packages-within-d-days, title: "Capacity To Ship Packages Within D Days", pattern: "concept:binary_search_on_answer", difficulty: medium}
+  - {id: minimum-number-of-days-to-make-m-bouquets, title: "Minimum Number of Days to Make m Bouquets", pattern: "concept:binary_search_on_answer", difficulty: medium}
+  - {id: split-array-largest-sum, title: "Split Array Largest Sum", pattern: "concept:binary_search_on_answer", difficulty: hard}
+  # -- recursion ---------------------------------------------------
+  - {id: fibonacci-number, title: "Fibonacci Number", pattern: "concept:recursion", difficulty: easy}
+  - {id: power-of-two, title: "Power of Two", pattern: "concept:recursion", difficulty: easy}
+  - {id: powx-n, title: "Pow(x, n)", pattern: "concept:recursion", difficulty: medium}
+  - {id: k-th-symbol-in-grammar, title: "K-th Symbol in Grammar", pattern: "concept:recursion", difficulty: medium}
+  - {id: different-ways-to-add-parentheses, title: "Different Ways to Add Parentheses", pattern: "concept:recursion", difficulty: medium}
+  - {id: scramble-string, title: "Scramble String", pattern: "concept:recursion", difficulty: hard}
+  # -- backtracking ------------------------------------------------
+  - {id: binary-watch, title: "Binary Watch", pattern: "concept:backtracking", difficulty: easy}
+  - {id: subsets, title: "Subsets", pattern: "concept:backtracking", difficulty: medium}
+  - {id: permutations, title: "Permutations", pattern: "concept:backtracking", difficulty: medium}
+  - {id: combination-sum, title: "Combination Sum", pattern: "concept:backtracking", difficulty: medium}
+  - {id: word-search, title: "Word Search", pattern: "concept:backtracking", difficulty: medium}
+  - {id: generate-parentheses, title: "Generate Parentheses", pattern: "concept:backtracking", difficulty: medium}
+  - {id: palindrome-partitioning, title: "Palindrome Partitioning", pattern: "concept:backtracking", difficulty: medium}
+  - {id: n-queens, title: "N-Queens", pattern: "concept:backtracking", difficulty: hard}
+  - {id: sudoku-solver, title: "Sudoku Solver", pattern: "concept:backtracking", difficulty: hard}
+  # -- dynamic programming -----------------------------------------
+  - {id: climbing-stairs, title: "Climbing Stairs", pattern: "concept:dynamic_programming", difficulty: easy}
+  - {id: min-cost-climbing-stairs, title: "Min Cost Climbing Stairs", pattern: "concept:dynamic_programming", difficulty: easy}
+  - {id: n-th-tribonacci-number, title: "N-th Tribonacci Number", pattern: "concept:dynamic_programming", difficulty: easy}
+  - {id: house-robber, title: "House Robber", pattern: "concept:dynamic_programming", difficulty: medium}
+  - {id: coin-change, title: "Coin Change", pattern: "concept:dynamic_programming", difficulty: medium}
+  - {id: word-break, title: "Word Break", pattern: "concept:dynamic_programming", difficulty: medium}
+  - {id: regular-expression-matching, title: "Regular Expression Matching", pattern: "concept:dynamic_programming", difficulty: hard}
+  - {id: burst-balloons, title: "Burst Balloons", pattern: "concept:dynamic_programming", difficulty: hard}
+  # -- dp on grids -------------------------------------------------
+  - {id: unique-paths, title: "Unique Paths", pattern: "concept:dp_on_grids", difficulty: medium}
+  - {id: minimum-path-sum, title: "Minimum Path Sum", pattern: "concept:dp_on_grids", difficulty: medium}
+  - {id: unique-paths-ii, title: "Unique Paths II", pattern: "concept:dp_on_grids", difficulty: medium}
+  - {id: maximal-square, title: "Maximal Square", pattern: "concept:dp_on_grids", difficulty: medium}
+  - {id: triangle, title: "Triangle", pattern: "concept:dp_on_grids", difficulty: medium}
+  - {id: dungeon-game, title: "Dungeon Game", pattern: "concept:dp_on_grids", difficulty: hard}
+  - {id: cherry-pickup, title: "Cherry Pickup", pattern: "concept:dp_on_grids", difficulty: hard}
+  # -- knapsack ----------------------------------------------------
+  - {id: partition-equal-subset-sum, title: "Partition Equal Subset Sum", pattern: "concept:knapsack", difficulty: medium}
+  - {id: target-sum, title: "Target Sum", pattern: "concept:knapsack", difficulty: medium}
+  - {id: coin-change-ii, title: "Coin Change II", pattern: "concept:knapsack", difficulty: medium}
+  - {id: ones-and-zeroes, title: "Ones and Zeroes", pattern: "concept:knapsack", difficulty: medium}
+  - {id: profitable-schemes, title: "Profitable Schemes", pattern: "concept:knapsack", difficulty: hard}
+  # -- longest increasing subsequence ------------------------------
+  - {id: longest-continuous-increasing-subsequence, title: "Longest Continuous Increasing Subsequence", pattern: "concept:longest_increasing_subsequence", difficulty: easy}
+  - {id: longest-increasing-subsequence, title: "Longest Increasing Subsequence", pattern: "concept:longest_increasing_subsequence", difficulty: medium}
+  - {id: number-of-longest-increasing-subsequence, title: "Number of Longest Increasing Subsequence", pattern: "concept:longest_increasing_subsequence", difficulty: medium}
+  - {id: largest-divisible-subset, title: "Largest Divisible Subset", pattern: "concept:longest_increasing_subsequence", difficulty: medium}
+  - {id: maximum-length-of-pair-chain, title: "Maximum Length of Pair Chain", pattern: "concept:longest_increasing_subsequence", difficulty: medium}
+  - {id: russian-doll-envelopes, title: "Russian Doll Envelopes", pattern: "concept:longest_increasing_subsequence", difficulty: hard}
+  # -- greedy ------------------------------------------------------
+  - {id: assign-cookies, title: "Assign Cookies", pattern: "concept:greedy", difficulty: easy}
+  - {id: lemonade-change, title: "Lemonade Change", pattern: "concept:greedy", difficulty: easy}
+  - {id: best-time-to-buy-and-sell-stock-ii, title: "Best Time to Buy and Sell Stock II", pattern: "concept:greedy", difficulty: medium}
+  - {id: jump-game, title: "Jump Game", pattern: "concept:greedy", difficulty: medium}
+  - {id: jump-game-ii, title: "Jump Game II", pattern: "concept:greedy", difficulty: medium}
+  - {id: gas-station, title: "Gas Station", pattern: "concept:greedy", difficulty: medium}
+  - {id: candy, title: "Candy", pattern: "concept:greedy", difficulty: hard}
+  - {id: patching-array, title: "Patching Array", pattern: "concept:greedy", difficulty: hard}
+  # -- interval scheduling -----------------------------------------
+  - {id: summary-ranges, title: "Summary Ranges", pattern: "concept:interval_scheduling", difficulty: easy}
+  - {id: merge-intervals, title: "Merge Intervals", pattern: "concept:interval_scheduling", difficulty: medium}
+  - {id: insert-interval, title: "Insert Interval", pattern: "concept:interval_scheduling", difficulty: medium}
+  - {id: non-overlapping-intervals, title: "Non-overlapping Intervals", pattern: "concept:interval_scheduling", difficulty: medium}
+  - {id: minimum-number-of-arrows-to-burst-balloons, title: "Minimum Number of Arrows to Burst Balloons", pattern: "concept:interval_scheduling", difficulty: medium}
+  - {id: data-stream-as-disjoint-intervals, title: "Data Stream as Disjoint Intervals", pattern: "concept:interval_scheduling", difficulty: hard}
+  - {id: the-skyline-problem, title: "The Skyline Problem", pattern: "concept:interval_scheduling", difficulty: hard}
+  # -- trees -------------------------------------------------------
+  - {id: maximum-depth-of-binary-tree, title: "Maximum Depth of Binary Tree", pattern: "concept:trees", difficulty: easy}
+  - {id: invert-binary-tree, title: "Invert Binary Tree", pattern: "concept:trees", difficulty: easy}
+  - {id: same-tree, title: "Same Tree", pattern: "concept:trees", difficulty: easy}
+  - {id: diameter-of-binary-tree, title: "Diameter of Binary Tree", pattern: "concept:trees", difficulty: easy}
+  - {id: lowest-common-ancestor-of-a-binary-tree, title: "Lowest Common Ancestor of a Binary Tree", pattern: "concept:trees", difficulty: medium}
+  - {id: count-good-nodes-in-binary-tree, title: "Count Good Nodes in Binary Tree", pattern: "concept:trees", difficulty: medium}
+  - {id: construct-binary-tree-from-preorder-and-inorder-traversal, title: "Construct Binary Tree from Preorder and Inorder Traversal", pattern: "concept:trees", difficulty: medium}
+  - {id: binary-tree-maximum-path-sum, title: "Binary Tree Maximum Path Sum", pattern: "concept:trees", difficulty: hard}
+  - {id: serialize-and-deserialize-binary-tree, title: "Serialize and Deserialize Binary Tree", pattern: "concept:trees", difficulty: hard}
+  # -- tree traversals ---------------------------------------------
+  - {id: binary-tree-inorder-traversal, title: "Binary Tree Inorder Traversal", pattern: "concept:tree_traversals", difficulty: easy}
+  - {id: binary-tree-preorder-traversal, title: "Binary Tree Preorder Traversal", pattern: "concept:tree_traversals", difficulty: easy}
+  - {id: binary-tree-postorder-traversal, title: "Binary Tree Postorder Traversal", pattern: "concept:tree_traversals", difficulty: easy}
+  - {id: binary-tree-level-order-traversal, title: "Binary Tree Level Order Traversal", pattern: "concept:tree_traversals", difficulty: medium}
+  - {id: binary-tree-right-side-view, title: "Binary Tree Right Side View", pattern: "concept:tree_traversals", difficulty: medium}
+  - {id: binary-tree-zigzag-level-order-traversal, title: "Binary Tree Zigzag Level Order Traversal", pattern: "concept:tree_traversals", difficulty: medium}
+  - {id: vertical-order-traversal-of-a-binary-tree, title: "Vertical Order Traversal of a Binary Tree", pattern: "concept:tree_traversals", difficulty: hard}
+  # -- binary search trees -----------------------------------------
+  - {id: search-in-a-binary-search-tree, title: "Search in a Binary Search Tree", pattern: "concept:binary_search_trees", difficulty: easy}
+  - {id: convert-sorted-array-to-binary-search-tree, title: "Convert Sorted Array to Binary Search Tree", pattern: "concept:binary_search_trees", difficulty: easy}
+  - {id: minimum-absolute-difference-in-bst, title: "Minimum Absolute Difference in BST", pattern: "concept:binary_search_trees", difficulty: easy}
+  - {id: validate-binary-search-tree, title: "Validate Binary Search Tree", pattern: "concept:binary_search_trees", difficulty: medium}
+  - {id: kth-smallest-element-in-a-bst, title: "Kth Smallest Element in a BST", pattern: "concept:binary_search_trees", difficulty: medium}
+  - {id: delete-node-in-a-bst, title: "Delete Node in a BST", pattern: "concept:binary_search_trees", difficulty: medium}
+  # -- tries -------------------------------------------------------
+  - {id: implement-trie-prefix-tree, title: "Implement Trie (Prefix Tree)", pattern: "concept:tries", difficulty: medium}
+  - {id: design-add-and-search-words-data-structure, title: "Design Add and Search Words Data Structure", pattern: "concept:tries", difficulty: medium}
+  - {id: replace-words, title: "Replace Words", pattern: "concept:tries", difficulty: medium}
+  - {id: map-sum-pairs, title: "Map Sum Pairs", pattern: "concept:tries", difficulty: medium}
+  - {id: word-search-ii, title: "Word Search II", pattern: "concept:tries", difficulty: hard}
+  - {id: prefix-and-suffix-search, title: "Prefix and Suffix Search", pattern: "concept:tries", difficulty: hard}
+  # -- graph traversal bfs -----------------------------------------
+  - {id: flood-fill, title: "Flood Fill", pattern: "concept:graph_traversal_bfs", difficulty: easy}
+  - {id: rotting-oranges, title: "Rotting Oranges", pattern: "concept:graph_traversal_bfs", difficulty: medium}
+  - {id: shortest-path-in-binary-matrix, title: "Shortest Path in Binary Matrix", pattern: "concept:graph_traversal_bfs", difficulty: medium}
+  - {id: open-the-lock, title: "Open the Lock", pattern: "concept:graph_traversal_bfs", difficulty: medium}
+  - {id: word-ladder, title: "Word Ladder", pattern: "concept:graph_traversal_bfs", difficulty: hard}
+  - {id: shortest-path-to-get-all-keys, title: "Shortest Path to Get All Keys", pattern: "concept:graph_traversal_bfs", difficulty: hard}
+  # -- graph traversal dfs -----------------------------------------
+  - {id: find-if-path-exists-in-graph, title: "Find if Path Exists in Graph", pattern: "concept:graph_traversal_dfs", difficulty: easy}
+  - {id: number-of-islands, title: "Number of Islands", pattern: "concept:graph_traversal_dfs", difficulty: medium}
+  - {id: max-area-of-island, title: "Max Area of Island", pattern: "concept:graph_traversal_dfs", difficulty: medium}
+  - {id: clone-graph, title: "Clone Graph", pattern: "concept:graph_traversal_dfs", difficulty: medium}
+  - {id: pacific-atlantic-water-flow, title: "Pacific Atlantic Water Flow", pattern: "concept:graph_traversal_dfs", difficulty: medium}
+  - {id: surrounded-regions, title: "Surrounded Regions", pattern: "concept:graph_traversal_dfs", difficulty: medium}
+  - {id: longest-increasing-path-in-a-matrix, title: "Longest Increasing Path in a Matrix", pattern: "concept:graph_traversal_dfs", difficulty: hard}
+  - {id: making-a-large-island, title: "Making A Large Island", pattern: "concept:graph_traversal_dfs", difficulty: hard}
+  # -- topological sort --------------------------------------------
+  - {id: course-schedule, title: "Course Schedule", pattern: "concept:topological_sort", difficulty: medium}
+  - {id: course-schedule-ii, title: "Course Schedule II", pattern: "concept:topological_sort", difficulty: medium}
+  - {id: find-eventual-safe-states, title: "Find Eventual Safe States", pattern: "concept:topological_sort", difficulty: medium}
+  - {id: minimum-height-trees, title: "Minimum Height Trees", pattern: "concept:topological_sort", difficulty: medium}
+  - {id: parallel-courses-iii, title: "Parallel Courses III", pattern: "concept:topological_sort", difficulty: hard}
+  - {id: sort-items-by-groups-respecting-dependencies, title: "Sort Items by Groups Respecting Dependencies", pattern: "concept:topological_sort", difficulty: hard}
+  # -- shortest paths ----------------------------------------------
+  - {id: network-delay-time, title: "Network Delay Time", pattern: "concept:shortest_paths", difficulty: medium}
+  - {id: cheapest-flights-within-k-stops, title: "Cheapest Flights Within K Stops", pattern: "concept:shortest_paths", difficulty: medium}
+  - {id: path-with-minimum-effort, title: "Path With Minimum Effort", pattern: "concept:shortest_paths", difficulty: medium}
+  - {id: path-with-maximum-probability, title: "Path with Maximum Probability", pattern: "concept:shortest_paths", difficulty: medium}
+  - {id: swim-in-rising-water, title: "Swim in Rising Water", pattern: "concept:shortest_paths", difficulty: hard}
+  - {id: minimum-cost-to-reach-destination-in-time, title: "Minimum Cost to Reach Destination in Time", pattern: "concept:shortest_paths", difficulty: hard}
+  # -- union find --------------------------------------------------
+  - {id: number-of-provinces, title: "Number of Provinces", pattern: "concept:union_find", difficulty: medium}
+  - {id: redundant-connection, title: "Redundant Connection", pattern: "concept:union_find", difficulty: medium}
+  - {id: accounts-merge, title: "Accounts Merge", pattern: "concept:union_find", difficulty: medium}
+  - {id: most-stones-removed-with-same-row-or-column, title: "Most Stones Removed with Same Row or Column", pattern: "concept:union_find", difficulty: medium}
+  - {id: smallest-string-with-swaps, title: "Smallest String With Swaps", pattern: "concept:union_find", difficulty: medium}
+  - {id: checking-existence-of-edge-length-limited-paths, title: "Checking Existence of Edge Length Limited Paths", pattern: "concept:union_find", difficulty: hard}
+  # -- bit manipulation --------------------------------------------
+  - {id: single-number, title: "Single Number", pattern: "concept:bit_manipulation", difficulty: easy}
+  - {id: number-of-1-bits, title: "Number of 1 Bits", pattern: "concept:bit_manipulation", difficulty: easy}
+  - {id: counting-bits, title: "Counting Bits", pattern: "concept:bit_manipulation", difficulty: easy}
+  - {id: reverse-bits, title: "Reverse Bits", pattern: "concept:bit_manipulation", difficulty: easy}
+  - {id: missing-number, title: "Missing Number", pattern: "concept:bit_manipulation", difficulty: easy}
+  - {id: sum-of-two-integers, title: "Sum of Two Integers", pattern: "concept:bit_manipulation", difficulty: medium}
+  - {id: single-number-ii, title: "Single Number II", pattern: "concept:bit_manipulation", difficulty: medium}
+  - {id: bitwise-and-of-numbers-range, title: "Bitwise AND of Numbers Range", pattern: "concept:bit_manipulation", difficulty: medium}
+  - {id: maximum-xor-of-two-numbers-in-an-array, title: "Maximum XOR of Two Numbers in an Array", pattern: "concept:bit_manipulation", difficulty: medium}
+  - {id: maximum-xor-with-an-element-from-array, title: "Maximum XOR With an Element From Array", pattern: "concept:bit_manipulation", difficulty: hard}
