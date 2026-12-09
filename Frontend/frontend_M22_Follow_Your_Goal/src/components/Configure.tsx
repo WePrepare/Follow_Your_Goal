@@ -66,9 +66,15 @@ export function Configure() {
 
   if (!roleId) {
     return (
-      <div className="mx-auto max-w-3xl px-6 py-12">
-        <ErrorNote message="Pick a role first." />
-        <Link to="/goals/explore" className="mt-4 inline-block text-sm font-medium text-brand">Explore roles →</Link>
+      // Not an error: a goal starts from a role, and none is picked yet (2026-12-10: this was a red error box with no title).
+      <div className="mx-auto w-full max-w-3xl px-6 py-8">
+        <PageHeader title="Set a goal" subtitle="A goal starts from a role: pick the one you are aiming for, then choose your stack, level and time." />
+        <Link
+          to="/goals/explore"
+          className="mt-6 inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-on-brand hover:bg-brand-hover"
+        >
+          Explore roles <Icon name="arrowRight" size={15} />
+        </Link>
       </div>
     );
   }
