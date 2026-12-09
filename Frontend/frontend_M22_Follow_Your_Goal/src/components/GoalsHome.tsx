@@ -164,7 +164,7 @@ function Goals({ data }: { data: Overview }) {
         {active.length === 1 && (
           <Link
             to="/goals/explore"
-            className="order-last flex flex-col justify-center rounded-2xl border border-dashed border-line p-5 text-sm text-ink-soft transition hover:border-brand-line hover:text-ink md:col-span-1 xl:col-span-2"
+            className="order-last flex flex-col justify-center rounded-2xl border border-dashed border-line p-5 text-sm text-ink-soft transition hover:border-brand-line hover:text-ink"
           >
             <span className="font-medium text-ink">A second goal?</span>
             <span className="mt-1 max-w-md leading-relaxed">
@@ -177,7 +177,7 @@ function Goals({ data }: { data: Overview }) {
           </Link>
         )}
         {active.map((g) => (
-          <Link key={g.id} to={`/goals/${g.id}`} className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-glow">
+          <Link key={g.id} to={`/goals/${g.id}`} className={`group flex flex-col rounded-2xl border border-line bg-surface p-5 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-glow ${active.length === 1 ? "xl:col-span-2" : ""}`}>
             <div className="flex items-start gap-4">
               <Ring value={g.readiness ?? 0} size={84} stroke={8} label="ready" />
               <div className="min-w-0 flex-1">
