@@ -1,0 +1,89 @@
+# Every push to main and every pull request: lint, tests and a typecheck (2026-12-10).
+# Until now no CI ran this repo's 132 tests (Deployment_Analysis register M3): a PR that broke them
+# merged green. The suites need the network only to install, and no API key.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend · ruff + pytest
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Follow_Your_Goal/Backend
+    steps:
+      # Checked out under its own name, the way the platform lays repos side by side.
+      - uses: actions/checkout@v4
+        with:
+          path: Follow_Your_Goal
+          persist-credentials: false
+      # Private since 2026-12-02, and a run's own token reads only this repo. A read-only
+      # token (fine-grained, Contents: read; this repo's secret) lets pip and npm fetch
+      # Platform_Core, which both do with git. A sibling checkout passes it as `token`.
+      - name: Read the platform's private repos
+        env:
+          READ_TOKEN: ${{ secrets.WEPREPARE_READ_TOKEN }}
+        run: |
+          if [ -z "$READ_TOKEN" ]; then echo "::error::Add the WEPREPARE_READ_TOKEN secret to this repo (Settings > Secrets and variables > Actions)"; exit 1; fi
+          for from in "https://github.com/" "ssh://git@github.com/" "git@github.com:"; do
+            git config --global --add url."https://x-access-token:${READ_TOKEN}@github.com/".insteadOf "$from"
+          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: Follow_Your_Goal/Backend/pyproject.toml
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          # ruff pinned so a new release's rules never turn main red on their own.
+          python -m pip install -e ".[dev]" "ruff==0.17.1"
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        run: python -m pytest -q
+
+  frontend:
+    name: Frontend · typecheck + build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Private since 2026-12-02, and a run's own token reads only this repo. A read-only
+      # token (fine-grained, Contents: read; this repo's secret) lets pip and npm fetch
+      # Platform_Core, which both do with git. A sibling checkout passes it as `token`.
+      - name: Read the platform's private repos
+        env:
+          READ_TOKEN: ${{ secrets.WEPREPARE_READ_TOKEN }}
+        run: |
+          if [ -z "$READ_TOKEN" ]; then echo "::error::Add the WEPREPARE_READ_TOKEN secret to this repo (Settings > Secrets and variables > Actions)"; exit 1; fi
+          for from in "https://github.com/" "ssh://git@github.com/" "git@github.com:"; do
+            git config --global --add url."https://x-access-token:${READ_TOKEN}@github.com/".insteadOf "$from"
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test --if-present
+      - run: npm run build
