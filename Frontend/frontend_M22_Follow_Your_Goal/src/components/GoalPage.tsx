@@ -93,7 +93,7 @@ export function GoalPage() {
         </button>
       )}
 
-      <nav className="sticky top-14 z-10 -mx-6 mt-4 overflow-x-auto border-b border-line bg-canvas/90 px-6 backdrop-blur" aria-label="Goal sections">
+      <nav className="sticky top-14 z-10 mt-4 overflow-x-auto border-b border-line bg-canvas" aria-label="Goal sections">
         <div className="flex gap-1">
           {TABS.map((t) => (
             <button
