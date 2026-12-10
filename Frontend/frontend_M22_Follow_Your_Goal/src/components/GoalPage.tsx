@@ -74,7 +74,7 @@ export function GoalPage() {
             <Icon name="refresh" size={14} className={sync.isPending ? "animate-spin" : ""} /> {sync.isPending ? "Reading…" : "Refresh evidence"}
           </GhostButton>
           {g.status === "active" ? (
-            <GhostButton onClick={() => update.mutate({ status: "paused" })}>Pause</GhostButton>
+            <GhostButton onClick={() => update.mutate({ status: "paused" })}>Pause this goal</GhostButton>
           ) : (
             <GhostButton onClick={() => update.mutate({ status: "active" })}>Resume</GhostButton>
           )}
