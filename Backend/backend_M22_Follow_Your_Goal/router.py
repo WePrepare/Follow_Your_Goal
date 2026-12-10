@@ -310,6 +310,16 @@ def create_goal(body: GoalRequest, engine: EngineDep, reader: ReaderDep, who: St
 # ── for other modules (declared before /{goal_id}) ─────────────────────────
 
 
+@router.delete("/candidate/{candidate_id}", tags=["rights"])
+def erase_candidate(candidate_id: str, db: SessionDep, request: Request) -> dict:
+    """Settings' "Delete everything", M22's part (2026-12-10): every goal, its versions, plans,
+    practice log and interview attempts held on this student. The student or an admin only."""
+    from .erase import erase
+
+    require_candidate(principal_from_headers(dict(request.headers)), candidate_id)
+    return {"module": "M22", "candidate_id": candidate_id, "deleted": erase(db, candidate_id)}
+
+
 @router.get("/context/{candidate_id}")
 def goal_context(candidate_id: str, db: SessionDep, reader: ReaderDep, request: Request) -> dict:
     """The Goal Context every module reads to be goal-aware. A module calling
