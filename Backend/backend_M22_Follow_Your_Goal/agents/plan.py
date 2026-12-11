@@ -786,7 +786,7 @@ def ics(timetable: Timetable, *, title: str, stamp: datetime) -> str:
     def esc(text: str) -> str:
         return text.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
-    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AI Interviewer//Follow Your Goal//EN", "CALSCALE:GREGORIAN"]
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//WePrepare//Follow Your Goal//EN", "CALSCALE:GREGORIAN"]
     for day in timetable.plan:
         for n, s in enumerate(day.sessions):
             begin = f"{s.day:%Y%m%d}T{s.start.replace(':', '')}00"
