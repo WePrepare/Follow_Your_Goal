@@ -14,6 +14,7 @@ import { Breakdown, Meter, Panel, Stat, StatusPill, areaColor, when } from "../u
 export function OverviewTab({ d, go }: { d: Dashboard; go: Go }) {
   const r = d.readiness;
   const areaOrder = Object.keys(d.graph_summary.areas);
+  const weakest = d.weakest.filter((w) => !d.strongest.some((st) => st.concept_id === w.concept_id));
   return (
     <div className="space-y-6">
       <NextAction d={d} go={go} />
@@ -93,12 +94,18 @@ export function OverviewTab({ d, go }: { d: Dashboard; go: Go }) {
             </ul>
           )}
         </Panel>
+        {/* Round 3: with only a few topics measured, the same ones were listed as both strongest and weakest.
+            A topic shows on one side only. */}
         <Panel title="Weakest">
-          {d.weakest.length === 0 ? (
-            <p className="text-sm text-ink-soft">No marked answer has fallen short yet.</p>
+          {weakest.length === 0 ? (
+            <p className="text-sm text-ink-soft">
+              {d.weakest.length > 0
+                ? "Too few topics measured to tell your weakest from your strongest yet. A goal interview fills this in."
+                : "No marked answer has fallen short yet."}
+            </p>
           ) : (
             <ul className="space-y-3">
-              {d.weakest.map((c) => (
+              {weakest.map((c) => (
                 <li key={c.concept_id}>
                   <div className="mb-1 flex items-center justify-between gap-2 text-sm">
                     <span className="truncate text-ink">{c.name}</span>
