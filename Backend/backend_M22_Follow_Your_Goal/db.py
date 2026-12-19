@@ -4,9 +4,10 @@ through `M22_DATABASE_URL` like every module."""
 from __future__ import annotations
 
 from collections.abc import Iterator
+from pathlib import Path
 
 from sqlalchemy import event
-from sqlmodel import Session, SQLModel, create_engine
+from sqlmodel import Session, create_engine
 
 from . import config
 
@@ -30,10 +31,21 @@ def make_engine(url: str | None = None):
 engine = make_engine()
 
 
+MIGRATIONS = Path(__file__).with_name("migrations")
+
+
 def init(target=None) -> None:
+    """Bring the schema to the newest revision in migrations/. Idempotent.
+
+    Until 2026-12-20 this was create_all, which never changes a table that exists,
+    so a column added to a model never reached a running database. A database made
+    that way is stamped at the baseline on its next start and kept as it is
+    (Platform_Core `ai_core.migrate`)."""
+    from ai_core.migrate import upgrade
+
     from . import models  # noqa: F401 - registers the tables
 
-    SQLModel.metadata.create_all(target or engine)
+    upgrade("m22", target or engine, str(MIGRATIONS), baseline="0001")
 
 
 def get_session() -> Iterator[Session]:
