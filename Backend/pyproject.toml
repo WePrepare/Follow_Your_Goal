@@ -13,7 +13,7 @@ dependencies = [
     "uvicorn[standard]>=0.30",
     "pyyaml>=6",
     # Shared platform foundation, PINNED BY TAG like every module.
-    "ai-core @ git+https://github.com/WePrepare/Platform_Core@v0.43.1#subdirectory=python",
+    "ai-core @ git+https://github.com/WePrepare/Platform_Core@v0.46.1#subdirectory=python",
 ]
 
 [project.optional-dependencies]

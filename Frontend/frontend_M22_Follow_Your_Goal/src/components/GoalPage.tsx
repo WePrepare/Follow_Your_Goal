@@ -74,7 +74,7 @@ export function GoalPage() {
             <Icon name="refresh" size={14} className={sync.isPending ? "animate-spin" : ""} /> {sync.isPending ? "Reading…" : "Refresh evidence"}
           </GhostButton>
           {g.status === "active" ? (
-            <GhostButton onClick={() => update.mutate({ status: "paused" })}>Pause</GhostButton>
+            <GhostButton onClick={() => update.mutate({ status: "paused" })}>Pause this goal</GhostButton>
           ) : (
             <GhostButton onClick={() => update.mutate({ status: "active" })}>Resume</GhostButton>
           )}
@@ -93,7 +93,7 @@ export function GoalPage() {
         </button>
       )}
 
-      <nav className="sticky top-14 z-10 -mx-6 mt-4 overflow-x-auto border-b border-line bg-canvas/90 px-6 backdrop-blur" aria-label="Goal sections">
+      <nav className="sticky top-14 z-10 mt-4 overflow-x-auto border-b border-line bg-canvas" aria-label="Goal sections">
         <div className="flex gap-1">
           {TABS.map((t) => (
             <button

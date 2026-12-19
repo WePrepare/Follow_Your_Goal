@@ -141,13 +141,43 @@ function FirstGoal({ profileRole }: { profileRole?: string | null }) {
   );
 }
 
+/** "About 567 h of work left. 12 weeks to 1 Mar: about 47 h a week, against the 10 you planned." */
+function paceLine(hoursLeft: number | undefined, deadline: string | null, perWeek: number): string {
+  if (!hoursLeft) return "";
+  const left = `About ${Math.round(hoursLeft)} h of work left.`;
+  if (!deadline) return `${left} At ${perWeek} h a week, about ${Math.max(1, Math.ceil(hoursLeft / Math.max(perWeek, 1)))} weeks.`;
+  // The backend's own sum (agents/roadmap.py): whole days to the deadline over 7, and hours left over
+  // that, rounded up, so the card and the goal's page give the same number.
+  const today = new Date(new Date().toDateString()).getTime();
+  const days = Math.max(0, Math.floor((new Date(deadline).getTime() - today) / 86_400_000));
+  const weeksLeft = days / 7;
+  const need = Math.ceil(hoursLeft / Math.max(weeksLeft, 0.1));
+  const weeks = Math.max(1, Math.round(weeksLeft));
+  return `${left} ${weeks} week${weeks === 1 ? "" : "s"} to ${when(deadline)}: about ${need} h a week, against the ${perWeek} you planned.`;
+}
+
 function Goals({ data }: { data: Overview }) {
   const active = data.goals.filter((g) => g.status === "active");
   return (
     <>
       <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {active.length === 1 && (
+          <Link
+            to="/goals/explore"
+            className="order-last flex flex-col justify-center rounded-2xl border border-dashed border-line p-5 text-sm text-ink-soft transition hover:border-brand-line hover:text-ink"
+          >
+            <span className="font-medium text-ink">A second goal?</span>
+            <span className="mt-1 max-w-md leading-relaxed">
+              Many students aim at two roles. What they share is learned once and counted for both — browse the
+              roles the placement portal has posted.
+            </span>
+            <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-brand">
+              Explore roles <Icon name="arrowRight" size={13} />
+            </span>
+          </Link>
+        )}
         {active.map((g) => (
-          <Link key={g.id} to={`/goals/${g.id}`} className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-glow">
+          <Link key={g.id} to={`/goals/${g.id}`} className={`group flex flex-col rounded-2xl border border-line bg-surface p-5 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-glow ${active.length === 1 ? "xl:col-span-2" : ""}`}>
             <div className="flex items-start gap-4">
               <Ring value={g.readiness ?? 0} size={84} stroke={8} label="ready" />
               <div className="min-w-0 flex-1">
@@ -168,16 +198,21 @@ function Goals({ data }: { data: Overview }) {
             </div>
             {g.next_action && (
               <div className="mt-4 rounded-xl bg-surface-sunken p-3">
-                <div className="text-[11px] font-medium uppercase tracking-wide text-ink-faint">Next</div>
+                <div className="text-xs font-medium text-ink-faint">Next</div>
                 <div className="mt-0.5 text-sm font-medium text-ink">{g.next_action.title}</div>
                 <p className="mt-0.5 line-clamp-2 text-xs text-ink-soft">{g.next_action.body}</p>
               </div>
             )}
-            <div className="mt-auto pt-4 text-xs text-ink-faint">{g.hours_left ? `about ${Math.round(g.hours_left)} h of work left` : ""}</div>
+            {/* 2026-12-10: why the badge says what it says — the sum behind it, on the card. */}
+            <p className={`mt-auto pt-4 text-xs leading-relaxed ${g.feasibility === "over" ? "text-ink-soft" : "text-ink-faint"}`}>
+              {paceLine(g.hours_left, g.deadline, g.hours_per_week)}
+            </p>
           </Link>
         ))}
       </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+      {/* With one goal and nothing shared, "Shared between goals" only repeated the invitation above;
+          the week takes the row. */}
+      <div className={`mt-6 grid gap-6 ${data.shared.length > 0 || active.length > 1 ? "lg:grid-cols-[minmax(0,1fr)_380px]" : ""}`}>
         <Panel title="This week" action={<span className="text-xs text-ink-faint">{data.week.hours} h across your goals</span>}>
           {data.week.plan.length === 0 ? (
             <p className="text-sm text-ink-soft">Nothing open — every competency is at target or waiting on its prerequisites.</p>
@@ -197,7 +232,7 @@ function Goals({ data }: { data: Overview }) {
             </ul>
           )}
         </Panel>
-        <Panel title="Shared between goals" action={data.shared_hours_saved > 0 ? <span className="text-xs text-confirmed">saves ~{Math.round(data.shared_hours_saved)} h</span> : undefined}>
+        {(data.shared.length > 0 || active.length > 1) && <Panel title="Shared between goals" action={data.shared_hours_saved > 0 ? <span className="text-xs text-confirmed">saves ~{Math.round(data.shared_hours_saved)} h</span> : undefined}>
           {data.shared.length === 0 ? (
             <p className="text-sm text-ink-soft">Add a second goal and the competencies they share show up here — learned once, counted for both.</p>
           ) : (
@@ -211,7 +246,7 @@ function Goals({ data }: { data: Overview }) {
               {data.shared.length > 18 && <span className="px-1 py-1 text-xs text-ink-faint">and {data.shared.length - 18} more</span>}
             </div>
           )}
-        </Panel>
+        </Panel>}
       </div>
     </>
   );
@@ -222,6 +257,11 @@ function JobFit({ hasGoals }: { hasGoals: boolean }) {
   const fit = useFit();
   return (
     <Panel title="Check a job against your goals">
+      {/* What Compare gives back, said before it is pressed (round 3). */}
+      <p className="-mt-1 mb-3 text-sm text-ink-soft">
+        Paste a posting and see how much of it each goal already covers, what you have shown of it, and what it
+        asks that none of your goals does.
+      </p>
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
@@ -229,7 +269,8 @@ function JobFit({ hasGoals }: { hasGoals: boolean }) {
         placeholder="Paste a job description from the placement portal…"
         className="w-full resize-y rounded-xl border border-line bg-surface p-3 text-sm text-ink outline-none focus:border-brand"
       />
-      <div className="mt-3 flex justify-end">
+      <div className="mt-3 flex items-center justify-end gap-3">
+        {text.trim().length > 0 && text.trim().length < 40 && <span className="text-xs text-ink-faint">A few more lines of the posting, please</span>}
         <GhostButton disabled={text.trim().length < 40 || fit.isPending} onClick={() => fit.mutate({ text })}>
           {fit.isPending ? "Reading the posting…" : "Compare"}
         </GhostButton>

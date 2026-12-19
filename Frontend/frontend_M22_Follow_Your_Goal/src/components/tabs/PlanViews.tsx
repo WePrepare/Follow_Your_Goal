@@ -78,7 +78,7 @@ function range(starts: string, ends: string): string {
 }
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className="rounded-xl border border-dashed border-line px-4 py-6 text-center text-sm text-ink-soft">{children}</p>;
+  return <p className="rounded-xl border border-line px-4 py-6 text-center text-sm text-ink-soft">{children}</p>;
 }
 
 /* ── pace: always above the views ────────────────────────────────────────── */

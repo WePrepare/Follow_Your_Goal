@@ -40,7 +40,9 @@ export function Explore() {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value);
     else next.delete(key);
-    setParams(next, { replace: true });
+    // Picking a role far down the list jumped the page to the top (the shell's ScrollRestoration
+    // resets on every navigation); the list stays where it is, and the panel beside it is sticky.
+    setParams(next, { replace: true, preventScrollReset: true });
   };
 
   if (catalogue.error) return <div className="mx-auto max-w-6xl px-6 py-8"><ErrorNote message={(catalogue.error as Error).message} onRetry={() => catalogue.refetch()} /></div>;
@@ -93,7 +95,7 @@ export function Explore() {
             roles.map((r) => <RoleRow key={r.id} role={r} active={r.id === pick} mine={mine.has(r.id)} onPick={() => set("role", r.id)} />)
           )}
         </div>
-        <div className="lg:sticky lg:top-20 lg:self-start">{pick ? <RolePanel roleId={pick} mine={mine.has(pick)} /> : null}</div>
+        <div className="lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:rounded-2xl">{pick ? <RolePanel roleId={pick} mine={mine.has(pick)} /> : null}</div>
       </div>
     </div>
   );
@@ -175,7 +177,7 @@ function RolePanel({ roleId, mine }: { roleId: string; mine: boolean }) {
               <button type="button" onClick={() => setOpen(open === a.id ? null : a.id)} className="flex w-full items-center gap-3 py-2.5 text-left">
                 <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: areaColor(i) }} />
                 <span className="flex-1 text-sm font-medium text-ink">{a.name}</span>
-                <span className="text-xs text-ink-soft">{a.competencies.length} competencies</span>
+                <span className="text-xs text-ink-soft">{a.competencies.length} {a.competencies.length === 1 ? "competency" : "competencies"}</span>
                 <Icon name={open === a.id ? "chevronUp" : "chevronDown"} size={14} className="text-ink-faint" />
               </button>
               {open === a.id && (
