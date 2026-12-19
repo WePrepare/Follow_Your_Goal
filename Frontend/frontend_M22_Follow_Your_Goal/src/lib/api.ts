@@ -210,7 +210,7 @@ export function useEditConfig(id: string) {
 }
 
 export function useSync(id: string) {
-  return useGoalMutation(id, () => api.post<{ scored?: number; gaps?: string[] }>(`${G}/${id}/sync`));
+  return useGoalMutation(id, (_input: void) => api.post<{ scored?: number; gaps?: string[] }>(`${G}/${id}/sync`));
 }
 
 /** Start a goal interview: M06 plans it from the blueprint, M22 records the attempt. */
