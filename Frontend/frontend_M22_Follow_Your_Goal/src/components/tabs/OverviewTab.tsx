@@ -218,12 +218,19 @@ function NextAction({ d, go }: { d: Dashboard; go: Go }) {
 function Timeline({ d }: { d: Dashboard }) {
   if (d.milestones.length === 0) return <p className="text-sm text-ink-soft">Every competency is at target.</p>;
   const last = Math.max(...d.milestones.map((m) => m.ends_week), 1);
+  // The deadline on the same weeks: "week 1 … week 43" against a 3-week deadline read as a plan that fits
+  // (21 Dec live run, #103). Weeks counted as the backend counts them: whole days over 7, from today.
+  const deadlineWeek = d.goal.deadline
+    ? Math.max(1, Math.ceil((new Date(d.goal.deadline).getTime() - new Date(new Date().toDateString()).getTime()) / (7 * 86_400_000)))
+    : null;
+  const marker = deadlineWeek !== null && deadlineWeek < last ? (deadlineWeek / last) * 100 : null;
   return (
     <div className="space-y-2">
       {d.milestones.slice(0, 8).map((m, i) => (
         <div key={m.index} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] items-center gap-3 text-xs">
           <span className="truncate text-ink" title={m.title}>{m.index}. {m.title}</span>
           <div className="relative h-5 rounded bg-surface-sunken">
+            {marker !== null && <span aria-hidden className="absolute top-0 z-10 h-5 w-px bg-contested" style={{ left: `${marker}%` }} />}
             <div
               className="absolute top-0 h-5 rounded"
               style={{
@@ -240,6 +247,12 @@ function Timeline({ d }: { d: Dashboard }) {
         <span>week 1</span>
         <span>week {last}</span>
       </div>
+      {marker !== null && deadlineWeek !== null && (
+        <p className="text-xs text-contested">
+          The red line is your deadline, week {deadlineWeek}. At {d.goal.hours_per_week} h a week the plan runs to week {last}: only the
+          milestones before the line fit in time.
+        </p>
+      )}
     </div>
   );
 }
