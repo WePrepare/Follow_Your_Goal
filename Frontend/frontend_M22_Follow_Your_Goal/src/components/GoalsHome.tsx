@@ -11,6 +11,7 @@ import { ErrorNote, Icon, PageHeader, SkeletonCards } from "@ai/core";
 
 import { stackParam, useCatalogue, useFit, useOverview, useUnderstand } from "../lib/api";
 import type { Overview } from "../lib/types";
+import { paceLine } from "../lib/pace";
 import { RolePicker } from "./RolePicker";
 import { Chip, GhostButton, Panel, PrimaryButton, Ring, STATUS, when } from "./ui";
 
@@ -139,21 +140,6 @@ function FirstGoal({ profileRole }: { profileRole?: string | null }) {
       </div>
     </div>
   );
-}
-
-/** "About 567 h of work left. 12 weeks to 1 Mar: about 47 h a week, against the 10 you planned." */
-function paceLine(hoursLeft: number | undefined, deadline: string | null, perWeek: number): string {
-  if (!hoursLeft) return "";
-  const left = `About ${Math.round(hoursLeft)} h of work left.`;
-  if (!deadline) return `${left} At ${perWeek} h a week, about ${Math.max(1, Math.ceil(hoursLeft / Math.max(perWeek, 1)))} weeks.`;
-  // The backend's own sum (agents/roadmap.py): whole days to the deadline over 7, and hours left over
-  // that, rounded up, so the card and the goal's page give the same number.
-  const today = new Date(new Date().toDateString()).getTime();
-  const days = Math.max(0, Math.floor((new Date(deadline).getTime() - today) / 86_400_000));
-  const weeksLeft = days / 7;
-  const need = Math.ceil(hoursLeft / Math.max(weeksLeft, 0.1));
-  const weeks = Math.max(1, Math.round(weeksLeft));
-  return `${left} ${weeks} week${weeks === 1 ? "" : "s"} to ${when(deadline)}: about ${need} h a week, against the ${perWeek} you planned.`;
 }
 
 function Goals({ data }: { data: Overview }) {

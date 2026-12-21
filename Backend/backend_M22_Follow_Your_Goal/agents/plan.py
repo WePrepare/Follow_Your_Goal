@@ -109,7 +109,9 @@ def pace(
         status = "measuring"
         note = (
             f"Your pace is measured from your first week. Until then the dates use the "
-            f"{planned:g} hours a week you planned: the plan ends around {when}."
+            # The goal's pace, not the student's plan: they set interviews a week, never hours (21 Dec
+            # live run, #102).
+            f"{planned:g} hours a week this goal is set for: the plan ends around {when}."
         )
     elif deadline is None:
         status = "open"
@@ -117,7 +119,7 @@ def pace(
     elif (finish - deadline).days > SLACK_DAYS:
         status = "behind"
         note = (
-            f"At your pace ({measured:g} h of plan a week, against {planned:g} planned) the plan "
+            f"At your pace ({measured:g} h of plan a week, against the {planned:g} this goal is set for) the plan "
             f"ends around {when}, {late:g} weeks after your deadline."
         )
     elif (deadline - finish).days > 4 * SLACK_DAYS:
