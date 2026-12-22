@@ -515,6 +515,8 @@ export interface ProblemSolving {
   needs: Record<Difficulty, number>;
   /** Every problem from the list the student ticked. */
   ticked: ProblemRef[];
+  /** "Just getting started" at the welcome (2026-12-22): Easy in every pattern before Medium in any. */
+  starting_out: boolean;
 }
 
 export interface Technology {

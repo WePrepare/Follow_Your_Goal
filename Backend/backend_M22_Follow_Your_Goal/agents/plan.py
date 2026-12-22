@@ -355,10 +355,30 @@ class ProblemSolving(BaseModel):
     needs: dict[str, int] = Field(default_factory=lambda: dict(LEVEL_NEEDS))
     #: Every problem from the curated list the student ticked, in list order.
     ticked: list[ProblemRef] = Field(default_factory=list)
+    #: The student said "just getting started" at the welcome (no coding
+    #: profile yet, 2026-12-22): Easy in every pattern comes before Medium in
+    #: any, until every pattern has its Easy.
+    starting_out: bool = False
 
 
 #: How many problems to name at a time.
 NEXT_PROBLEMS = 3
+#: What an Easy-done pattern says while a student just getting started still
+#: has patterns without their Easy problems.
+EASY_FIRST = "Easy done — Medium comes once every pattern has its Easy problems"
+
+
+def _easy_first(patterns: list[Pattern]) -> bool:
+    """Hold Medium back everywhere while any pattern lacks its Easy problems,
+    for a student just getting started: fundamentals first, across the board,
+    before depth in any one place. True while the hold is on."""
+    if all(p.done["easy"] for p in patterns):
+        return False
+    for p in patterns:
+        if p.done["easy"] and not all(p.done.values()):
+            p.next_step = EASY_FIRST
+            p.next_problems = []
+    return True
 
 
 def _ref(entry: ProblemEntry) -> ProblemRef:
@@ -375,6 +395,7 @@ def problem_solving(
     *,
     bank: Sequence[ProblemEntry] = (),
     ticked: frozenset[str] = frozenset(),
+    starting_out: bool = False,
 ) -> ProblemSolving:
     # Foundations (control flow, functions) are what patterns build on, not
     # patterns: "solve three Easy Control Flow problems" asks nothing.
@@ -454,9 +475,17 @@ def problem_solving(
         )
         seen.add(cid)
     reached = {k: sum(1 for p in patterns if p.done[k]) for k in LEVELS}
-    focus = next((p.name for p in patterns if not all(p.done.values())), None)
+    if starting_out and _easy_first(patterns):
+        focus = next((p.name for p in patterns if not p.done["easy"]), None)
+    else:
+        focus = next((p.name for p in patterns if not all(p.done.values())), None)
     return ProblemSolving(
-        patterns=patterns, reached=reached, linked=linked, focus=focus, ticked=[_ref(x) for x in bank if x.id in ticked]
+        patterns=patterns,
+        reached=reached,
+        linked=linked,
+        focus=focus,
+        ticked=[_ref(x) for x in bank if x.id in ticked],
+        starting_out=starting_out,
     )
 
 
@@ -694,6 +723,9 @@ def timetable(
     # The work, as queues each session takes from in turn.
     learn_queue = learn_sequence(steps, hours, limit=per_week * (math.ceil(DAYS_AHEAD / 7) + 1))
     practice = [p for p in problems.patterns if not all(p.done.values())] or problems.patterns
+    if problems.starting_out:
+        # Just getting started: practice the patterns still without their Easy problems first.
+        practice = [p for p in practice if not p.done["easy"]] or practice
     sessions: list[Session] = []
     plan: list[TimetableDay] = []
     mix: dict[str, int] = {}

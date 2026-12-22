@@ -287,7 +287,16 @@ export function ProblemsView({ goalId, plan }: { goalId: string; plan: Plan }) {
             </div>
           ))}
         </div>
-        {!ps.linked && (
+        {ps.starting_out && ps.reached.easy < ps.patterns.length ? (
+          // "Just getting started" at the welcome (2026-12-22): nothing to link yet, so the ladder starts wide.
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-brand-line bg-brand-soft px-4 py-3 text-sm text-ink">
+            <Icon name="compass" size={15} className="text-brand" />
+            <span className="flex-1">
+              You're just getting started, so Easy problems in every pattern come first. Tick them off below or log what you
+              solve; Medium opens once every pattern has its Easy ones.
+            </span>
+          </div>
+        ) : !ps.linked && (
           <div className="flex flex-wrap items-center gap-3 rounded-xl border border-reported-line bg-reported-soft px-4 py-3 text-sm text-reported">
             <Icon name="link" size={15} />
             <span className="flex-1">
