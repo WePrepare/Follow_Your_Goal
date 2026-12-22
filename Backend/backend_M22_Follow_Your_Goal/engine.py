@@ -1183,7 +1183,14 @@ class Engine:
         coursework = self.reader.get("M04", f"/v1/candidates/{q(self.candidate)}/coursework", self.who)
         log = [r.model_dump(mode="json") for r in self.practice_log()]
         solving = plan_agent.problem_solving(
-            a.graph, a.roadmap, a.profile, log, bank=problems.load(), ticked=frozenset(self.ticked_problems())
+            a.graph,
+            a.roadmap,
+            a.profile,
+            log,
+            bank=problems.load(),
+            ticked=frozenset(self.ticked_problems()),
+            # "Just getting started" at the welcome (M04, 2026-12-22): Easy everywhere first.
+            starting_out=isinstance(coursework, dict) and bool(coursework.get("just_getting_started")),
         )
         repo_concepts, readable = self._repo_concepts(a.profile)
         projects = plan_agent.projects(

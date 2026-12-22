@@ -196,6 +196,43 @@ def test_patterns_count_by_difficulty_and_say_the_next_step(client, reader):
     assert client.delete(f"/v1/goals/practice/{entry}", headers=student()).status_code == 204
 
 
+def test_just_getting_started_puts_easy_in_every_pattern_first(client, reader):
+    """The welcome's "Just getting started" (M04 /coursework, 2026-12-22): no Medium anywhere until every
+    pattern has its Easy problems, and the focus is the first pattern still without them."""
+    reader.coding = {
+        "profiles": [
+            {
+                "platform": "codeforces",
+                "stats": {"tag_levels": [{"tag": "Two Pointers", "solved": 3, "easy": 3, "medium": 0, "hard": 0}]},
+            }
+        ]
+    }
+    gid = create(client)
+    usual = next(p for p in plan(client, gid)["problem_solving"]["patterns"] if p["concept_id"] == "concept:two_pointers")
+    assert usual["next_step"] == "Solve 3 more Medium Two Pointers problems"
+
+    reader.coursework = {"courses": [], "studied_concepts": [], "just_getting_started": True, "coding_concepts": []}
+    ps = plan(client, gid)["problem_solving"]
+    assert ps["starting_out"] is True
+    tp = next(p for p in ps["patterns"] if p["concept_id"] == "concept:two_pointers")
+    assert tp["next_step"] == plan_agent.EASY_FIRST and tp["next_problems"] == []
+    first_without_easy = next(p["name"] for p in ps["patterns"] if not p["done"]["easy"])
+    assert ps["focus"] == first_without_easy != "Two Pointers"
+
+
+def test_once_every_pattern_has_its_easy_the_usual_ladder_returns():
+    patterns = [
+        plan_agent.Pattern(
+            concept_id=f"concept:p{i}", name=f"P{i}", depth=i, solved={"easy": 3, "medium": 0, "hard": 0}, unrated=0,
+            sources=[], level="easy", done={"easy": True, "medium": False, "hard": False}, next_step="usual",
+            interview="unassessed",
+        )
+        for i in range(3)
+    ]
+    assert plan_agent._easy_first(patterns) is False
+    assert all(p.next_step == "usual" for p in patterns)
+
+
 # ── 3. project gaps from the GitHub analyser ─────────────────────────────────
 
 REPO = {
