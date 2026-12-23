@@ -151,7 +151,7 @@ export function Chip({ active, onClick, children }: { active?: boolean; onClick?
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+      className={`max-w-full rounded-full border px-3 py-1 text-left text-xs font-medium transition ${
         active ? "border-brand bg-brand-soft text-brand" : "border-line bg-surface text-ink-soft hover:border-line-strong hover:text-ink"
       }`}
     >
