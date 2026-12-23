@@ -12,7 +12,9 @@ const day = (iso: string) => iso;
 const far = paceLine(406, "2027-01-08", 6, today, day);
 assert.ok(!/159 h a week/.test(far), far);
 assert.ok(!/you planned/.test(far), far);
-assert.match(far, /about 15 h of it fits/);
+assert.match(far, /about 15 h fits at 6 h a week/);
+// 24 Dec audit, A40: the whole goal's hours never lead the line on day one.
+assert.ok(!/406 h/.test(far), far);
 
 assert.match(paceLine(12, "2027-01-08", 6, today, day), /within the 6 h a week/);
 assert.match(paceLine(25, "2027-01-08", 6, today, day), /about 10 h a week would cover it/);

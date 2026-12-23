@@ -38,5 +38,6 @@ export function paceLine(
   // Twice the goal's own pace is a stretch a student can choose; past that, more hours is not the answer.
   if (need <= 2 * perWeek) return `${left} ${until}: about ${need} h a week would cover it, against the ${perWeek} h this goal is set for.`;
   const fits = Math.round(perWeek * weeksLeft);
-  return `${left} ${until}: at ${perWeek} h a week about ${fits} h of it fits, so start with what the goal's page puts first.`;
+  // A40 (24 Dec audit): lead with what fits, not the whole goal's hours ("About 448 h of work left" on day one).
+  return `${until}: about ${fits} h fits at ${perWeek} h a week. The plan starts with what matters most for it.`;
 }

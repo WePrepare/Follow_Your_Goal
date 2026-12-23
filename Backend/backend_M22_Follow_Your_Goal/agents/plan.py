@@ -118,9 +118,12 @@ def pace(
         note = f"At {effective:g} hours a week the plan ends around {when}."
     elif (finish - deadline).days > SLACK_DAYS:
         status = "behind"
+        # 24 Dec audit, A40: no far end date and no hours-a-week demand in the sentence the student reads
+        # ("the plan ends 29 May 2028", "needs about 111.9 hours a week"). Say what the plan does instead;
+        # the numbers stay in the fields (projected_finish, weeks_late, needed_hours_per_week).
         note = (
-            f"At your pace ({measured:g} h of plan a week, against the {planned:g} this goal is set for) the plan "
-            f"ends around {when}, {late:g} weeks after your deadline."
+            f"At your pace ({measured:g} h of plan a week) more than fits before your deadline, so the plan "
+            "starts with what matters most for it and the rest comes after."
         )
     elif (deadline - finish).days > 4 * SLACK_DAYS:
         status = "ahead"
@@ -128,8 +131,12 @@ def pace(
     else:
         status = "on_pace"
         note = f"At your pace ({measured:g} h of plan a week) you finish around {when}, on time."
-    if needed and status in ("behind", "measuring") and late is not None and late > 0:
-        note += f" Meeting the deadline needs about {needed:g} hours a week for the work left."
+    if status == "measuring" and late is not None and late > 0:
+        # A40: the measuring note named the far finish date; past the deadline it says what fits instead.
+        note = (
+            "Your pace is measured from your first week. More than fits before your deadline, so the plan "
+            "starts with what matters most for it and the rest comes after."
+        )
     return Pace(
         planned_hours_per_week=planned,
         measured_hours_per_week=measured,

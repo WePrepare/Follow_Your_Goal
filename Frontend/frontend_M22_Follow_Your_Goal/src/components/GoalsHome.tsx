@@ -18,7 +18,8 @@ import { Chip, GhostButton, Panel, PrimaryButton, Ring, STATUS, when } from "./u
 const FEASIBILITY: Record<string, string> = {
   on_track: "On track",
   tight: "Tight",
-  over: "Needs more time",
+  // Not "Needs more time" in red on day one (24 Dec audit, A40): the plan picks what fits, and says so.
+  over: "Picked what fits",
   open: "No deadline",
   done: "At target",
 };
@@ -176,7 +177,7 @@ function Goals({ data }: { data: Overview }) {
               <span className="rounded-full border border-line px-2 py-0.5 text-ink-soft">{g.target_label}</span>
               <span className="rounded-full border border-line px-2 py-0.5 text-ink-soft">{g.deadline ? `by ${when(g.deadline)}` : "no deadline"}</span>
               {g.feasibility && g.feasibility !== "open" && (
-                <span className={`rounded-full border px-2 py-0.5 ${g.feasibility === "over" ? "border-contested-line text-contested" : g.feasibility === "tight" ? "border-reported-line text-reported" : "border-confirmed-line text-confirmed"}`}>
+                <span className={`rounded-full border px-2 py-0.5 ${g.feasibility === "over" ? "border-line text-ink-soft" : g.feasibility === "tight" ? "border-reported-line text-reported" : "border-confirmed-line text-confirmed"}`}>
                   {FEASIBILITY[g.feasibility] ?? g.feasibility}
                 </span>
               )}

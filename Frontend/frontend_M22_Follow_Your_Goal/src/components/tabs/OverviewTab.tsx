@@ -70,7 +70,7 @@ export function OverviewTab({ d, go }: { d: Dashboard; go: Go }) {
             />
           </div>
           {d.feasibility.note && (
-            <p className={`rounded-xl border p-3 text-sm ${d.feasibility.status === "over" ? "border-contested-line bg-contested-soft text-contested" : d.feasibility.status === "tight" ? "border-reported-line bg-reported-soft text-reported" : "border-line bg-surface text-ink-soft"}`}>
+            <p className={`rounded-xl border p-3 text-sm ${d.feasibility.status === "over" ? "border-line bg-surface text-ink-soft" : d.feasibility.status === "tight" ? "border-reported-line bg-reported-soft text-reported" : "border-line bg-surface text-ink-soft"}`}>
               {d.feasibility.note}
             </p>
           )}

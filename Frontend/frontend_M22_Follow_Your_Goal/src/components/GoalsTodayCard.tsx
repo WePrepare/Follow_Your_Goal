@@ -19,7 +19,7 @@ import { Ring, when } from "./ui";
 const FEASIBILITY: Record<string, { label: string; tone: string }> = {
   on_track: { label: "On track", tone: "text-confirmed" },
   tight: { label: "Tight", tone: "text-reported" },
-  over: { label: "Needs more time", tone: "text-contested" },
+  over: { label: "Picked what fits", tone: "text-ink-soft" }, // A40: never red on day one
   done: { label: "At target", tone: "text-confirmed" },
 };
 
