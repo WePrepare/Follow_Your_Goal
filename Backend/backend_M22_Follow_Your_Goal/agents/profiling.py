@@ -26,6 +26,7 @@ from ai_core.timeutil import as_utc, utcnow
 
 from ..schemas import CandidateProfile, Evidence, SourceStatus
 from ..upstreams import Reader, q, resolve_labels, unwrap
+from ..wording import count as count_of
 
 SE_FLOOR, SE_PRIOR = 0.30, 1.5
 RECENT_DAYS = 28
@@ -181,7 +182,9 @@ def gather(
         for tag, concept in resolved.items():
             if concept in evidence:
                 for platform, count in tag_counts.get(tag, []):
-                    evidence[concept].practice.append(f"{count} problems tagged “{tag}” on {platform.title()}")
+                    evidence[concept].practice.append(
+                        f"{count_of(count, 'problem')} tagged “{tag}” on {platform.title()}"
+                    )
                 solved = evidence[concept].solved
                 levelled = {platform for platform, _ in tag_levels.get(tag, [])}
                 for platform, levels in tag_levels.get(tag, []):
@@ -197,7 +200,7 @@ def gather(
                 module="M03",
                 name="Coding profiles",
                 ok=True,
-                note=f"{len(tag_counts)} topics practised" if tag_counts else "not linked",
+                note=f"{count_of(len(tag_counts), 'topic')} practised" if tag_counts else "not linked",
             )
         )
     else:

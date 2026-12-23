@@ -64,6 +64,7 @@ from .schemas import (
     Roadmap,
 )
 from .upstreams import Reader, notify, q, resolve_labels
+from .wording import count
 
 PRIORITY_WEIGHT = {1: 3.0, 2: 2.0, 3: 1.0}
 HELD = {"correct"}
@@ -279,7 +280,8 @@ class Engine:
             problems.append("The goal's graph came out empty.")
         unknown = [n.concept_id for n in a.graph.nodes if n.concept_id not in self.graph]
         if unknown:
-            problems.append(f"{len(unknown)} competencies are not in the skill graph.")
+            verb = "is" if len(unknown) == 1 else "are"
+            problems.append(f"{count(len(unknown), 'competency', 'competencies')} {verb} not in the skill graph.")
         if sum(a.mix.values()) != 100:
             problems.append("The interview mix does not add up to 100%.")
         planned = {c for m in a.roadmap.milestones for c in m.concepts}
@@ -511,7 +513,8 @@ class Engine:
                 lambda c: self._analysis_from(c["understand"]),
                 needs=("understand",),
                 summarise=lambda a: (
-                    f"{len(a.graph.nodes)} competencies, {len(a.roadmap.milestones)} milestones, "
+                    f"{count(len(a.graph.nodes), 'competency', 'competencies')}, "
+                    f"{count(len(a.roadmap.milestones), 'milestone')}, "
                     f"readiness {a.readiness.score:.0f}%"
                 ),
             ),
@@ -608,7 +611,9 @@ class Engine:
                 "analysis",
                 "Role Intelligence + Knowledge Graph + Candidate Profiling + Roadmap Planning",
                 lambda c: self.analyse(spec, goal_id=goal.id),
-                summarise=lambda a: f"{len(a.graph.nodes)} competencies, readiness {a.readiness.score:.0f}%",
+                summarise=lambda a: (
+                    f"{count(len(a.graph.nodes), 'competency', 'competencies')}, readiness {a.readiness.score:.0f}%"
+                ),
             ),
             Step(
                 "impact",
@@ -988,7 +993,7 @@ class Engine:
         raised = sorted({i.concept_id for i in a.roadmap.items if i.band == "high"} - top_before)
         why = []
         if moved:
-            why.append(f"{len(moved)} competencies changed status from new evidence")
+            why.append(f"{count(len(moved), 'competency', 'competencies')} changed status from new evidence")
         if any(m["to"] == "gap" for m in moved):
             why.append("gaps were found, so they and what they build on move up")
         how = (
