@@ -47,7 +47,7 @@ export function GoalsTodayCard({ className = "" }: { className?: string }) {
           const next = g.next_action;
           return (
             <li key={g.id} className="flex min-w-0 gap-4">
-              <Ring value={g.readiness ?? 0} size={64} stroke={6} />
+              <Ring value={g.readiness ?? 0} size={64} stroke={6} measured={g.readiness_measured !== false} />
               <div className="min-w-0 flex-1">
                 <Link to={`/goals/${g.id}`} className="block truncate text-base font-semibold text-ink hover:text-brand">
                   {g.title}

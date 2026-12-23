@@ -54,7 +54,7 @@ export function GoalPage() {
       </Link>
 
       <header className="mt-3 flex flex-wrap items-center gap-6 border-b border-line pb-6">
-        <Ring value={d.readiness.score} size={104} stroke={9} label="ready" />
+        <Ring value={d.readiness.score} size={104} stroke={9} label="ready" measured={d.readiness.demonstrated + d.readiness.in_progress > 0} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 text-xs text-ink-faint">
             <span>{g.target_label}</span>

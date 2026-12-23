@@ -33,10 +33,23 @@ export function BandPill({ band }: { band: Band }) {
 }
 
 /** A readiness ring: the score, and how much of it is only claimed. */
-export function Ring({ value, size = 112, stroke = 10, label }: { value: number; size?: number; stroke?: number; label?: string }) {
+export function Ring({
+  value,
+  size = 112,
+  stroke = 10,
+  label,
+  measured = true,
+}: {
+  value: number;
+  size?: number;
+  stroke?: number;
+  label?: string;
+  /** False with no qualifying evidence yet (24 Dec audit, A40): "1%" on day one read as a verdict. */
+  measured?: boolean;
+}) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
-  const v = Math.max(0, Math.min(100, value));
+  const v = measured ? Math.max(0, Math.min(100, value)) : 0;
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
@@ -56,8 +69,14 @@ export function Ring({ value, size = 112, stroke = 10, label }: { value: number;
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
-          <div className="text-2xl font-semibold tracking-tight text-ink tabular-nums">{Math.round(v)}%</div>
-          {label && <div className="text-[11px] text-ink-faint">{label}</div>}
+          {measured ? (
+            <>
+              <div className="text-2xl font-semibold tracking-tight text-ink tabular-nums">{Math.round(v)}%</div>
+              {label && <div className="text-[11px] text-ink-faint">{label}</div>}
+            </>
+          ) : (
+            <div className="px-2 text-[11px] leading-tight text-ink-soft">Not measured yet</div>
+          )}
         </div>
       </div>
     </div>

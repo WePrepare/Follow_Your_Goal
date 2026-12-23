@@ -158,7 +158,15 @@ export interface NextAction {
 }
 
 export interface Overview {
-  goals: (GoalOut & { readiness?: number; next_action?: NextAction; feasibility?: string; gaps?: number; hours_left?: number })[];
+  goals: (GoalOut & {
+    readiness?: number;
+    /** False while the readiness rests on claims alone (24 Dec audit, A40). Absent from an older M22. */
+    readiness_measured?: boolean;
+    next_action?: NextAction;
+    feasibility?: string;
+    gaps?: number;
+    hours_left?: number;
+  })[];
   shared: { concept_id: string; name: string; goals: string[]; status: Status }[];
   shared_hours_saved: number;
   week: { hours: number; plan: { concept_id: string; name: string; hours: number; goals: string[]; status: Status; band: Band }[] };

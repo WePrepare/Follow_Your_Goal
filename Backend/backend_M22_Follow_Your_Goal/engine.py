@@ -1309,6 +1309,12 @@ class Engine:
                     **(
                         {
                             "readiness": analyses[g.id].readiness.score,
+                            # 24 Dec audit, A40: a readiness built only from claims (the resume) is not a measure
+                            # yet; the goal list says "Not measured yet" until an answer shows something.
+                            "readiness_measured": (
+                                analyses[g.id].readiness.demonstrated + analyses[g.id].readiness.in_progress
+                            )
+                            > 0,
                             "next_action": monitor.next_action(
                                 analyses[g.id].graph,
                                 analyses[g.id].roadmap,
