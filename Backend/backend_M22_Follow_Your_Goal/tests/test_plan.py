@@ -94,7 +94,9 @@ def test_pace_is_the_drop_in_work_left_and_moves_the_finish():
     )
     assert slow.done_hours == 7.5 and slow.measured_hours_per_week == 2.5
     assert slow.status == "behind" and slow.weeks_late > 0
-    assert "Meeting the deadline needs" in slow.note
+    # 24 Dec audit, A40: the note says what the plan does, never a far date or an hours-a-week demand.
+    assert "more than fits before your deadline" in slow.note
+    assert "hours a week" not in slow.note and str(slow.projected_finish.year) not in slow.note
     fast = plan_agent.pace(
         now,
         created=created,

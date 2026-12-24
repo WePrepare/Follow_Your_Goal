@@ -18,7 +18,8 @@ import { Chip, GhostButton, Panel, PrimaryButton, Ring, STATUS, when } from "./u
 const FEASIBILITY: Record<string, string> = {
   on_track: "On track",
   tight: "Tight",
-  over: "Needs more time",
+  // Not "Needs more time" in red on day one (24 Dec audit, A40): the plan picks what fits, and says so.
+  over: "Picked what fits",
   open: "No deadline",
   done: "At target",
 };
@@ -165,7 +166,7 @@ function Goals({ data }: { data: Overview }) {
         {active.map((g) => (
           <Link key={g.id} to={`/goals/${g.id}`} className={`group flex flex-col rounded-2xl border border-line bg-surface p-5 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-glow ${active.length === 1 ? "xl:col-span-2" : ""}`}>
             <div className="flex items-start gap-4">
-              <Ring value={g.readiness ?? 0} size={84} stroke={8} label="ready" />
+              <Ring value={g.readiness ?? 0} size={84} stroke={8} label="ready" measured={g.readiness_measured !== false} />
               <div className="min-w-0 flex-1">
                 <div className="text-xs font-medium text-ink-faint">{g.priority === 1 ? "Top priority" : g.priority === 3 ? "Low priority" : "Goal"}</div>
                 <h3 className="mt-0.5 truncate text-lg font-semibold tracking-tight text-ink">{g.title}</h3>
@@ -176,7 +177,7 @@ function Goals({ data }: { data: Overview }) {
               <span className="rounded-full border border-line px-2 py-0.5 text-ink-soft">{g.target_label}</span>
               <span className="rounded-full border border-line px-2 py-0.5 text-ink-soft">{g.deadline ? `by ${when(g.deadline)}` : "no deadline"}</span>
               {g.feasibility && g.feasibility !== "open" && (
-                <span className={`rounded-full border px-2 py-0.5 ${g.feasibility === "over" ? "border-contested-line text-contested" : g.feasibility === "tight" ? "border-reported-line text-reported" : "border-confirmed-line text-confirmed"}`}>
+                <span className={`rounded-full border px-2 py-0.5 ${g.feasibility === "over" ? "border-line text-ink-soft" : g.feasibility === "tight" ? "border-reported-line text-reported" : "border-confirmed-line text-confirmed"}`}>
                   {FEASIBILITY[g.feasibility] ?? g.feasibility}
                 </span>
               )}

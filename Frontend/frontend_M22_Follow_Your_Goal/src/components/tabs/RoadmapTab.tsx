@@ -93,7 +93,8 @@ const FILTERS: { id: "open" | "all" | Status; label: string }[] = [
   { id: "all", label: "All" },
 ];
 
-function AllCompetencies({ goalId }: { goalId: string }) {
+/** Every competency, milestone by milestone (also a section of the one-page goal, A41). */
+export function AllCompetencies({ goalId }: { goalId: string }) {
   const roadmap = useRoadmap(goalId);
   const mark = useMark(goalId);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("open");

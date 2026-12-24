@@ -47,7 +47,8 @@ const PACE: Record<PaceStatus, { label: string; tone: string }> = {
   measuring: { label: "Measuring your pace", tone: "border-line bg-surface-sunken text-ink-soft" },
   ahead: { label: "Ahead of your deadline", tone: "border-confirmed-line bg-confirmed-soft text-confirmed" },
   on_pace: { label: "On pace", tone: "border-confirmed-line bg-confirmed-soft text-confirmed" },
-  behind: { label: "Behind your deadline", tone: "border-contested-line bg-contested-soft text-contested" },
+  // A40: neutral, and framed as what the plan does about it, not a verdict.
+  behind: { label: "Planned to your deadline", tone: "border-line bg-surface-sunken text-ink-soft" },
   open: { label: "No deadline", tone: "border-line bg-surface-sunken text-ink-soft" },
 };
 
@@ -85,15 +86,29 @@ function Empty({ children }: { children: ReactNode }) {
 
 export function PaceBanner({ pace }: { pace: Pace }) {
   const p = PACE[pace.status];
+  const beyond = Boolean(pace.deadline && pace.projected_finish && pace.projected_finish > pace.deadline);
   return (
     <section className="flex flex-wrap items-center gap-x-8 gap-y-4 rounded-2xl border border-line bg-surface p-5">
       <div className="min-w-[13rem]">
         <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${p.tone}`}>
           <Icon name="clock" size={12} /> {p.label}
         </span>
-        <div className="mt-2 text-xs text-ink-faint">At this pace the plan ends</div>
-        <div className="text-2xl font-semibold tracking-tight text-ink">{pace.projected_finish ? when(pace.projected_finish) : "—"}</div>
-        {pace.deadline && <div className="text-xs text-ink-faint">deadline {when(pace.deadline)}</div>}
+        {/* A40 (24 Dec audit): never project past the deadline on the first screen ("the plan ends 29 May 2028"
+            beside a January deadline). When the whole goal doesn't fit, the date shown is the deadline, and the note
+            says what the plan does about it instead of how many hours a week it would take. */}
+        {beyond ? (
+          <>
+            <div className="mt-2 text-xs text-ink-faint">Planned up to</div>
+            <div className="text-2xl font-semibold tracking-tight text-ink">{when(pace.deadline!)}</div>
+            <div className="text-xs text-ink-faint">your deadline</div>
+          </>
+        ) : (
+          <>
+            <div className="mt-2 text-xs text-ink-faint">At this pace the plan ends</div>
+            <div className="text-2xl font-semibold tracking-tight text-ink">{pace.projected_finish ? when(pace.projected_finish) : "—"}</div>
+            {pace.deadline && <div className="text-xs text-ink-faint">deadline {when(pace.deadline)}</div>}
+          </>
+        )}
       </div>
       <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4">
         <div>
@@ -111,10 +126,14 @@ export function PaceBanner({ pace }: { pace: Pace }) {
           <dd className="font-semibold tabular-nums text-ink">{Math.round(pace.done_hours)} h</dd>
         </div>
         <div>
-          <dt className="text-xs text-ink-faint">Work left</dt>
+          <dt className="text-xs text-ink-faint">{beyond ? "The whole goal" : "Work left"}</dt>
           <dd className="font-semibold tabular-nums text-ink">{Math.round(pace.remaining_hours)} h</dd>
         </div>
-        <p className="col-span-2 text-xs leading-relaxed text-ink-soft sm:col-span-4">{pace.note}</p>
+        <p className="col-span-2 text-xs leading-relaxed text-ink-soft sm:col-span-4">
+          {beyond
+            ? `More than fits before ${when(pace.deadline!)}: the plan starts with what matters most for it, and the rest comes after. You can change the pace any time.`
+            : pace.note}
+        </p>
       </dl>
     </section>
   );

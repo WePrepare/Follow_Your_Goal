@@ -235,12 +235,11 @@ def plan(
             "high-priority items; the low ones can wait."
         )
     else:
-        need = math.ceil(total / max(weeks_left or 0.1, 0.1))
         feasibility = "over"
+        # 24 Dec audit, A40: lead with what fits, never "about 112 hours a week would fit it".
         note = (
-            f"{total:.0f} hours of work but only {available:.0f} before your deadline. "
-            f"About {need} hours a week would fit it — or move the date, or aim for "
-            "“Get started” first."
+            f"About {available:.0f} hours fit before your deadline, so the plan starts with what matters most "
+            "for it. The rest comes after, or you can move the date."
         )
     return Roadmap(
         items=items,

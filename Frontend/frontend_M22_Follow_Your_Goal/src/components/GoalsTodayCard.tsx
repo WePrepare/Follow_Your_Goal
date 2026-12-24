@@ -19,7 +19,7 @@ import { Ring, when } from "./ui";
 const FEASIBILITY: Record<string, { label: string; tone: string }> = {
   on_track: { label: "On track", tone: "text-confirmed" },
   tight: { label: "Tight", tone: "text-reported" },
-  over: { label: "Needs more time", tone: "text-contested" },
+  over: { label: "Picked what fits", tone: "text-ink-soft" }, // A40: never red on day one
   done: { label: "At target", tone: "text-confirmed" },
 };
 
@@ -47,7 +47,7 @@ export function GoalsTodayCard({ className = "" }: { className?: string }) {
           const next = g.next_action;
           return (
             <li key={g.id} className="flex min-w-0 gap-4">
-              <Ring value={g.readiness ?? 0} size={64} stroke={6} />
+              <Ring value={g.readiness ?? 0} size={64} stroke={6} measured={g.readiness_measured !== false} />
               <div className="min-w-0 flex-1">
                 <Link to={`/goals/${g.id}`} className="block truncate text-base font-semibold text-ink hover:text-brand">
                   {g.title}
