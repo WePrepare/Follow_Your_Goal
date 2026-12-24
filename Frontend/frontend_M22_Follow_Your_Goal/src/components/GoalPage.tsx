@@ -121,6 +121,8 @@ export function GoalPage() {
   if (dash.error) return <div className="mx-auto max-w-7xl px-6 py-8"><ErrorNote message={(dash.error as Error).message} onRetry={() => dash.refetch()} /></div>;
   const d = dash.data!;
   const g = d.goal;
+  const measured = d.readiness.demonstrated + d.readiness.in_progress > 0;
+  const firstInterview = !measured && d.next_action.kind === "baseline";
   const areaIds = Object.keys(roadmap.data?.areas ?? {});
   const areaIndex = (area: string) => areaIds.indexOf(area);
   const planned = (render: () => ReactNode) =>
@@ -144,10 +146,13 @@ export function GoalPage() {
         <Icon name="arrowLeft" size={14} /> All goals
       </Link>
 
-      <header className="mt-3 flex flex-wrap items-center gap-6 border-b border-line pb-6">
-        <Ring value={d.readiness.score} size={104} stroke={9} label="ready" measured={d.readiness.demonstrated + d.readiness.in_progress > 0} />
+      <header className="mt-3 border-b border-line pb-6">
+        <div className="flex items-center gap-6">
+        {measured && <Ring value={d.readiness.score} size={104} stroke={9} label="ready" />}
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-faint">
+          <h1 className="text-title font-semibold tracking-tight text-ink">{g.title}</h1>
+          <p className="mt-1 text-sm text-ink-soft">{g.stack_label || "No stack chosen"}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-faint">
             <span>{g.target_label}</span>
             <span>·</span>
             <span>{g.deadline ? `by ${when(g.deadline)}` : "no deadline"}</span>
@@ -157,10 +162,10 @@ export function GoalPage() {
             <span title={Object.entries(d.version.counters).map(([k, v]) => `${k} ${v}`).join(" · ")}>version {d.version.number}</span>
             {g.status !== "active" && <span className="rounded-full border border-line px-2 py-0.5 text-ink-soft">{g.status}</span>}
           </div>
-          <h1 className="mt-1 text-title font-semibold tracking-tight text-ink">{g.title}</h1>
-          <p className="mt-1 text-sm text-ink-soft">{g.stack_label || "No stack chosen"}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        </div>
+        {/* A row of their own: beside the title the three buttons squeezed it into a narrow column. */}
+        <div className="mt-4 flex flex-wrap items-center gap-2">
           <GhostButton onClick={() => sync.mutate()} disabled={sync.isPending} title="Read the newest marked answers now">
             <Icon name="refresh" size={14} className={sync.isPending ? "animate-spin" : ""} /> {sync.isPending ? "Reading…" : "Refresh evidence"}
           </GhostButton>
@@ -187,6 +192,24 @@ export function GoalPage() {
             )}
           </span>
         </div>
+        {/* Before anything is marked there is no percentage to draw, so say what starts it (2026-12-24). */}
+        {!measured && (
+          <div className="enter mt-5 flex flex-wrap items-center gap-4 rounded-2xl border border-brand-line bg-brand-soft/40 p-5">
+            <div className="min-w-0 flex-1">
+              <p className="text-lg font-semibold text-ink">
+                {firstInterview ? "Readiness starts after your first interview" : "Readiness starts with your first marked answer"}
+              </p>
+              <p className="mt-0.5 text-sm text-ink-soft">
+                {firstInterview ? d.next_action.body : "It appears here once an answer on this goal's topics has been marked."}
+              </p>
+            </div>
+            {firstInterview && (
+              <button type="button" onClick={() => go("interviews", { start: "default" })} className="bg-brand-gradient inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-glow">
+                <Icon name="mic" size={15} /> Start interview
+              </button>
+            )}
+          </div>
+        )}
       </header>
 
       {d.pending_change && tab !== "change" && (

@@ -17,7 +17,8 @@ export function OverviewTab({ d, go }: { d: Dashboard; go: Go }) {
   const weakest = d.weakest.filter((w) => !d.strongest.some((st) => st.concept_id === w.concept_id));
   return (
     <div className="space-y-6">
-      <NextAction d={d} go={go} />
+      {/* The first interview is offered once, in the goal's header, while nothing is measured yet. */}
+      {!(d.next_action.kind === "baseline" && d.readiness.demonstrated + d.readiness.in_progress === 0) && <NextAction d={d} go={go} />}
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <Panel title="Why readiness is what it is">
