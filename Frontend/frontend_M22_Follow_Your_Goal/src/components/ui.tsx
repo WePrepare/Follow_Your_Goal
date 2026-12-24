@@ -50,6 +50,8 @@ export function Ring({
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const v = measured ? Math.max(0, Math.min(100, value)) : 0;
+  // A64 (24 Dec audit, agreed): no arc under 15%. A sliver at 1% reads as a failing gauge; the number says it.
+  const arc = v >= 15 ? v : 0;
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
@@ -63,7 +65,7 @@ export function Ring({
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={c}
-          strokeDashoffset={c * (1 - v / 100)}
+          strokeDashoffset={c * (1 - arc / 100)}
           style={{ transition: "stroke-dashoffset 700ms cubic-bezier(.22,.61,.36,1)" }}
         />
       </svg>
