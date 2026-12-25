@@ -21,8 +21,9 @@ from __future__ import annotations
 from ..schemas import CandidateProfile, GoalGraph, Impact, Readiness, Roadmap
 
 REWEIGHT_SHARE = 0.25
-#: Above this many introduced or removed core competencies, a change waits for
-#: the student's approval; below it (a target tweak), it is applied at once.
+#: A role or stack change always waits for the student's approval. A target
+#: change waits from this many introduced or removed core competencies; below
+#: it, it is applied at once.
 SIGNIFICANT_CHANGES = 3
 
 
@@ -135,7 +136,8 @@ def compare(
         hours_before=roadmap_before.total_hours,
         hours_after=roadmap_after.total_hours,
         explanation=explanation,
-        significant=kind == "role" or core_changes >= SIGNIFICANT_CHANGES,
+        # The page shows a role or stack change "before anything moves", so both always wait, however small.
+        significant=kind in ("role", "stack") or core_changes >= SIGNIFICANT_CHANGES,
     )
 
 

@@ -229,3 +229,20 @@ def test_an_unknown_interview_mode_is_refused_in_words(client):
     gid = create(client, "data_analyst")
     r = client.post(f"/v1/goals/{gid}/interviews", json={"mode": "surprise"}, headers=student())
     assert r.status_code == 422 and "Unknown interview mode" in r.json()["detail"]
+
+
+def test_a_small_stack_change_waits_for_approval_too(client):
+    gid = create(client, "backend_engineer")
+    role = client.get("/v1/goals/catalogue", headers=student()).json()
+    now = dashboard(client, gid)["goal"]["stack"]
+    waited = 0
+    for slot, body in role["slots"].items():
+        for option in body["options"]:
+            if slot not in now or isinstance(now[slot], list) or option["id"] == now[slot]:
+                continue
+            p = client.post(
+                f"/v1/goals/{gid}/changes", json={"kind": "stack", "stack": {slot: option["id"]}}, headers=student()
+            ).json()
+            assert p["status"] == "pending", (slot, option["id"])
+            waited += 1
+    assert waited and dashboard(client, gid)["goal"]["stack"] == now
