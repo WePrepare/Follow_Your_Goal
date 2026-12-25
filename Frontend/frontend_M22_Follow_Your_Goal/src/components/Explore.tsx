@@ -157,10 +157,11 @@ function RolePanel({ roleId, mine }: { roleId: string; mine: boolean }) {
           )}
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link
-              to={`/goals/new?role=${r.id}`}
+              // One active goal per role: a second one was offered here and then always refused.
+              to={mine ? "/goals" : `/goals/new?role=${r.id}`}
               className="bg-brand-gradient inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-glow"
             >
-              <Icon name="target" size={15} /> {mine ? "Set another goal like this" : "Set this goal"}
+              <Icon name="target" size={15} /> {mine ? "Already your goal: open it" : "Set this goal"}
             </Link>
             <span className="text-xs text-ink-soft">
               {total} competencies · default stack: {r.stack_label || "none"}

@@ -93,7 +93,10 @@ def rules(catalogue: Catalogue, text: str, today: date) -> GoalUnderstanding:
         n, unit = int(m.group(1)), m.group(2)
         deadline = today + timedelta(days=n * {"day": 1, "week": 7, "month": 30}[unit])
     elif m := _BY_DATE.search(lowered):
-        deadline = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        try:
+            deadline = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:  # "by 2027-02-31": no such day, so no deadline was given
+            deadline = None
     elif m := _BY_MONTH.search(lowered):
         month = _MONTHS[m.group(2)]
         year = int(m.group(3)) if m.group(3) else today.year + (1 if month <= today.month else 0)

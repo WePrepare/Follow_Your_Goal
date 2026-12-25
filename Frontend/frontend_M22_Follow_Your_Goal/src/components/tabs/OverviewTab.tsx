@@ -276,13 +276,13 @@ export function TrendChart({ trends }: { trends: Trend[] }) {
           </g>
         ))}
         {series.map((s, si) => {
-          const pts = s.points.map((p, i) => (p.overall == null ? null : [x(i), y(p.overall)] as const)).filter(Boolean) as (readonly [number, number])[];
+          const pts = s.points.flatMap((p, i) => (p.overall == null ? [] : [{ x: x(i), y: y(p.overall), point: p }]));
           return (
             <g key={s.series}>
-              <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={areaColor(si)} strokeWidth={2.5} strokeLinejoin="round" />
+              <polyline points={pts.map((p) => `${p.x},${p.y}`).join(" ")} fill="none" stroke={areaColor(si)} strokeWidth={2.5} strokeLinejoin="round" />
               {pts.map((p, i) => (
-                <circle key={i} cx={p[0]} cy={p[1]} r={4} fill="var(--color-surface)" stroke={areaColor(si)} strokeWidth={2}>
-                  <title>{`${s.name} · v${s.points[i]?.version} · ${s.points[i]?.overall}%`}</title>
+                <circle key={i} cx={p.x} cy={p.y} r={4} fill="var(--color-surface)" stroke={areaColor(si)} strokeWidth={2}>
+                  <title>{`${s.name} · v${p.point.version} · ${p.point.overall}%`}</title>
                 </circle>
               ))}
             </g>

@@ -99,6 +99,9 @@ def plan(
         targets[n.concept_id] = target_for(n.tier, level)
         statuses[n.concept_id] = status_of(e, targets[n.concept_id], marks.get(n.concept_id), n.concept_id in gaps)
 
+    # "Skip for now": still open, but last in the plan, and nothing that builds on it waits for it.
+    skipped = {c for c, mark in marks.items() if mark == "skip" and statuses.get(c) not in (None, "demonstrated")}
+
     # A gap's prerequisites that are not in place are its likely root causes:
     # they rise with it, because re-learning on a missing foundation fails again.
     roots: dict[str, str] = {}
@@ -117,7 +120,9 @@ def plan(
         waiting = [
             p
             for p in n.prerequisites
-            if statuses.get(p) not in ("demonstrated",) and by_id[p].tier in ("core", "stack", "foundation")
+            if statuses.get(p) not in ("demonstrated",)
+            and p not in skipped
+            and by_id[p].tier in ("core", "stack", "foundation")
         ]
         why: list[str] = [n.because]
         if status == "demonstrated":
@@ -153,6 +158,9 @@ def plan(
             boost *= 1.1
             why.append("Also counts for " + ", ".join(n.shared_with))
         priority = (n.weight / top_weight) * gap * unlock * boost
+        if cid in skipped:
+            priority = 0.0
+            why.insert(1, "You set it aside for now, so it comes last")
 
         if status == "demonstrated":
             effort = 0.0
@@ -163,7 +171,7 @@ def plan(
                 left = max(0.25, gap)
             else:
                 left = REMAINING[status]
-            prereqs_ready = n.prerequisites and not waiting
+            prereqs_ready = n.prerequisites and not waiting and not skipped.intersection(n.prerequisites)
             effort = base * left * (0.75 if prereqs_ready else 1.0)
             if prereqs_ready:
                 why.append("What it builds on is already in place, so it should come faster")
@@ -193,6 +201,7 @@ def plan(
                 shared_with=n.shared_with,
                 why=why,
                 reassess=status == "studied" or (cid in gaps and marks.get(cid) == "studied"),
+                skipped=cid in skipped,
             )
         )
 
@@ -200,7 +209,7 @@ def plan(
     for i in items:
         i.priority = round(100 * i.priority / top, 1)
         i.band = "high" if i.priority >= 55 else "medium" if i.priority >= 25 else "low"
-        if i.concept_id in gaps:
+        if i.concept_id in gaps and not i.skipped:
             # A gap you keep missing is never left in the middle of the list.
             i.band = "high"
             i.priority = max(i.priority, 55.0)
@@ -208,7 +217,7 @@ def plan(
     # Order: prerequisites first, then priority among what is free to start.
     open_ids = {i.concept_id for i in items if i.status != "demonstrated"}
     by_item = {i.concept_id: i for i in items}
-    order = _topo(graph, open_ids, key=lambda c: -by_item[c].priority)
+    order = _topo(graph, open_ids, key=lambda c: -by_item[c].priority, aside=skipped)
     milestones, total = _milestones(order, by_item, graph, hours_per_week, deadline, today)
     items.sort(key=lambda i: (i.status == "demonstrated", i.milestone or 99, -i.priority))
 
@@ -253,8 +262,9 @@ def plan(
     )
 
 
-def _topo(graph: GoalGraph, subset: set[str], key) -> list[str]:  # noqa: ANN001
-    prereqs = {n.concept_id: [p for p in n.prerequisites if p in subset] for n in graph.nodes}
+def _topo(graph: GoalGraph, subset: set[str], key, aside: set[str] | frozenset = frozenset()) -> list[str]:  # noqa: ANN001
+    """Prerequisites first, then by `key`. Nothing waits for what is set `aside`."""
+    prereqs = {n.concept_id: [p for p in n.prerequisites if p in subset and p not in aside] for n in graph.nodes}
     indegree = {c: len(prereqs.get(c, [])) for c in subset}
     dependents: dict[str, list[str]] = {}
     for c in subset:

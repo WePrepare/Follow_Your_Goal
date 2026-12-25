@@ -808,7 +808,7 @@ def create_config(goal_id: uuid.UUID, body: ConfigIn, engine: EngineDep) -> dict
     config = engine.new_config_version(
         goal,
         None,
-        name=body.name or interview_agent.MODES[body.mode].split(":")[0],
+        name=body.name or interview_agent.MODES.get(body.mode, "").split(":")[0],
         mode=body.mode,
         mix=mix,
         difficulty=body.difficulty,

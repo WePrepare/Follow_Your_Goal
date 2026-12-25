@@ -2,6 +2,7 @@
 the environment; nothing here is a secret."""
 
 import os
+from datetime import timedelta, timezone
 from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent
@@ -32,3 +33,5 @@ GRAPH_TTL_S = float(os.getenv("M22_GRAPH_TTL", "600"))
 USE_MODEL = os.getenv("M22_USE_MODEL", "1") not in ("0", "false", "no")
 #: Tell the student through Rovix (M21) when the plan changes.
 NOTIFY_ROVIX = os.getenv("M22_NOTIFY_ROVIX", "1") not in ("0", "false", "no")
+#: The students' clock, for the timetable. The server's own clock runs on UTC, five and a half hours behind.
+STUDENT_TZ = timezone(timedelta(minutes=int(os.getenv("M22_UTC_OFFSET_MINUTES", "330"))))

@@ -190,6 +190,8 @@ class RoadmapItem(BaseModel):
     milestone: int | None = None
     why: list[str] = Field(default_factory=list)
     reassess: bool = False
+    #: The student marked it "Skip for now": last in the plan, and nothing waits for it.
+    skipped: bool = False
 
 
 class Milestone(BaseModel):
