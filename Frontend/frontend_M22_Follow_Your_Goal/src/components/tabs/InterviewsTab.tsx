@@ -131,7 +131,8 @@ function ConfigCard({ goalId, config: c, data, autoStart }: { goalId: string; co
 
       <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
         <select value={minutes} onChange={(e) => setMinutes(Number(e.target.value))} className="rounded-lg border border-line bg-surface px-2 py-2 text-sm text-ink">
-          {[15, 20, 30, 45, 60].map((m) => <option key={m} value={m}>{m} min</option>)}
+          {/* The same lengths as its settings: one saved at 90 minutes showed as 15 here. */}
+          {[15, 20, 30, 45, 60, 90].map((m) => <option key={m} value={m}>{m} min</option>)}
         </select>
         <PrimaryButton onClick={begin} disabled={startIt.isPending}>
           <Icon name="mic" size={15} /> {startIt.isPending ? "Planning…" : "Start"}

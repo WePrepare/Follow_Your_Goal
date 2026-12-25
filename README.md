@@ -30,7 +30,7 @@ the pages at `/goals` on :5173 and proxies `/v1/goals/…` here.
 | `/goals` | Every goal with its readiness, feasibility and next step; the competencies the goals share; this week's plan across all of them; "check a job against my goals". A student with no goal is asked one question in their own words. |
 | `/goals/explore` | The role catalogue: search, categories, each role's interview split, its competencies by area, and the postings it was read from. |
 | `/goals/new?role=…` | Configure before committing: stack per slot (with *why* and *watch for*, and how many postings named each option), target level, deadline, hours. A live preview shows competencies, readiness now, hours needed against hours available, the first milestones and the interview split. |
-| `/goals/:id` | One goal, in six tabs: **Overview** (next action, why readiness is what it is, strongest/weakest, gaps with their likely root causes, open prerequisites, milestones, trend, time and alignment), **Roadmap**, **Knowledge graph**, **Interviews**, **Change goal**, **History**. |
+| `/goals/:id` | One goal on one page, with an index beside it: **Where you stand** (next action, why readiness is what it is, strongest/weakest, gaps with their likely root causes, open prerequisites, milestones, trend, time and alignment), **What first**, **Topics**, **Problem solving**, **Projects**, **Timetable**, **All competencies**, **Map**, **Interviews**. **Change goal** and **History** open from the header. |
 
 ### Readiness counts evidence, not activity
 
