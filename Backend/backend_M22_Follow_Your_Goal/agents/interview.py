@@ -105,15 +105,18 @@ def _area_concepts(graph: GoalGraph, roadmap: Roadmap | None, area: str) -> list
     return [n.concept_id for n in sorted(members, key=rank)]
 
 
-def _pick(concepts: list[str], held: set[str] | None, rotation: int) -> list[str]:
+def _pick(concepts: list[str], held: set[str] | None, rotation: int, gaps: set[str] | frozenset = frozenset()):
     """Up to eight, from the top of the priority order, rotated per attempt so
-    a repeated configuration does not ask the same eight every time."""
+    a repeated configuration does not ask the same eight every time. The gaps
+    stay in front on every attempt; only what follows them rotates."""
     usable = [c for c in concepts if held is None or c in held] or concepts
-    window = usable[: CONCEPTS_PER_SEGMENT + 4]
-    if len(window) > CONCEPTS_PER_SEGMENT and rotation:
+    lead = [c for c in usable if c in gaps][:CONCEPTS_PER_SEGMENT]
+    room = CONCEPTS_PER_SEGMENT - len(lead)
+    window = [c for c in usable if c not in gaps][: room + 4]
+    if len(window) > room and rotation:
         shift = (rotation * 3) % len(window)
         window = window[shift:] + window[:shift]
-    return window[:CONCEPTS_PER_SEGMENT]
+    return [*lead, *window[:room]]
 
 
 def _track_for(catalogue: Catalogue, area: str, concepts: list[str], tracks: dict[str, set[str]] | None) -> str:
@@ -146,9 +149,11 @@ def blueprint(
     def segment(area: str, budget: int, concepts: list[str], share: float, why: str) -> None:
         track = _track_for(catalogue, area, concepts, tracks)
         held = tracks.get(track) if tracks else None
-        chosen = _pick(concepts, held, attempt_index)
+        chosen = _pick(concepts, held, attempt_index, set(gaps))
         if not chosen or budget <= 0:
             return
+        if mode not in ("weakness", "technology") and any(c in gaps for c in chosen):
+            why += " Your gaps here are asked first."
         segments.append(
             BlueprintSegment(
                 area=area,
@@ -184,7 +189,7 @@ def blueprint(
             wanted = [c for c in dict.fromkeys(wanted) if c in graph.ids()]
             why = "On the technologies you picked."
         else:
-            open_items = [i for i in (roadmap.items if roadmap else []) if i.status != "demonstrated"]
+            open_items = [i for i in (roadmap.items if roadmap else []) if i.status != "demonstrated" and not i.skipped]
             open_items.sort(
                 key=lambda i: (
                     i.concept_id not in gaps,
@@ -214,11 +219,8 @@ def blueprint(
         counts = largest_remainder(mix, total, floor_one=floor and total >= len(mix))
         for area, share in sorted(mix.items(), key=lambda kv: -kv[1]):
             concepts = _area_concepts(graph, roadmap, area)
-            gap_first = [c for c in concepts if c in gaps] + [c for c in concepts if c not in gaps]
             why = f"{int(round(share))}% of this interview: {catalogue.areas[area].name}."
-            if any(c in gaps for c in concepts[:CONCEPTS_PER_SEGMENT]):
-                why += " Your gaps here are asked first."
-            segment(area, counts.get(area, 0), gap_first, share / 100, why)
+            segment(area, counts.get(area, 0), concepts, share / 100, why)
 
     return Blueprint(
         config_id=str(config.get("id")),

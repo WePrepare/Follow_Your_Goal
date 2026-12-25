@@ -19,6 +19,7 @@ are themselves not demonstrated.
 from __future__ import annotations
 
 from datetime import datetime
+from urllib.parse import quote
 
 from ..schemas import CandidateProfile, Evidence, Gap, GoalGraph, Readiness, Roadmap
 
@@ -193,7 +194,15 @@ def alignment(graph: GoalGraph, profile: CandidateProfile) -> dict:
     return {"score": score, "answers": total, "on_goal": on_goal, "note": note}
 
 
+def practise_link(concept_id: str, name: str) -> str:
+    """The mock interview on one topic. Encoded: "Arrays & Hashing" was cut at the "&"."""
+    return f"/mock?focus={quote(concept_id, safe=':')}&label={quote(name, safe='')}"
+
+
 def next_action(graph: GoalGraph, roadmap: Roadmap, gaps: list[Gap], attempts: int, goal_id: str) -> dict:
+    # What the student set aside is never the thing to do next, unless nothing else is left.
+    aside = {i.concept_id for i in roadmap.items if i.skipped}
+    gaps = [g for g in gaps if g.concept_id not in aside]
     if roadmap.feasibility == "done":
         return {
             "kind": "maintain",
@@ -216,7 +225,7 @@ def next_action(graph: GoalGraph, roadmap: Roadmap, gaps: list[Gap], attempts: i
             "title": f"Close the gap in {g.name}",
             "body": f"{g.detail}.{first}",
             "concept_id": g.concept_id,
-            "link": f"/mock?focus={g.concept_id}&label={g.name}",
+            "link": practise_link(g.concept_id, g.name),
         }
     if roadmap.feasibility == "over":
         return {
@@ -235,7 +244,7 @@ def next_action(graph: GoalGraph, roadmap: Roadmap, gaps: list[Gap], attempts: i
         "title": f"{verb} {top.name}",
         "body": "; ".join(top.why[:2]) + ".",
         "concept_id": top.concept_id,
-        "link": f"/mock?focus={top.concept_id}&label={top.name}",
+        "link": practise_link(top.concept_id, top.name),
     }
 
 

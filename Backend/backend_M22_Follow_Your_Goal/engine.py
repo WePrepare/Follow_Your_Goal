@@ -20,7 +20,7 @@ from __future__ import annotations
 import time
 import uuid
 from dataclasses import dataclass, field, replace
-from datetime import date, datetime
+from datetime import date
 
 from ai_core.identity import Principal
 from ai_core.timeutil import as_utc, utcnow
@@ -28,6 +28,7 @@ from fastapi import HTTPException
 from sqlmodel import Session, col, select
 
 from . import catalogue as catalogue_module
+from . import config as settings
 from . import ontology, problems
 from .agents import impact as impact_agent
 from .agents import interview as interview_agent
@@ -100,6 +101,10 @@ class Analysis:
     mix: dict
 
 
+#: Statuses nothing marked stands behind.
+NO_ANSWER = ("not_started", "claimed")
+
+
 def _stack_key(stack: dict) -> tuple:
     return tuple(sorted((k, tuple(v) if isinstance(v, list) else v) for k, v in stack.items()))
 
@@ -113,8 +118,8 @@ class Engine:
         self.today = today or utcnow().date()
         #: The student's calendar day, for the timetable: at 01:00 in India
         #: it is still yesterday in UTC, and tonight's sessions would be
-        #: drawn as past (2026-11-19).
-        self.local_today = today or datetime.now().astimezone().date()
+        #: drawn as past (2026-11-19). Never the server's own zone: that is UTC.
+        self.local_today = today or utcnow().astimezone(settings.STUDENT_TZ).date()
         self.catalogue = catalogue_module.load()
         self.graph = ontology.load()
 
@@ -145,11 +150,19 @@ class Engine:
             title=goal.title,
         )
 
-    def marks(self, goal_id: uuid.UUID | None) -> dict[str, str]:
+    def _open_marks(self, goal_id: uuid.UUID | None, profile: CandidateProfile) -> dict[str, str]:
+        """The marks that still say something. "Studied" waits for a check: once an answer after it has been
+        marked, that answer says where the student stands, and the mark no longer hides it."""
         if goal_id is None:
             return {}
-        rows = self.db.exec(select(RoadmapMark).where(RoadmapMark.goal_id == goal_id)).all()
-        return {r.concept_id: r.status for r in rows}
+        out = {}
+        for r in self.db.exec(select(RoadmapMark).where(RoadmapMark.goal_id == goal_id)).all():
+            e = profile.evidence.get(r.concept_id)
+            checked = e is not None and e.last_evidence_at and as_utc(e.last_evidence_at) > as_utc(r.updated_at)
+            if r.status == "studied" and checked and roadmap_agent.current_of(e) is not None:
+                continue
+            out[r.concept_id] = r.status
+        return out
 
     def attempts(self, goal_id: uuid.UUID) -> list[InterviewAttempt]:
         return list(
@@ -244,7 +257,7 @@ class Engine:
         graph = kg_agent.build(self.catalogue, self.graph, role, shared=shared) if shared else first
         all_ids = graph.ids().union(*(g.ids() for _, g in others.values())) if others else graph.ids()
         profile = self._profile(all_ids, self.attempt_results(goal_id), fresh=fresh)
-        marks = self.marks(goal_id)
+        marks = self._open_marks(goal_id, profile)
         first_pass = roadmap_agent.plan(
             graph,
             profile,
@@ -289,8 +302,11 @@ class Engine:
         if open_ids - planned:
             problems.append("Some open competencies are missing from the milestones.")
         position = {c: i for i, c in enumerate(c for m in a.roadmap.milestones for c in m.concepts)}
+        aside = {i.concept_id for i in a.roadmap.items if i.skipped}
         for item in a.roadmap.items:
             for p in item.prerequisites:
+                if p in aside:  # set aside by the student: nothing waits for it
+                    continue
                 if p in position and item.concept_id in position and position[p] > position[item.concept_id]:
                     problems.append(f"{item.name} is planned before {self.graph.name(p)}, which it needs.")
         if a.spec.deadline and a.spec.deadline <= self.today:
@@ -412,10 +428,12 @@ class Engine:
         default = next((c for c in self.configs(goal.id) if c.is_default), None)
         if default and default.mix == a.mix and default.stack_version == counters.get("stack", 1):
             return
+        # Named after the role until the student names it: a changed role renames it, their own name stays.
+        ours = {f"{r.name} interview" for r in self.catalogue.roles.values()}
         self.new_config_version(
             goal,
             default,
-            name=default.name if default else f"{a.role.name} interview",
+            name=default.name if default and default.name not in ours else f"{a.role.name} interview",
             mode="role",
             mix=a.mix,
             difficulty=default.difficulty if default else "standard",
@@ -493,8 +511,12 @@ class Engine:
             roadmap=a.roadmap,
             tracks=self.bank_tracks(),
             attempt_index=len(attempts),
-            gaps={g.concept_id: g.detail for g in a.gaps},
+            gaps={g.concept_id: g.detail for g in a.gaps if not self._skipped(a, g.concept_id)},
         )
+
+    @staticmethod
+    def _skipped(a: Analysis, concept_id: str) -> bool:
+        return any(i.concept_id == concept_id and i.skipped for i in a.roadmap.items)
 
     # ── workflows ────────────────────────────────────────────────────────
 
@@ -518,7 +540,12 @@ class Engine:
                     f"readiness {a.readiness.score:.0f}%"
                 ),
             ),
-            Step("duplicate_check", "Goal Understanding", self._refuse_duplicate, needs=("analysis",)),
+            Step(
+                "duplicate_check",
+                "Goal Understanding",
+                lambda c: self._refuse_duplicate(c["analysis"].spec.role_id),
+                needs=("analysis",),
+            ),
             Step(
                 "validate",
                 "Validation",
@@ -558,11 +585,16 @@ class Engine:
         )
         return self.analyse(spec)
 
-    def _refuse_duplicate(self, ctx: dict) -> None:
-        spec: Spec = ctx["analysis"].spec
+    def _refuse_duplicate(self, role_id: str, *, besides: Goal | None = None) -> None:
+        """One active goal per role: when a goal is set, when one changes role, and when a paused one resumes."""
         for g in self.goals(active_only=True):
-            if g.role_id == spec.role_id:
+            if g.role_id == role_id and (besides is None or g.id != besides.id):
                 raise Refused(f"You already have an active goal for {g.title}. Change its stack instead.")
+
+    def _check_change(self, goal: Goal, kind: str, a: Analysis) -> dict:
+        if kind == "role" and goal.status == "active":
+            self._refuse_duplicate(a.spec.role_id, besides=goal)
+        return self.validate(a)
 
     def _commit_new(self, ctx: dict) -> Goal:
         a: Analysis = ctx["analysis"]
@@ -625,7 +657,7 @@ class Engine:
             Step(
                 "validate",
                 "Validation",
-                lambda c: self.validate(c["analysis"]),
+                lambda c: self._check_change(goal, kind, c["analysis"]),
                 needs=("analysis",),
                 summarise=lambda v: f"{v['checks']} checks passed",
             ),
@@ -748,7 +780,10 @@ class Engine:
             raise HTTPException(status_code=409, detail="The goal changed since this was worked out. Look again.")
         spec = self._changed_spec(goal, proposal.kind, proposal.request)
         a = self.analyse(spec, goal_id=goal.id)
-        self.validate(a)
+        try:
+            self._check_change(goal, proposal.kind, a)
+        except Refused as exc:  # what was fine when it was proposed may not be now: the deadline has passed since
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
         proposal.status, proposal.decided_at, proposal.decided_by = "approved", utcnow(), by
         self.db.add(proposal)
         impact = proposal.impact
@@ -817,6 +852,11 @@ class Engine:
         if status and status != goal.status:
             if status not in ("active", "paused", "achieved", "archived"):
                 raise HTTPException(status_code=422, detail="Unknown status.")
+            if status == "active":
+                try:
+                    self._refuse_duplicate(goal.role_id, besides=goal)
+                except Refused as exc:
+                    raise HTTPException(status_code=422, detail=str(exc)) from exc
             goal.status = status
             emit(self.db, "GOAL_STATUS_CHANGED", self.candidate, goal.id, {"status": status})
         spec = self.spec_of(goal)
@@ -951,6 +991,13 @@ class Engine:
                 dispatch=False,
             )
         analysis = self.analyse(spec, goal_id=goal.id, fresh=bool(scored) or force)
+        if not _readable(analysis.profile, "M04"):
+            # The skill graph did not answer: "nothing measured" is then not a finding. Compared with what is on
+            # file it would close every gap and re-plan, then find them all again a minute later.
+            goal.last_synced_at = utcnow()
+            self.db.add(goal)
+            self.db.commit()
+            return {"synced": False, "scored": len(scored), "gaps": sorted((goal.sync_state or {}).get("gaps") or [])}
         state = dict(goal.sync_state or {})
         known_gaps = set(state.get("gaps") or [])
         now_gaps = {g.concept_id: g for g in analysis.gaps}
@@ -963,7 +1010,8 @@ class Engine:
                 goal.id,
                 {"concept_id": cid, "name": g.name, "kind": g.kind, "detail": g.detail, "root_causes": g.root_causes},
             )
-        for cid in known_gaps - now_gaps.keys():
+        # A gap in a topic a change took out of the goal has left with it; only one still asked for was closed.
+        for cid in (known_gaps - now_gaps.keys()) & analysis.graph.ids():
             emit(self.db, "GAP_CLOSED", self.candidate, goal.id, {"concept_id": cid, "name": self.graph.name(cid)})
         revision = self._revise_if_moved(goal, analysis)
         state["gaps"] = sorted(now_gaps)
@@ -977,9 +1025,14 @@ class Engine:
         if previous is None:
             return None
         before = {i["concept_id"]: i for i in previous.roadmap.get("items") or []}
+        claims_read = _readable(a.profile, "M01") and _readable(a.profile, "M03")
         moved = []
         for item in a.roadmap.items:
             old = before.get(item.concept_id)
+            if old and old["status"] == "claimed" and item.status == "not_started" and not claims_read:
+                continue  # the resume or the coding profiles did not answer: the claim is still theirs
+            if item.status == "studied" or (old and old["status"] == "studied" and item.status in NO_ANSWER):
+                continue  # the student's own mark, put on or taken off: it moves the plan, but it is not evidence
             if old and old["status"] != item.status:
                 moved.append(
                     {"concept_id": item.concept_id, "name": item.name, "from": old["status"], "to": item.status}
@@ -1204,7 +1257,7 @@ class Engine:
         sched = self.schedule_of(goal)
         timetable = plan_agent.timetable(
             goal_id=str(goal.id),
-            steps=plan_agent.order(a.graph, a.roadmap),
+            steps=[i for i in plan_agent.order(a.graph, a.roadmap) if not i.skipped],
             problems=solving,
             days=list(sched.days or []),
             start=sched.start,
@@ -1269,7 +1322,7 @@ class Engine:
             for item in sorted(analyses[g.id].roadmap.items, key=lambda i: -i.priority):
                 if budget <= 0:
                     break
-                if item.status == "demonstrated" or item.waiting_on:
+                if item.status == "demonstrated" or item.waiting_on or item.skipped:
                     continue
                 if item.concept_id in planned:
                     planned[item.concept_id]["goals"].append(g.title)
@@ -1475,6 +1528,10 @@ class Engine:
             "goals": goals,
             "looks_like": [{"role_id": r, "name": n, "matched": k, "score": round(s, 2)} for s, r, n, k in scores[:3]],
         }
+
+
+def _readable(profile: CandidateProfile, module: str) -> bool:
+    return all(s.ok for s in profile.sources if s.module == module)
 
 
 def profiling_ttl() -> float:

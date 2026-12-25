@@ -541,9 +541,10 @@ export function ProjectsView({ plan }: { plan: Plan }) {
                     <span className="min-w-0 flex-1 font-medium text-ink">{t.name}</span>
                     <span className="text-xs text-ink-soft">{LEARN_STATUS[t.status] ?? "not started"}</span>
                     <span className="text-xs tabular-nums text-ink-faint">about {t.hours} h</span>
-                    <Link to={`/goals/${plan.goal_id}?tab=roadmap&view=path`} className="text-xs font-semibold">
+                    {/* The same page: a link back to it did nothing, a section link scrolls. */}
+                    <a href="#competencies" className="text-xs font-semibold">
                       In the roadmap →
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>

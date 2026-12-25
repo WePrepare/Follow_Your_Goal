@@ -177,7 +177,8 @@ def order(graph: GoalGraph, roadmap: Roadmap) -> list[RoadmapItem]:
     """The open competencies, prerequisites first, then by priority."""
     by_id = {i.concept_id: i for i in roadmap.items}
     open_ids = {i.concept_id for i in roadmap.items if i.status != "demonstrated" and i.effort_hours > 0}
-    return [by_id[c] for c in _topo(graph, open_ids, key=lambda c: -by_id[c].priority)]
+    aside = {i.concept_id for i in roadmap.items if i.skipped}
+    return [by_id[c] for c in _topo(graph, open_ids, key=lambda c: -by_id[c].priority, aside=aside)]
 
 
 def path(graph: GoalGraph, roadmap: Roadmap, p: Pace, *, today: date, limit: int = PATH_STEPS) -> list[Step]:
