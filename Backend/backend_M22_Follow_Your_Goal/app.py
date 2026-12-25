@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 
+from ai_core import capacity
 from ai_core.dependencies import DependencyRegistry
 from ai_core.signed_identity import install_from_env
 from fastapi import FastAPI
@@ -25,6 +26,7 @@ async def lifespan(_app: FastAPI):
     # a caller; X-Role and X-Candidate-Id no longer do (FINDINGS B2). A deployment sets
     # AI_REQUIRE_SIGNED_IDENTITY=1 so a missing secret stops the boot, here, loudly.
     install_from_env()
+    capacity.install()  # how many requests can wait at once
     db.init()
     catalogue.load()
     yield
