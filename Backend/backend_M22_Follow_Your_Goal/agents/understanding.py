@@ -26,6 +26,7 @@ import urllib.error
 import urllib.request
 from datetime import date, timedelta
 
+from ai_core import student_keys
 from ai_core.concepts import normalise_alias
 
 from .. import config
@@ -183,6 +184,11 @@ def _model(catalogue: Catalogue, text: str) -> dict | None:
             with urllib.request.urlopen(request, timeout=12) as response:
                 content = json.loads(response.read())["choices"][0]["message"]["content"]
             return json.loads(content)
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", "replace")[:300]
+            log.info("M22: goal reading by model failed: HTTP %s", exc.code)
+            if student_keys.note_refusal(exc.code, detail, key) is not None:
+                return None  # their day is used up or their key is not valid: Settings tells them
         except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as exc:
             log.info("M22: goal reading by model failed: %s", exc)
     return None
