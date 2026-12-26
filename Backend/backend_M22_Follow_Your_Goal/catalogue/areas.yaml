@@ -351,8 +351,9 @@ areas:
     name: Selling and client work
     short: Sales
     track: product_verbal
-    core: [concept:negotiation_and_persuasion, concept:stakeholder_communication, concept:product_sense]
-    supporting: [concept:product_metrics]
+    core: [concept:selling_and_business_development, concept:lead_generation, concept:client_relationships,
+           concept:negotiation_and_persuasion, concept:stakeholder_communication]
+    supporting: [concept:product_sense, concept:product_metrics]
 
   writing:
     name: Writing and content

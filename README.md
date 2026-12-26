@@ -8,7 +8,7 @@ it into:
   postings (63 roles in 18 categories, 42 interview areas, read from the Haveloc
   postings in `../DATA`);
 - **a knowledge graph** of the competencies that role needs, with the
-  prerequisites under them, taken from M04's concept graph (323 concepts);
+  prerequisites under them, taken from M04's concept graph (326 concepts);
 - **a roadmap** ordered by prerequisites and by what the student's own evidence
   says, split into milestones that fit their deadline and weekly hours;
 - **goal interviews**: fixed, versioned configurations that M06 plans from, so
@@ -205,7 +205,7 @@ response shapes.
   `GET /v1/repos` lists a student's analysed repositories with what each
   shows (languages, frameworks, tests, CI, Dockerfile).
 
-- **Memory (M04)** — the ontology grew to 323 concepts (the goal graph);
+- **Memory (M04)** — the ontology grew to 326 concepts (the goal graph);
   concepts gained `facets`, `list_aliases` and `related` edges;
   `GET /v1/concepts/graph` serves the whole graph.
 - **Question_Intelligence (M05)** — 19 new goal banks (841 items), 14 round
