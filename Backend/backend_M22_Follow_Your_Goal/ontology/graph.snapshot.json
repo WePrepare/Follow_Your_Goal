@@ -776,7 +776,8 @@
    "domain": "cs_core",
    "level": "foundational",
    "aliases": [
-    "process",
+    "operating system process",
+    "operating system processes",
     "thread",
     "multithreading",
     "process vs thread"
@@ -966,7 +967,15 @@
     "subquery",
     "dbms queries"
    ],
-   "facets": [],
+   "facets": [
+    "filtering and sorting",
+    "joins",
+    "grouping and aggregates",
+    "subqueries and window functions",
+    "NULLs and correctness",
+    "changing data",
+    "query performance"
+   ],
    "typical_question_time_s": 480
   },
   {
@@ -1236,11 +1245,20 @@
    "aliases": [
     "http",
     "rest api",
+    "rest apis",
     "http methods",
     "status codes",
-    "restful"
+    "restful",
+    "restful api"
    ],
-   "facets": [],
+   "facets": [
+    "methods and status codes",
+    "designing resources",
+    "authentication and security",
+    "caching and performance",
+    "errors, versions and reliability",
+    "how HTTP works"
+   ],
    "typical_question_time_s": 420
   },
   {
@@ -1465,12 +1483,21 @@
    "level": "intermediate",
    "aliases": [
     "unit test",
+    "unit tests",
+    "unit testing",
     "test cases",
     "debugging",
     "edge cases",
     "test driven development"
    ],
-   "facets": [],
+   "facets": [
+    "what to test",
+    "writing a good unit test",
+    "mocks and dependencies",
+    "test-driven development",
+    "finding a bug",
+    "keeping a suite healthy"
+   ],
    "typical_question_time_s": 360
   },
   {
@@ -4111,6 +4138,7 @@
    "aliases": [
     "cpp",
     "c plus plus",
+    "c plus plus programming",
     "cplusplus",
     "modern cpp",
     "stl",
@@ -4156,6 +4184,8 @@
    "aliases": [
     "csharp",
     "c sharp",
+    "c sharp net",
+    "c sharp programming",
     "dotnet",
     "dot net",
     "net core",
@@ -4476,6 +4506,9 @@
    "level": "intermediate",
    "aliases": [
     "mysql",
+    "mysql schema",
+    "mysql schemas",
+    "mysql database",
     "innodb",
     "mariadb",
     "mysql replication"
@@ -5628,7 +5661,11 @@
     "client communication",
     "business communication",
     "presenting to non technical audiences",
-    "cross functional collaboration"
+    "cross functional collaboration",
+    "communication skills",
+    "confident communicator",
+    "confident communicators",
+    "confident communication"
    ],
    "facets": [
     "knowing what each audience needs",
@@ -5645,11 +5682,11 @@
    "level": "intermediate",
    "aliases": [
     "negotiation",
+    "negotiation skills",
     "persuasion",
     "objection handling",
-    "sales pitch",
-    "closing a deal",
-    "consultative selling"
+    "persuasive skills",
+    "persuasive communication"
    ],
    "facets": [
     "understanding the other side",
@@ -5884,6 +5921,88 @@
     "where you are heading"
    ],
    "typical_question_time_s": 180
+  },
+  {
+   "id": "concept:selling_and_business_development",
+   "name": "Selling and Business Development",
+   "domain": "communication",
+   "level": "foundational",
+   "aliases": [
+    "selling skills",
+    "sales skills",
+    "business development",
+    "business development skills",
+    "sales pitch",
+    "closing a deal",
+    "consultative selling",
+    "inside sales",
+    "field sales",
+    "direct sales",
+    "sales conversion",
+    "sales targets",
+    "sales environment",
+    "edtech sales",
+    "b2b sales",
+    "b2c sales",
+    "upselling"
+   ],
+   "facets": [
+    "finding out what the customer needs",
+    "presenting and demonstrating",
+    "closing and next steps",
+    "targets and pipeline",
+    "honesty and resilience"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:lead_generation",
+   "name": "Lead Generation",
+   "domain": "communication",
+   "level": "foundational",
+   "aliases": [
+    "lead generation",
+    "lead generation and prospecting",
+    "lead generation & prospecting",
+    "sales prospecting",
+    "digital leads",
+    "lead conversion",
+    "lead qualification",
+    "cold calling",
+    "cold emailing"
+   ],
+   "facets": [
+    "finding possible customers",
+    "first contact",
+    "qualifying a lead",
+    "following up",
+    "measuring the channels"
+   ],
+   "typical_question_time_s": 240
+  },
+  {
+   "id": "concept:client_relationships",
+   "name": "Client Relationships",
+   "domain": "communication",
+   "level": "intermediate",
+   "aliases": [
+    "relationship management",
+    "relationship building",
+    "client relationships",
+    "client relationship management",
+    "customer relationship management",
+    "account management",
+    "key account management",
+    "client retention",
+    "customer retention"
+   ],
+   "facets": [
+    "building trust",
+    "keeping customers",
+    "handling a complaint",
+    "growing an account and referrals"
+   ],
+   "typical_question_time_s": 240
   }
  ],
  "edges": [
